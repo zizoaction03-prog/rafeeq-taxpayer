@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفيق الممول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0A1628;--navy:#0F2040;--navy2:#162A50;--paper:#F3F5F9;--mist:#E6EBF3;--gold:#F0B429;--goldsoft:#FFF4D6;--goldink:#7A5600;--ink:#1C2A3F;--muted:#55657D;--line:#CCD5E2;--card:#FFFFFF;--hd:#0F2040;--cyan:#0B7FA3;--green:#067A5C;--orange:#A3510F;--red:#B3202D;--cyanbg:#E3F5FB;--greenbg:#DFF6EF;--orangebg:#FDEEDF;--redbg:#FBE4E6;--ok:var(--green);--okbg:var(--greenbg);--warn:var(--goldink);--bad:var(--red);--badbg:var(--redbg);--legal:#FBF8EF;--fs:18px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0A1628;--mist:#162A50;--card:#0F2040;--ink:#F0F4FF;--muted:#8BA3C7;--line:#24395F;--hd:#F0F4FF;--goldsoft:#3A2E0C;--goldink:#F0B429;--cyan:#4CC9F0;--green:#06D6A0;--orange:#F4A261;--red:#FF6B76;--cyanbg:#0E2F45;--greenbg:#0B3330;--orangebg:#3A2615;--redbg:#3A1820;--legal:#14264A}}
+:root[data-theme="dark"]{--paper:#0A1628;--mist:#162A50;--card:#0F2040;--ink:#F0F4FF;--muted:#8BA3C7;--line:#24395F;--hd:#F0F4FF;--goldsoft:#3A2E0C;--goldink:#F0B429;--cyan:#4CC9F0;--green:#06D6A0;--orange:#F4A261;--red:#FF6B76;--cyanbg:#0E2F45;--greenbg:#0B3330;--orangebg:#3A2615;--redbg:#3A1820;--legal:#14264A}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Tajawal',Tahoma,Arial,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--hd);margin:0 0 .5rem;line-height:1.35}
+header{background:#0A1628;color:#F0F4FF;padding:14px 16px;border-bottom:4px solid #F0B429}
+header .bar{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .brand{font-family:'Cairo',sans-serif;font-weight:800;font-size:1.4rem;color:#F0F4FF;flex:1;min-width:160px;display:flex;align-items:center;gap:10px}
+header .brand small{display:block;font-family:'Tajawal',sans-serif;font-weight:400;font-size:.8rem;color:#8BA3C7}
+.tools button{background:#0F2040;border:1px solid #24395F;color:#F0F4FF;border-radius:10px;padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.banner{background:var(--goldsoft);color:var(--goldink);text-align:center;padding:8px 16px;font-size:.9rem}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.big{--acc:var(--gold);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-inline-start:7px solid var(--acc);border-radius:16px;padding:20px 20px 20px 18px;text-align:right;font:inherit;color:var(--ink);cursor:pointer;min-height:130px;transition:transform .12s}
+.big:hover,.big:focus-visible{transform:translateY(-2px);outline:3px solid var(--acc);outline-offset:2px}
+.big b{font-family:'Cairo',sans-serif;font-size:1.25rem;color:var(--hd)}
+.big span{color:var(--muted);font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+label{display:block;font-weight:700;margin:10px 0 6px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.btn{background:#0F2040;color:#F0F4FF;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+:root[data-theme="dark"] .btn{background:#F0B429;color:#0A1628}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:#F0B429;color:#0A1628}}
+.btn.ghost{background:transparent;color:var(--hd);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#0A1628}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.back{margin-bottom:8px}
+.result-big{font-family:'Cairo',sans-serif;font-size:2.4rem;font-weight:800;color:#F0B429}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:700;background:var(--mist);color:var(--hd)}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--goldsoft);color:var(--goldink)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.note{background:var(--goldsoft);color:var(--goldink);border-radius:12px;padding:10px 14px;font-size:.9rem;margin-top:10px}
+.rule{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.rule .src{font-size:.85rem;color:var(--muted)}
+.hidden{display:none!important}
+.q{font-family:'Cairo',sans-serif;font-size:1.3rem;color:var(--hd);margin:6px 0 14px;white-space:pre-line}
+.yn{display:flex;gap:12px}.yn .btn{flex:1;font-size:1.1rem;padding:16px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:right;vertical-align:top}
+.countdown{display:flex;gap:12px;flex-wrap:wrap}.countdown .card{flex:1;min-width:220px;margin:0}
+.countdown .days{font-family:'Cairo',sans-serif;font-size:2.2rem;font-weight:800;color:var(--acc,var(--hd))}
+.gloss dt{font-weight:700;color:var(--hd);margin-top:10px}.gloss dd{margin:2px 0 0}
+img.preview{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.bar-h{height:12px;background:var(--gold);border-radius:6px}
+
+/* هوية رفيق بروح «التحول الرقمي للواء»: كحلي داكن + ذهبي + ألوان حالة متنوعة لكل نوع بطاقة */
+.acc-gold{--acc:#F0B429}.acc-cyan{--acc:var(--cyan)}.acc-green{--acc:var(--green)}.acc-orange{--acc:var(--orange)}.acc-red{--acc:var(--red)}.acc-navy{--acc:#3B5B92}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);margin-bottom:4px}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.big.hero{grid-column:1/-1;background:linear-gradient(135deg,#0A1628,#162A50);border-color:#24395F;color:#F0F4FF;min-height:150px;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.big.hero b{color:#F0F4FF;font-size:1.5rem}.big.hero span{color:#8BA3C7}
+.big.hero .rates{display:flex;gap:6px;flex-wrap:wrap}.big.hero .rates i{font-style:normal;font-family:'Cairo',sans-serif;font-weight:800;color:#0A1628;background:#F0B429;border-radius:8px;padding:2px 9px;font-size:.95rem}
+.big.hero .rates i:nth-child(2){background:#FFD166}.big.hero .rates i:nth-child(3){background:#F4A261}.big.hero .rates i:nth-child(4){background:#4CC9F0}.big.hero .rates i:nth-child(5){background:#06D6A0}
+/* شاشة البداية: بابان */
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:10px}
+.door{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:right;border-radius:22px;padding:26px;font:inherit;cursor:pointer;min-height:230px;border:0;position:relative;overflow:hidden}
+.door b{font-family:'Cairo',sans-serif;font-size:1.7rem}.door span{font-size:1rem}
+.door .go{margin-top:auto;font-weight:700;border-radius:999px;padding:6px 16px}
+.door.pub{background:linear-gradient(150deg,#0A1628 0%,#162A50 100%);color:#F0F4FF}.door.pub span{color:#B9C8DF}.door.pub .go{background:#F0B429;color:#0A1628}
+.door.staff{background:var(--card);color:var(--ink);border:2px solid var(--cyan)}.door.staff b{color:var(--hd)}.door.staff span{color:var(--muted)}.door.staff .go{background:var(--cyanbg);color:var(--cyan)}
+.door svg{width:54px;height:54px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.door.pub svg{stroke:#F0B429}.door.staff svg{stroke:var(--cyan)}
+.door::after{content:"";position:absolute;inset-inline-end:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;border:18px solid currentColor;opacity:.06}
+.door:focus-visible,.door:hover{outline:3px solid #F0B429;outline-offset:3px}
+.who{display:inline-flex;align-items:center;gap:8px;background:var(--mist);border-radius:999px;padding:4px 6px 4px 14px;font-size:.9rem;margin-bottom:10px}
+.who button{border:0;background:var(--card);color:var(--hd);border-radius:999px;padding:3px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+/* رحلة المعالج */
+.journey{display:flex;gap:0;margin:0 0 14px;padding:0;list-style:none;counter-reset:st}
+.journey li{flex:1;position:relative;text-align:center;font-size:.8rem;color:var(--muted);padding-top:34px}
+.journey li::before{counter-increment:st;content:counter(st);position:absolute;top:0;inset-inline-start:50%;transform:translateX(50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--muted);font-weight:700;z-index:1}
+.journey li::after{content:"";position:absolute;top:13px;inset-inline-start:50%;width:100%;height:3px;background:var(--mist)}
+.journey li:last-child::after{display:none}
+.journey li.done::before{background:#06D6A0;color:#0A1628;content:"✓"}.journey li.done::after{background:#06D6A0}
+.journey li.now::before{background:#F0B429;color:#0A1628;box-shadow:0 0 0 5px color-mix(in srgb,#F0B429 30%,transparent)}.journey li.now{color:var(--hd);font-weight:700}
+/* بطاقات الإجابة: شكل مختلف لكل نوع */
+.card.k{border-top:6px solid var(--acc)}
+.k-calc{padding:0;overflow:hidden}.k-calc .panel{background:linear-gradient(135deg,#0A1628,#162A50);color:#F0F4FF;padding:20px}
+.k-calc .panel .small{color:#8BA3C7}.k-calc .panel .pill{background:#0F2040;color:#F0B429;border:1px solid #F0B429}.k-calc .body{padding:4px 18px 18px}
+.scale{display:flex;gap:3px;margin:12px 0 4px}.scale div{flex:1;height:30px;border-radius:6px;background:#24395F;display:grid;place-items:center;font-size:.78rem;color:#8BA3C7;font-weight:700}
+.scale div.on{background:#F0B429;color:#0A1628;transform:scaleY(1.2)}
+.scale-l{display:flex;gap:3px;font-size:.7rem;color:#8BA3C7}.scale-l span{flex:1;text-align:center}
+.legal-q{font-family:'Amiri',serif;background:var(--legal);border-inline-start:4px solid #F0B429;padding:10px 14px;border-radius:8px;font-size:1.05rem;line-height:1.9;margin:6px 0}
+.k-legal .rule{background:var(--legal);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.k-escalate{background:var(--orangebg)}
+.countdown .card{border-top:6px solid var(--acc,var(--line))}
+.docgrid label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:var(--card);cursor:pointer}
+.docgrid input{width:22px;height:22px;accent-color:#06D6A0}
+.meter{height:12px;border-radius:6px;background:var(--mist);overflow:hidden;margin:8px 0}.meter div{height:100%;background:var(--green)}
+@media (max-width:520px){.journey li{font-size:.68rem}.door{min-height:190px}}
+/* ===== هوية باستيل هادئة (4 ديسمبر 2026) — تتغلب على ما قبلها ===== */
+:root{--deep:#34465F;--navy:#34465F;--navy2:#4A5D7A;--paper:#FBFAF7;--mist:#EEF3F8;--gold:#E8C98A;--goldsoft:#FBF3DF;--goldink:#7D5F24;--ink:#33415A;--muted:#5F6E84;--line:#DDE4EC;--card:#FFFFFF;--hd:#34465F;--cyan:#2F6F96;--green:#2E7A5E;--orange:#9A5A26;--red:#A4434B;--cyanbg:#E6F1F9;--greenbg:#E5F4ED;--orangebg:#FCEFE3;--redbg:#FBEAEA;--legal:#FCFAF3;--p-gold:#E8C98A;--p-cyan:#A9CFE8;--p-green:#B3DECB;--p-orange:#F4CDA9;--p-red:#EFB9B9;--p-lav:#CFC3EA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#262B36;--mist:#323947;--card:#2D3340;--ink:#ECEFF5;--muted:#B3BCCB;--line:#414A5A;--hd:#F3F5F9;--goldsoft:#3B3528;--goldink:#E8C98A;--cyan:#A9CFE8;--green:#B3DECB;--orange:#F4CDA9;--red:#EFB9B9;--cyanbg:#2E3B48;--greenbg:#2C3D37;--orangebg:#3F352D;--redbg:#3F3033;--legal:#2F3440}}
+:root[data-theme="dark"]{--paper:#262B36;--mist:#323947;--card:#2D3340;--ink:#ECEFF5;--muted:#B3BCCB;--line:#414A5A;--hd:#F3F5F9;--goldsoft:#3B3528;--goldink:#E8C98A;--cyan:#A9CFE8;--green:#B3DECB;--orange:#F4CDA9;--red:#EFB9B9;--cyanbg:#2E3B48;--greenbg:#2C3D37;--orangebg:#3F352D;--redbg:#3F3033;--legal:#2F3440}
+header{background:linear-gradient(135deg,#EAF0F8,#ECE7F5);color:#34465F;border-bottom:4px solid var(--p-gold)}
+header .brand{color:#34465F}header .brand small{color:#5F6E84}
+.tools button{background:#FFFFFF;border:1px solid #D3DCE7;color:#34465F}
+.btn{background:#34465F;color:#FFFFFF}
+:root[data-theme="dark"] .btn{background:var(--p-gold);color:#262B36}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--p-gold);color:#262B36}}
+.btn.gold{background:var(--p-gold);color:#34465F}
+.result-big{color:var(--goldink)}
+.acc-gold{--acc:var(--p-gold)}.acc-cyan{--acc:var(--p-cyan)}.acc-green{--acc:var(--p-green)}.acc-orange{--acc:var(--p-orange)}.acc-red{--acc:var(--p-red)}.acc-navy{--acc:var(--p-lav)}
+.big{--acc:var(--p-gold)}
+.ico{background:color-mix(in srgb,var(--acc) 35%,transparent);color:var(--hd)}
+.big.hero{background:linear-gradient(135deg,#E7EFF8,#EEE8F6);border-color:#D3DCE7;color:#34465F}
+.big.hero b{color:#34465F}.big.hero span{color:#5F6E84}
+.big.hero .rates i{color:#34465F;background:var(--p-gold)}
+.big.hero .rates i:nth-child(2){background:#F5E2B0}.big.hero .rates i:nth-child(3){background:var(--p-orange)}.big.hero .rates i:nth-child(4){background:var(--p-cyan)}.big.hero .rates i:nth-child(5){background:var(--p-green)}
+.door.pub{background:linear-gradient(150deg,#E7EFF8 0%,#EEE8F6 100%);color:#34465F}.door.pub span{color:#5F6E84}.door.pub .go{background:var(--p-gold);color:#34465F}
+.door.pub b{color:#34465F}.door.pub svg{stroke:#B08A3E}.door.staff{border-color:var(--p-cyan)}
+.door:focus-visible,.door:hover{outline-color:var(--p-gold)}
+.journey li.done::before{background:var(--p-green);color:#34465F}.journey li.done::after{background:var(--p-green)}
+.journey li.now::before{background:var(--p-gold);color:#34465F;box-shadow:0 0 0 5px color-mix(in srgb,#E8C98A 35%,transparent)}
+.k-calc .panel{background:linear-gradient(135deg,#E7EFF8,#EEE8F6);color:#34465F}
+.k-calc .panel .small{color:#5F6E84}.k-calc .panel .pill{background:#FFFFFF;color:#7D5F24;border:1px solid var(--p-gold)}
+.k-calc .panel .result-big{color:#7D5F24}
+.scale div{background:#DCE4EE;color:#5F6E84}
+.scale div.on{background:var(--p-gold);color:#34465F}
+.scale-l{color:#5F6E84}
+.legal-q{border-inline-start-color:var(--p-gold)}
+.docgrid input{accent-color:#7FBFA3}
+footer .co-logo{display:block;margin:0 auto 8px;border-radius:50%;box-shadow:0 2px 8px rgba(52,70,95,.12)}
+/* 5 ديسمبر: المرفقات واللغة الإنجليزية وصفحة الخصوصية */
+.attach{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.attach>span{flex-basis:100%}
+.filebtn{position:relative;cursor:pointer;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
+.filebtn:focus-within{outline:3px solid var(--sky,#A9CFE8);outline-offset:2px}
+#attachState:not(:empty){margin-top:8px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+#v-privacy ol,#v-privacy ul{padding-inline-start:1.3em;margin:.3em 0}#v-privacy li{margin:.35em 0}
+[dir=ltr] th,[dir=ltr] td,[dir=ltr] .door{text-align:left}
+.en-note{font-size:.85rem;opacity:.85;margin:6px 0}
+/* 5 ديسمبر (موافقة أحمد): لمسات مصرية رسمية فوق الباستيل — خط عناوين، قصاصة الجريدة، ختم «مُتحقق» */
+h1,h2,header .brand>span{font-family:'Amiri',serif;font-weight:700;letter-spacing:0}
+h1{font-size:2.05rem;line-height:1.45}h2{font-size:1.7rem;line-height:1.5}h3{font-family:'Amiri',serif;font-size:1.3rem}
+header .brand>span{font-size:1.65rem;line-height:1.25}header .brand small{font-family:'Tajawal',sans-serif}
+[dir=ltr] h1,[dir=ltr] h2,[dir=ltr] h3,[dir=ltr] header .brand>span{font-family:'Cairo',sans-serif}
+.clip{position:relative;display:block;margin:8px 0 2px;padding:8px 12px 7px;font-family:'Amiri',serif;font-size:.95rem;line-height:1.6;color:#4A4433;
+ background:#FFFCF3 repeating-linear-gradient(0deg,transparent 0 23px,rgba(176,138,62,.10) 23px 24px);border:1px solid #E3D6B5;border-top:0;border-radius:0 0 6px 6px;box-shadow:0 1px 2px rgba(120,96,40,.10)}
+.clip::before{content:"";position:absolute;inset-inline:0;top:-6px;height:6px;background:linear-gradient(-45deg,#FFFCF3 3px,transparent 0) 0 0/8px 6px repeat-x,linear-gradient(45deg,#FFFCF3 3px,transparent 0) 0 0/8px 6px repeat-x}
+.clip .clip-h{display:block;font-family:'Tajawal',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.02em;color:#8A7347;border-bottom:1px solid #E3D6B5;margin-bottom:3px;padding-bottom:2px}
+.clip .clip-ref{font-weight:700;color:#3E3726}
+:root[data-theme="dark"] .clip{background:#3A3528;color:#EFE6CF;border-color:#5C5240}:root[data-theme="dark"] .clip::before{display:none}:root[data-theme="dark"] .clip .clip-ref{color:#F6EBCF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .clip{background:#3A3528;color:#EFE6CF;border-color:#5C5240}:root:not([data-theme="light"]) .clip::before{display:none}:root:not([data-theme="light"]) .clip .clip-ref{color:#F6EBCF}}
+.stamp-row{display:flex;justify-content:flex-end;margin:6px 0 -4px}
+.stamp{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:96px;padding:6px 12px;border:3px double #4F8A6E;border-radius:10px;color:#3F7A5E;
+ transform:rotate(-5deg);font-family:'Amiri',serif;line-height:1.15;background:rgba(179,222,203,.18);opacity:.92;user-select:none}
+.stamp b{font-size:1.25rem;letter-spacing:.02em}.stamp span{font-family:'Tajawal',sans-serif;font-size:.66rem;font-weight:700}
+[dir=ltr] .stamp{transform:rotate(5deg)}[dir=ltr] .stamp b{font-family:'Cairo',sans-serif;font-size:1rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" style="flex:none"><rect x="1" y="1" width="22" height="22" rx="7" fill="#E8C98A"/><path d="M7 15.5c1.4 1.4 3 2 5 2s3.6-.6 5-2M8 9.5h.01M16 9.5h.01" stroke="#34465F" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span>رفيق الممول<small>مساعد إرشادي للتيسيرات الضريبية — نموذج أولي</small></span></div>
+    <div class="tools row">
+      <button id="fontUp" aria-label="تكبير الخط">أ+</button>
+      <button id="fontDown" aria-label="تصغير الخط">أ−</button>
+      <button id="themeBtn" aria-label="تبديل الوضع الليلي">الوضع</button>
+      <button data-go="limits">حدودنا</button>
+      <button data-go="privacy">الخصوصية</button>
+      <button id="langBtn" lang="en" aria-label="Switch to English">English</button>
+    </div>
+  </div>
+</header>
+<div class="banner">بيانات اصطناعية فقط. لا تكتب رقمك القومي أو الضريبي أو هاتفك أو بريدك. التقديرات استرشادية غير ملزمة.</div>
+
+<main>
+<!-- شاشة البداية: اختيار المسار -->
+<section id="v-start">
+  <h1>أهلاً بك في رفيق الممول</h1>
+  <p class="muted">من أنت؟ اختر بابك، وكل شيء بعد ذلك خطوة بخطوة.</p>
+  <div class="doors">
+    <button class="door pub" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>ممول أو مستثمر</b><span>احسب ضريبتك، واسأل بالكتابة أو بالصوت، واعرف ما ينقص أوراقك ومواعيدك.</span><span class="go">ابدأ من هنا</span></button>
+    <button class="door staff" data-go="staff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><b>موظف المصلحة</b><span>بحث سريع بالمادة والنص أثناء المقابلة، وتذاكر التحويل، ولوحة مؤشرات مجهولة الهوية.</span><span class="go">دخول الموظف</span></button>
+  </div>
+  <p class="small muted" style="margin-top:14px">في النموذج الأولي لا يوجد تسجيل دخول. في الإنتاج يدخل الموظف عبر نظام دخول المصلحة.</p>
+</section>
+
+<!-- مسار الممول -->
+<section id="v-home" class="hidden">
+  <div class="who">أنت في: مسار الممول <button data-go="start">تغيير</button></div>
+  <h1>ماذا تريد أن تعرف اليوم؟</h1>
+  <p class="muted">اختر زراً واحداً. كل شيء خطوة بخطوة.</p>
+  <div class="grid">
+    <button class="big hero acc-gold" data-go="calc"><div><b>احسب ضريبتي</b><br><span>أربع خطوات قصيرة، ثم بطاقة بالنتيجة والمادة والصفحة (قانون 6 لسنة 2025)</span></div><div class="rates"><i>0.4%</i><i>0.5%</i><i>0.75%</i><i>1%</i><i>1.5%</i></div></button>
+    <button class="big acc-cyan" data-go="ask"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>اسأل سؤالاً</b><span>بالكتابة أو بالصوت وبالعامية</span></button>
+    <button class="big acc-green" data-go="docs"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 14l2 2 3.5-4"/></svg></span><b>افحص أوراقي</b><span>ما الذي ينقصك قبل الانضمام</span></button>
+    <button class="big acc-orange" data-go="dates"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13v3l2 1"/></svg></span><b>مواعيد ومهل</b><span>عداد المهل وتذكير على تقويمك</span></button>
+    <button class="big acc-navy" data-go="glossary"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg></span><b>مترجم المصطلحات</b><span>كلمات الضرائب بلغة بسيطة</span></button>
+  </div>
+</section>
+
+<!-- مسار الموظف -->
+<section id="v-staff" class="hidden">
+  <div class="who">أنت في: مسار الموظف <button data-go="start">تغيير</button></div>
+  <h1>أدوات الموظف</h1>
+  <p class="muted">للإدارة العامة لخدمات المستثمرين والمأموريات أثناء المقابلات.</p>
+  <div class="grid">
+    <button class="big acc-cyan" data-go="officer"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M9 11h4M11 9v4"/></svg></span><b>وضع الموظف</b><span>بحث بالمادة والنص والتذاكر</span></button>
+    <button class="big acc-gold" data-go="ministry"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>لوحة المصلحة</b><span>مؤشرات مجمعة بلا أسماء، ورادار الغموض، ومحاكي الأثر</span></button>
+    <button class="big acc-green" data-go="limits"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>حدودنا وضماناتنا</b><span>ما نفعله وما لا نفعله</span></button>
+  </div>
+</section>
+
+<!-- الحاسبة: معالج بسؤال واحد في كل شاشة -->
+<section id="v-calc" class="hidden">
+  <button class="btn ghost back" data-go="home">رجوع</button>
+  <h2>حاسبة النظام المبسط</h2>
+  <div class="card" id="wiz"></div>
+  <div id="calcOut"></div>
+</section>
+
+<!-- اسأل -->
+<section id="v-ask" class="hidden">
+  <button class="btn ghost back" data-go="home">رجوع</button>
+  <h2>اسأل رفيق الممول</h2>
+  <div class="card">
+    <label for="askText">سؤالك</label>
+    <textarea id="askText" placeholder="مثال: مبيعاتي 2.5 مليون في السنة، أدفع كام؟"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="askBtn">اسأل</button>
+      <button class="btn ghost" id="micBtn">تكلم بالصوت</button>
+      <span class="small muted" id="micState"></span>
+    </div>
+    <div class="attach">
+      <span class="small muted">أو أرفق سؤالك:</span>
+      <label class="btn ghost filebtn">ملف نصي<input type="file" id="askFile" accept=".txt,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+      <label class="btn ghost filebtn">ملف صوتي<input type="file" id="askAudio" accept="audio/*,.ogg,.opus,.mp3,.m4a,.wav,.aac,.flac,.webm"></label>
+      <label class="btn ghost filebtn">صورة سؤال أو خطاب<input type="file" id="askImg" accept="image/*" capture="environment"></label>
+    </div>
+    <div id="attachState" class="small" aria-live="polite"></div>
+    <p class="small muted">يُحجب أي رقم قومي أو ضريبي أو هاتف أو بريد قبل الإرسال. الملف النصي يُقرأ على جهازك ولا يُرسل؛ نضع نصه في خانة السؤال لتراجعه أولاً.</p>
+  </div>
+  <div id="askOut"></div>
+</section>
+
+<!-- فحص الأوراق -->
+<section id="v-docs" class="hidden">
+  <button class="btn ghost back" data-go="home">رجوع</button>
+  <h2>فاحص الأوراق</h2>
+  <div class="card">
+    <p>علّم ما لديك، وسنقول لك ما ينقصك للانضمام للنظام المبسط (قرار 420 لسنة 2025 م1 وم3).</p>
+    <div id="docList" class="docgrid"></div>
+    <label for="docImg">صورة نموذج (اختياري، نموذج اصطناعي فقط)</label>
+    <input type="file" id="docImg" accept="image/*" capture="environment">
+    <div id="docPreview"></div>
+    <p class="small muted" id="docPrivacy">الصورة تبقى على جهازك ولا تُرسل إلا إذا ضغطت «اقرأ الصورة». لا نحفظها. استخدم نموذجاً اصطناعياً فقط، لا مستنداً حقيقياً.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <button class="btn" id="docCheck">ماذا ينقصني؟</button>
+      <button class="btn ghost" id="docRead" disabled>اقرأ الصورة</button>
+    </div>
+  </div>
+  <div id="docOut"></div>
+</section>
+
+<!-- المواعيد -->
+<section id="v-dates" class="hidden">
+  <button class="btn ghost back" data-go="home">رجوع</button>
+  <h2>عداد المهل</h2>
+  <div class="countdown" id="countdown"></div>
+  <p class="small muted">التذكير يُحفظ كملف على جهازك (ics) ويُضاف لتقويمك. لا نحتفظ بأي بيانات اتصال.</p>
+</section>
+
+<!-- المصطلحات -->
+<section id="v-glossary" class="hidden">
+  <button class="btn ghost back" data-go="home">رجوع</button>
+  <h2>مترجم المصطلحات</h2>
+  <div class="card"><input type="text" id="glossQ" placeholder="ابحث عن كلمة، مثل: وعاء"><dl class="gloss" id="glossList"></dl></div>
+</section>
+
+<!-- وضع الموظف -->
+<section id="v-officer" class="hidden">
+  <button class="btn ghost back" data-go="staff">رجوع</button>
+  <h2>وضع الموظف الخبير</h2>
+  <div class="card">
+    <label for="offQ">ابحث برقم المادة أو القانون أو كلمة</label>
+    <div class="row"><input type="text" id="offQ" placeholder="مثال: م10 أو بطاقة مؤقتة" style="flex:1"><button class="btn" id="offBtn">بحث</button></div>
+  </div>
+  <div id="offOut"></div>
+</section>
+
+<!-- لوحة المصلحة -->
+<section id="v-ministry" class="hidden">
+  <button class="btn ghost back" data-go="staff">رجوع</button>
+  <h2>لوحة المصلحة</h2>
+  <div class="tabs"><button class="btn ghost" id="loadStats">الإحصاءات المجهولة</button><button class="btn ghost" id="loadRadar">رادار الغموض</button></div>
+  <div id="minOut" class="card muted">تظهر هنا البيانات عند الاتصال بالخادم. تُخفى أي مجموعة أقل من 5.</div>
+  <div class="card">
+    <h3>محاكي أثر تعديل الشرائح</h3>
+    <p class="small muted">أرقام تجريبية موسومة: توزيع افتراضي لعدد 1,000 مشروع، وليس بيانات المصلحة.</p>
+    <div class="row">
+      <label style="flex:1">نسبة الشريحة الأولى %<input type="number" id="simR1" step="0.05" value="0.4"></label>
+      <label style="flex:1">نسبة الشريحة الثانية %<input type="number" id="simR2" step="0.05" value="0.5"></label>
+      <label style="flex:1">سقف الشريحة الأولى (جنيه)<input type="number" id="simCap" step="50000" value="500000"></label>
+    </div>
+    <button class="btn" id="simBtn" style="margin-top:10px">احسب الأثر التجريبي</button>
+    <div id="simOut"></div>
+  </div>
+</section>
+
+<!-- الخصوصية -->
+<section id="v-privacy" class="hidden">
+  <button class="btn ghost back" data-go="start">رجوع</button>
+  <h2>الخصوصية وحماية بياناتك</h2>
+  <div class="card acc-green">
+    <h3>باختصار</h3>
+    <p>لا نطلب اسمك ولا رقمك القومي أو الضريبي ولا هاتفك أو بريدك، ولا نحتاجها لنجيبك. اكتب سؤالك بدونها.</p>
+  </div>
+  <div class="card">
+    <h3>ما الذي يحدث لسؤالك؟</h3>
+    <ol>
+      <li>قبل الإرسال يحجب جهازك تلقائياً أي رقم قومي أو ضريبي أو هاتف أو بريد أو كلمة مرور، ثم يحجبها الخادم مرة ثانية قبل وصول النص للنموذج اللغوي.</li>
+      <li>الحساب يتم بمحرك ثابت على جهازك أو على الخادم، والنموذج اللغوي لا يحسب.</li>
+      <li>لا نحفظ نص سؤالك في السجل. السجل يحفظ فقط: الوقت، ونوع الطلب، وأرقام القواعد المستخدمة، ودرجة الثقة، وهل حُوّل لموظف.</li>
+      <li>إذا حُوّل سؤالك لموظف يُحفظ نصه بعد الحجب مع ملخص قصير بلا بيانات شخصية، ليرد عليك الموظف.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>الملفات والصور والصوت</h3>
+    <ul>
+      <li>الملف النصي (txt أو docx أو pdf) يُقرأ على جهازك ولا يُرسل. نضع نصه في خانة السؤال لتراجعه وتحذف ما لا تريد قبل الإرسال.</li>
+      <li>الصورة والملف الصوتي لا يمكن حجب ما بداخلهما قبل الإرسال، لذلك يُرسلان للنموذج للتفريغ فقط بعد موافقتك، ولا نحفظهما في أي مكان، ويُحجب النص الناتج قبل أن يعود إليك. هذه الخاصية مغلقة افتراضياً على الخادم.</li>
+      <li>في النموذج الأولي استخدم بيانات ونماذج اصطناعية فقط، لا مستندات حقيقية.</li>
+    </ul>
+  </div>
+  <div class="card acc-cyan">
+    <h3>الحذف التلقائي</h3>
+    <ul>
+      <li>السجل المجهول يُحذف تلقائياً بعد <b>90 يوماً</b>.</li>
+      <li>تذاكر التحويل المغلقة تُحذف تلقائياً بعد <b>180 يوماً</b>.</li>
+      <li>المدتان قابلتان للتعديل من إعدادات الخادم، والحذف يعمل يومياً دون تدخل.</li>
+      <li>التذكير بالمهل ملف (ics) يُحفظ على جهازك وحدك، ولا نحتفظ بأي بيانات اتصال.</li>
+      <li>المؤشرات في لوحة المصلحة مجمعة، وتُخفى أي مجموعة أقل من 5.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>الأساس</h3>
+    <p class="small">نلتزم بمبدأ تقليل البيانات وتحديد مدة الحفظ وفق قانون حماية البيانات الشخصية رقم 151 لسنة 2020 ولائحته التنفيذية، وسرية البيانات الضريبية. القانون لا يحدد عدد أيام، بل يلزم بمدة واضحة مرتبطة بالغرض ومعلنة، فحددنا 90 و180 يوماً. أرقام المواد ورقم قرار اللائحة: غير متحقق منها في نصوصنا المحفوظة بعد.</p>
+    <p class="small muted">النموذج الأولي يستخدم المستوى المجاني من Gemini، وقد تستخدم Google مدخلاته لتحسين خدماتها؛ لذلك نحجب البيانات قبل الإرسال ونستخدم بيانات اصطناعية فقط. في الإنتاج: نموذج مفتوح المصدر داخل بنية حكومية.</p>
+  </div>
+</section>
+
+<!-- الحدود -->
+<section id="v-limits" class="hidden">
+  <button class="btn ghost back" data-go="start">رجوع</button>
+  <h2>حدودنا وما لا نفعله</h2>
+  <div class="card">
+    <ul>
+      <li>نقدم تقديراً استرشادياً غير ملزم لضريبة الدخل في النظام المبسط فقط (قانون 6 لسنة 2025). القيمة المضافة تُحسب منفصلة.</li>
+      <li>لسنا بديلاً عن مصلحة الضرائب أو المحاسب، ولا نتصل بأنظمة المصلحة.</li>
+      <li>كل إجابة مربوطة بقانون ومادة وتاريخ سريان. ما لم نتحقق منه نكتب عنه «غير متحقق».</li>
+      <li>إذا قلت ثقتنا في الإجابة عن 85% نحوّل سؤالك لموظف مختص.</li>
+      <li>لا نطلب ولا نحفظ رقماً قومياً أو ضريبياً أو هاتفاً أو بريداً، ولا نحفظ نص سؤالك في السجل.</li>
+      <li>لا نساعد في التهرب أو التحايل الضريبي.</li>
+      <li>السجلات تُحذف تلقائياً بعد مدة محددة. التفاصيل في <button class="linkbtn" data-go="privacy">صفحة الخصوصية</button>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><img class="co-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAMAAACwUBm+AAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjgyMzAwOWYwLWUwMDEtNDc4Ni04MDU3LWQwZDY2OTU3Y2E5MgAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoJr9Z/YIjtxhFYoPG4hWbCwAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6YTVhMGYxOTItOWNmMi00ZTBkLWJkYTEtMzZjNDM5ODIxN2E1bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaHfc5N41vx+7HfO1NVIM/jgAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIJJbakSD8bi/a/D3oLWX7L8LGPCSk+gYpiyCxAZc/b6jpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2jDh5yGluDRGM6cE9g6LxYmAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFgg2GjxT1itQdD8JcjqTpLOpdFxf8Bvz+ur5G5BUcOnj35kbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo4MjMwMDlmMC1lMDAxLTQ3ODYtODA1Ny1kMGQ2Njk1N2NhOTIvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo5NDlmZTNkZS0wMTJhLTRmNjEtYTk5My1jOTJhZTBkNGM0MTFyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggkltqRIPxuL9r8PegtZfsvwsY8JKT6BimLILEBlz9vqOiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIGIBD+AV/J5q7QSzf4IqRM2rp04eatuMTqYvNWg/pM3JomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYINVnTTFcgqmEYDsxk2tATjBywB6vV5nWEvsF2OpWb7kHdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="شعار شوجر لايف للتدريب" width="56" height="56"><span>رفيق الممول — نموذج أولي لهاكاثون الذكاء الاصطناعي في المالية العامة (TAX-02) — شوجر لايف للتدريب</span></footer>
+
+<script>
+/* ضع هنا رابط تطبيق الويب بعد نشر Apps Script (ينتهي بـ /exec). اتركه فارغاً لتعمل الحاسبة محلياً. */
+const API_URL = "https://script.google.com/macros/s/AKfycbyCx1_J0W-HYrejbP8Mq1yuSStUD1p3Pt5Mkk5Cke5xm3ZzvjAT0Q-M-GS0KB1aTiQ/exec";
+
+/* ===== محرك الحساب calcLaw6 النسخة 1.1 (منسوخ حرفياً من المرجع، القسم C5) ===== */
+/**
+ * رفيق الممول — محرك حساب قانون 6 لسنة 2025 (نسخة 1.1 — 3 ديسمبر 2026)
+ * المصادر:
+ *  - قانون 6/2025 (الجريدة الرسمية العدد 6 مكرر (و) في 12-2-2025): م3، م4، م6 (ص9)، م10 (ص10-11).
+ *  - قاعدة التقريب: م8 من قانون 91/2005 كما استُبدلت بالقانون 7/2024 (الجريدة الرسمية العدد 7 مكرر (أ) في 21-2-2024، ص3):
+ *    «ويتم تقريب مجموع صافي الدخل السنوى عند حساب الضريبة لأقرب عشرة جنيهات أقل»،
+ *    وتسري على النظام المبسط بإحالة م6 من قانون 6/2025 (لا نص خاص بالتقريب في قانون 6).
+ * التغيير عن 1.0: وعاء الضريبة (حجم الأعمال) يُقرَّب لأقرب عشرة جنيهات أقل قبل تطبيق النسبة.
+ * مبلغ الضريبة الناتج يُعرض بالقروش (تقريب نصف لأعلى لكسر القرش عند نسبة 0.75%) — لا نص يحدد تقريب مبلغ الضريبة نفسه.
+ * النطاق: ضريبة الدخل المبسطة فقط. تقدير استرشادي غير ملزم.
+ */
+const DISCLAIMER = "تقدير استرشادي غير ملزم وفق القانون 6 لسنة 2025، وليس فتوى ولا رأياً ملزماً لمصلحة الضرائب المصرية. يشمل ضريبة الدخل المبسطة فقط، والقيمة المضافة تُحسب منفصلة.";
+const ROUNDING_SOURCE = "تقريب الوعاء لأقرب عشرة جنيهات أقل: م8 قانون 91/2005 المستبدلة بالقانون 7/2024 (ص3) بإحالة م6 قانون 6/2025 (ص9)";
+const CEILING = 20000000;          // م10: عشرين مليون جنيه
+const OVERSHOOT_MAX = 24000000;    // م10: تجاوز لا يجاوز 20%
+const BRACKETS = [                 // [حد أدنى شامل، حد أعلى غير شامل، نقطة أساس]
+  [0,        500000,   40],        // 0.4%
+  [500000,   2000000,  50],        // 0.5%
+  [2000000,  3000000,  75],        // 0.75%
+  [3000000,  10000000, 100],       // 1%
+  [10000000, 20000001, 150]        // 1.5% (حتى 20 مليون شاملاً)
+];
+
+// تقريب الوعاء لأقرب عشرة جنيهات أقل (بالقروش لتفادي أخطاء الفاصلة العائمة)
+function roundBaseDown10(revenue) {
+  const cents = Math.round(revenue * 100);
+  return Math.floor(cents / 1000) * 10;   // جنيهات صحيحة من مضاعفات 10
+}
+// الضريبة بالقروش = الوعاء المقرَّب × النسبة، مع تقريب نصف لأعلى لكسر القرش
+function taxFromBp(revenue, bp) {
+  const baseCents = roundBaseDown10(revenue) * 100;
+  const taxCents = Math.floor((baseCents * bp * 2 + 10000) / 20000);
+  return taxCents / 100;
+}
+
+function calcLaw6(p) {
+  const {
+    annualRevenue,
+    isProfessionalConsulting = false,
+    top2ClientsSharePct = 0,
+    isArtificialSplitting = false,
+    isEInvoiceCompliant = true,
+    usedOvershootBefore = false
+  } = p || {};
+  const base = { disclaimer: DISCLAIMER, law: "قانون 6 لسنة 2025" };
+  if (typeof annualRevenue !== "number" || !Number.isFinite(annualRevenue) || annualRevenue <= 0)
+    return { ...base, status: "INVALID_INPUT", eligible: false, message: "أدخل رقماً موجباً لحجم الأعمال السنوي بالجنيه." };
+  if (isProfessionalConsulting && top2ClientsSharePct >= 90)
+    return { ...base, status: "EXCLUDED_CONSULTING", eligible: false, article: "م4 بند 1 (ص9)",
+      message: "الاستشارات المهنية التي يتحقق 90% على الأقل من حجم أعمالها من شخص أو شخصين لا يسري عليها النظام المبسط، ويجوز لوزير المالية استثناء بعض الأنشطة." };
+  if (isArtificialSplitting)
+    return { ...base, status: "EXCLUDED_SPLITTING", eligible: false, article: "م4 بند 2 (ص9)",
+      message: "المشروعات التي تقسّم أو تجزّئ نشاطاً قائماً دون مبرر اقتصادي لا تستفيد، ويقع عبء الإثبات على المصلحة." };
+  if (!isEInvoiceCompliant)
+    return { ...base, status: "CONDITION_EINVOICE", eligible: "conditional", article: "م3 (ص9)",
+      message: "من شروط الاستفادة الانضمام للمنظومات الإلكترونية ومنها الفاتورة أو الإيصال الإلكتروني وإصدارها، وتقديم الإقرارات في مواعيدها." };
+  const roundedBase = roundBaseDown10(annualRevenue);
+  if (annualRevenue > CEILING) {
+    if (annualRevenue <= OVERSHOOT_MAX && !usedOvershootBefore)
+      return { ...base, status: "OVERSHOOT_ONCE", eligible: true, article: "م10 الفقرة الأخيرة (ص11)",
+        ratePct: 1.5, roundedBase, estimatedTax: taxFromBp(annualRevenue, 150), rounding: ROUNDING_SOURCE,
+        message: "تجاوز لا يجاوز 20% ولمرة واحدة خلال 5 سنوات من طلب الاستفادة: يستمر المشروع بسعر 1.5%. إذا زاد التجاوز على هذه النسبة أو تكرر خلال المدة تنتهي الاستفادة من السنة التالية." };
+    return { ...base, status: "BENEFIT_ENDS_NEXT_YEAR", eligible: "ends_next_year", article: "م10 الفقرة الأخيرة (ص11)",
+      ratePct: 1.5, roundedBase, estimatedTax: taxFromBp(annualRevenue, 150), rounding: ROUNDING_SOURCE,
+      message: "تجاوز الحجم 20% أو تكرر التجاوز خلال المدة: «تنتهي استفادة المشروع من أحكام هذا القانون من السنة التالية» (نص م10). النص لا يحدد سعراً مختلفاً لسنة التجاوز نفسها، والرقم المعروض بسعر 1.5% قراءة حرفية للنص." };
+  }
+  const b = BRACKETS.find(([lo, hi]) => annualRevenue >= lo && annualRevenue < hi);
+  return { ...base, status: "ELIGIBLE", eligible: true, article: "م10 (ص10)",
+    ratePct: b[2] / 100, roundedBase, estimatedTax: taxFromBp(annualRevenue, b[2]), rounding: ROUNDING_SOURCE,
+    forms: { join: "نموذج (1/10) طلبات", optOut: "نموذج (1/11) طلبات (بعد 5 سنوات على الأقل)", annualReturn: "نموذج (20) إقرارات" },
+    books: ["سجل الأصول الثابتة", "سجل مخزون الخامات", "دفتر يومية المبيعات", "دفتر يومية المشتريات", "دفتر ملخص الضريبة", "الفاتورة/الإيصال الإلكتروني"],
+    notes: ["إقرار القيمة المضافة كل 3 أشهر (م12)", "الفحص بعد 5 سنوات من طلب الاستفادة (م12)", "لا خصم ولا دفعات تحت الحساب (م11)", "لا عدول قبل مرور 5 سنوات (م5)", "بدء الاستفادة من اليوم التالي لتقديم الطلب: بيان المصلحة 12-11-2025 وليس نص القانون"] };
+}
+
+/* ===== نسخة محلية من قاعدة المعرفة لوضع الموظف والبطاقات (تُستبدل ببيانات الخادم عند الاتصال) ===== */
+const LOCAL_KB = [{"Rule_ID": "KB-001", "Law": "قانون 6 لسنة 2025", "Article": "م1", "Page": "ص8", "Topic": "نطاق النظام المبسط", "Official_Text": "", "Simple_AR": "المشروعات التي لا يتجاوز حجم أعمالها السنوي 20 مليون جنيه وتطلب الاستفادة، ومنها الأنشطة المهنية، مسجلة أو غير مسجلة.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (1/10) طلبات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-002", "Law": "قانون 6 لسنة 2025", "Article": "م10", "Page": "ص10", "Topic": "شرائح الضريبة", "Official_Text": "", "Simple_AR": "أقل من 500 ألف 0.4%، ومن 500 ألف لأقل من 2 مليون 0.5%، ومن 2 لأقل من 3 ملايين 0.75%، ومن 3 لأقل من 10 ملايين 1%، ومن 10 إلى 20 مليوناً 1.5%. النسبة على كامل حجم الأعمال وليست تصاعدية، وهي ضريبة الدخل فقط.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (20) إقرارات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-003", "Law": "قانون 6 لسنة 2025", "Article": "م10 الفقرة الأخيرة", "Page": "ص11", "Topic": "تجاوز 20 مليوناً", "Official_Text": "وحال تجاوز حجم الأعمال السنوى للمشروع عشرين مليون جنيه عن أي سنة خلال مدة خمس سنوات من تاريخ طلب الاستفادة من أحكام هذا القانون بنسبة لا تجاوز (20%) ولمرة واحدة يستمر المشروع فى الاستفادة من هذه الأحكام وفقاً لسعر الضريبة المقرر بالبند رقم (5) من هذه المادة، فإذا تم تجاوز حجم الأعمال السنوى للمشروع هذه النسبة أو تكرار تحققها خلال المدة المذكورة تنتهى استفادة المشروع من أحكام هذا القانون من السنة التالية", "Simple_AR": "أول تجاوز حتى 24 مليوناً يستمر بسعر 1.5% لمرة واحدة خلال 5 سنوات. أكثر من 24 مليوناً أو تجاوز ثانٍ: تنتهي الاستفادة من السنة التالية (والدليل الرسمي ص23 متسق).", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-004", "Law": "قانون 6 لسنة 2025 + تعليمات 25 لسنة 2025", "Article": "م11 + بند 13", "Page": "ص11 (م11؛ تعليمات 25 لم تُنشر في الجريدة)", "Topic": "الخصم والدفعات المقدمة", "Official_Text": "", "Simple_AR": "مشروعات النظام المبسط غير خاضعة للخصم والتحصيل تحت حساب الضريبة ولا للدفعات المقدمة.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-005", "Law": "قرار وزير المالية 420 لسنة 2025", "Article": "م1 وم2", "Page": "ص2", "Topic": "النماذج", "Official_Text": "", "Simple_AR": "طلب الانضمام إلكترونياً على النموذج (1/10) طلبات، وطلب العدول بعد 5 سنوات على الأقل على (1/11) طلبات، والإقرار السنوي على النموذج (20) إقرارات.", "Effective_Date": "2025-10-24", "Expiry_Date": "", "Status": "مؤكد", "Forms": "(1/10) و(1/11) طلبات، (20) إقرارات", "Alternative": "", "Source": "الوقائع المصرية العدد 237 تابع (د) 23-10-2025"}, {"Rule_ID": "KB-006", "Law": "قرار وزير المالية 420 لسنة 2025", "Article": "م3", "Page": "ص3", "Topic": "الدفاتر والسجلات", "Official_Text": "", "Simple_AR": "سجلان: الأصول الثابتة ومخزون الخامات. ثلاثة دفاتر: يومية المبيعات ويومية المشتريات وملخص الضريبة. ومستند: الفاتورة أو الإيصال الإلكتروني بحسب الأحوال. ورقياً أو إلكترونياً.", "Effective_Date": "2025-10-24", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الوقائع المصرية العدد 237 تابع (د) 23-10-2025"}, {"Rule_ID": "KB-007", "Law": "قانون 6 لسنة 2025", "Article": "م3", "Page": "ص9", "Topic": "شروط الاستفادة", "Official_Text": "", "Simple_AR": "تقديم الإقرارات في مواعيدها، والانضمام للمنظومات الإلكترونية ومنها الفاتورة أو الإيصال الإلكتروني وإصدارها.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-008", "Law": "قانون 6 لسنة 2025", "Article": "م4", "Page": "ص9", "Topic": "من لا يسري عليهم النظام", "Official_Text": "", "Simple_AR": "الاستشارات المهنية التي يتحقق 90% فأكثر من حجم أعمالها من شخص أو شخصين، ومن يقسّم نشاطاً قائماً دون مبرر اقتصادي (عبء الإثبات على المصلحة). لوزير المالية استثناء أنشطة من البند الأول.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-009", "Law": "قانون 6 لسنة 2025", "Article": "م5", "Page": "ص9", "Topic": "العدول", "Official_Text": "", "Simple_AR": "لا عدول عن طلب الاستفادة قبل مرور 5 سنوات من اليوم التالي لتقديم الطلب.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (1/11) طلبات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-010", "Law": "قانون 6 لسنة 2025", "Article": "م12", "Page": "ص11", "Topic": "الإقرارات والفحص", "Official_Text": "", "Simple_AR": "إقرار ضريبة الدخل سنوي مستقل. إقرار القيمة المضافة كل 3 أشهر خلال الشهر التالي مع السداد. المرتبات: إقرار التسوية السنوية فقط. الفحص بعد 5 سنوات من طلب الاستفادة.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-011", "Law": "قانون 6 لسنة 2025", "Article": "م16", "Page": "ص12", "Topic": "تاريخ السريان", "Official_Text": "", "Simple_AR": "يُعمل بالقانون من أول الشهر التالي لنشره، أي من 1 مارس 2025 (وليس 13 فبراير 2025).", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-012", "Law": "قانون 91 لسنة 2005 (م8 المستبدلة بالقانون 7 لسنة 2024) + قانون 6 لسنة 2025 م6", "Article": "م8 + م6", "Page": "ص3 (7/2024) + ص9 (6/2025)", "Topic": "تقريب الوعاء", "Official_Text": "ويتم تقريب مجموع صافي الدخل السنوى عند حساب الضريبة لأقرب عشرة جنيهات أقل", "Simple_AR": "حجم الأعمال يُقرَّب لأقرب عشرة جنيهات أقل قبل تطبيق النسبة، بإحالة م6 من قانون 6 للقانون الضريبي فيما لم يرد فيه نص.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 7 مكرر (أ) 21-2-2024 + الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-013", "Law": "قانون 7 لسنة 2025", "Article": "م45 مكرراً", "Page": "ص13", "Topic": "سقف مقابل التأخير", "Official_Text": "", "Simple_AR": "مقابل التأخير أو الضريبة الإضافية لا يتجاوز 100% من أصل الضريبة، ويسري بأثر رجعي على الفترات السابقة (تعليمات 25/2025 بند 11).", "Effective_Date": "2025-02-13", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-014", "Law": "قانون 150 لسنة 2026", "Article": "م27 مكرراً", "Page": "ص8-9", "Topic": "البطاقة الضريبية المؤقتة", "Official_Text": "", "Simple_AR": "بطاقة مؤقتة 8 أشهر بطلب الممول لاستكمال التأسيس والترخيص، ولا تُستخدم في إصدار الفواتير أو الإيصالات الإلكترونية.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-015", "Law": "قانون 151 لسنة 2026", "Article": "م42 (بعد الاستدراك)", "Page": "ص11-12", "Topic": "ضريبة التصرفات العقارية", "Official_Text": "يعتبر تصرفاً خاضعاً للضريبة التصرف بالبيع أو الوصية أو التبرع أو بالهبة، لغير الأصول أو الأزواج أو الفروع، أو تقرير حق انتفاع على العقار أو تأجيره لمدة تزيد على خمسين عاماً", "Simple_AR": "2.5% من إجمالي قيمة التصرف بلا تخفيض، والسداد خلال 60 يوماً. التصرف للأصول أو الأزواج أو الفروع غير خاضع بظاهر النص.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026 + استدراك العدد 32 مكرر 8-8-2026"}, {"Rule_ID": "KB-016", "Law": "قانون 152 لسنة 2026", "Article": "", "Page": "ص20", "Topic": "إنهاء المنازعات", "Official_Text": "", "Simple_AR": "تجديد العمل بقانون 79 لسنة 2016 لإنهاء المنازعات الضريبية حتى 31 ديسمبر 2026.", "Effective_Date": "2026-07-29", "Expiry_Date": "2026-12-31", "Status": "مؤكد", "Forms": "", "Alternative": "بعد انتهاء المهلة يُراجع الممول المصلحة", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-017", "Law": "قانون 149 لسنة 2026", "Article": "م1 من قانون 149 (تستبدل م3 فقرة أولى وم30 فقرة أولى بند 3 من قانون 67/2016)", "Page": "ص4 (السعر العام) + ص5 (رد الرصيد)", "Topic": "القيمة المضافة ورد الرصيد", "Official_Text": "", "Simple_AR": "السعر العام 14%. يُرد الرصيد الدائن لأكثر من 4 فترات متتالية، وفي مشروعات قانون 6 لأكثر من 3 أشهر.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-018", "Law": "قانون 151 لسنة 2026", "Article": "م56 مكرراً", "Page": "ص14", "Topic": "توزيعات الأرباح", "Official_Text": "", "Simple_AR": "ضريبة توزيعات الأرباح 10%، و5% للمقيدة بالبورصة.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-019", "Law": "قانون 151 لسنة 2026", "Article": "م4 من مواد الإصدار", "Page": "ص17-18", "Topic": "التسوية بأثر رجعي", "Official_Text": "", "Simple_AR": "للمنشآت حتى 10 ملايين عن الفترات من 1-1-2023 إلى ما قبل مارس 2025: من 1 لأقل من 2 مليون 0.5%، ومن 2 لأقل من 3 ملايين 0.75%، ومن 3 إلى 10 ملايين 1%. وأقل من مليون مبالغ ثابتة: ألف جنيه (أقل من 250 ألفاً)، و2,500 (250 لأقل من 500 ألف)، و5,000 (500 ألف لأقل من مليون). وللممول اختيار المحاسبة بقانون الدخل.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026 + استدراك العدد 32 مكرر 8-8-2026"}, {"Rule_ID": "KB-020", "Law": "قانون 5 لسنة 2025 + قرار 167 لسنة 2025", "Article": "م2 وم6", "Page": "قانون 5: م2 ص3-4، م6 ص5-6 + قرار 167: ص2", "Topic": "تسوية الأوضاع", "Official_Text": "", "Simple_AR": "مهلة طلب التسجيل وإنهاء المنازعات مُدت حتى 12-8-2025 بالقرار 167. لا نعلم بمد لاحق ولا نجزم بنفيه.", "Effective_Date": "2025-02-13", "Expiry_Date": "2025-08-12", "Status": "منتهي", "Forms": "", "Alternative": "يُراجع الممول المصلحة لمعرفة أي مد لاحق", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025 + الوقائع المصرية العدد 103 تابع 10-5-2025"}, {"Rule_ID": "KB-021", "Law": "قانون 148 لسنة 2026", "Article": "", "Page": "ص3", "Topic": "رسم تنمية الموارد", "Official_Text": "", "Simple_AR": "رسم مغادرة البلاد 100 جنيه (باستثناءات لسائقي النقل)، والأسمنت 35 جنيهاً للطن المنتَج.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-022", "Law": "إعلان مصلحة الضرائب 1-7-2026", "Article": "", "Page": "لا ينطبق (إعلان وليس نصاً منشوراً بالجريدة)", "Topic": "القائمة البيضاء وكارت التميز", "Official_Text": "", "Simple_AR": "مبادرة معلنة (بلاتينيوم وذهبي وفضي)، ولم تصدر لائحتها بعد.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "", "Source": ""}, {"Rule_ID": "KB-023", "Law": "بيان مصلحة الضرائب 12-11-2025", "Article": "", "Page": "لا ينطبق (بيان وليس نصاً منشوراً بالجريدة)", "Topic": "بدء الاستفادة", "Official_Text": "", "Simple_AR": "بحسب بيان المصلحة: الاستفادة تبدأ من اليوم التالي لتقديم الطلب. ليس نصاً في قانون 6 ولا القرار 420.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "", "Source": ""}, {"Rule_ID": "KB-024", "Law": "قانون 153 لسنة 2026", "Article": "م1 (تستبدل م83 مكرراً من قانون الدمغة 111 لسنة 1980)", "Page": "ص21 (والتزام جهة التسوية يكمل ص22)", "Topic": "ضريبة الدمغة على بيع الأوراق المالية", "Official_Text": "", "Simple_AR": "ضريبة دمغة على إجمالي عمليات بيع الأوراق المالية المقيدة بالبورصة (عدا وثائق الاستثمار): 0.5 في الألف على المشتري و0.5 في الألف على البائع، أو 0.25 في الألف على كل منهما لعمليات الشراء والبيع في اليوم نفسه. ويُلغى م5 من قانون 199 لسنة 2020. لا يتعلق بالنظام المبسط.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-025", "Law": "إعلان مصلحة الضرائب 2-2-2026", "Article": "", "Page": "لا ينطبق (إعلان وليس نصاً منشوراً بالجريدة)", "Topic": "تمويل المنضمين للنظام المبسط", "Official_Text": "", "Simple_AR": "أعلنت المصلحة تمويلاً للمشروعات المنضمة للنظام المبسط بالتعاون مع جهاز تنمية المشروعات المتوسطة والصغيرة ومتناهية الصغر. شروط التمويل وقيمته غير متحقق منها في نص منشور.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "يستعلم الممول من جهاز تنمية المشروعات أو المصلحة عن الشروط", "Source": "إعلان بوابة مصلحة الضرائب 2-2-2026"}, {"Rule_ID": "KB-026", "Law": "إعلان مصلحة الضرائب 20-1-2026 + تعليمات 46 لسنة 2025", "Article": "", "Page": "لا ينطبق (إعلان وتعليمات تنفيذية غير منشورة بالجريدة)", "Topic": "المقاصة الإلكترونية", "Official_Text": "", "Simple_AR": "أعلنت المصلحة تطوير المقاصة الإلكترونية بين الأرصدة الدائنة والمدينة للممول. وتعليمات 46 لسنة 2025 تنظم هذه المقاصة. التفاصيل الإجرائية تُراجع مع المصلحة.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "", "Source": "إعلان بوابة مصلحة الضرائب 20-1-2026 + تعليمات 46 لسنة 2025"}];
+
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+/* ===== اللغة: عربية (الأصل) أو إنجليزية ===== */
+let LANG = safeGet('rafeeq_lang') === 'en' ? 'en' : 'ar';
+const t = (ar, en) => LANG === 'en' ? en : ar;
+// تحويل المراجع القانونية للإنجليزية: «قانون 6 لسنة 2025 م10 (ص10)» ← «Law 6 of 2025 Art. 10 (p. 10)»
+function enRef(x) {
+  if (LANG !== 'en' || !x) return x;
+  return String(x).replace(/قانون\s*(\d+)\s*لسنة\s*(\d+)/g, 'Law $1 of $2').replace(/القانون\s*(\d+)\s*لسنة\s*(\d+)/g, 'Law $1 of $2')
+    .replace(/قرار وزير المالية\s*(\d+)/g, 'Minister of Finance Decree $1').replace(/قرار\s*(\d+)/g, 'Decree $1').replace(/قانون\s*(\d+)/g, 'Law $1')
+    .replace(/تعليمات\s*(\d+)/g, 'Instructions $1').replace(/الفقرة الأخيرة/g, 'last para.').replace(/من مواد الإصدار/g, 'of the issuing articles').replace(/مكرراً/g, 'bis')
+    .replace(/\(بعد الاستدراك\)/g, '(after correction)').replace(/بند\s*(\d+)/g, 'item $1').replace(/م(\d+)/g, 'Art. $1').replace(/ص(\d+)/g, 'p. $1').replace(/لسنة/g, 'of').replace(/،/g, ',');
+}
+
+/* ===== التنقل ===== */
+const views = ['start', 'home', 'staff', 'calc', 'ask', 'docs', 'dates', 'glossary', 'officer', 'ministry', 'limits', 'privacy'];
+let curView = 'start';
+function go(v) {
+  curView = v;
+  views.forEach(x => $('#v-' + x).classList.toggle('hidden', x !== v));
+  if (v === 'calc') startWizard();
+  if (v === 'dates') renderCountdown();
+  if (v === 'glossary') renderGlossary('');
+  if (v === 'docs') renderDocList();
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+/* ===== الخط والوضع ===== */
+let fs = Number(safeGet('rafeeq_fs')) || 18;
+function applyFs() { document.documentElement.style.setProperty('--fs', fs + 'px'); safeSet('rafeeq_fs', fs); }
+$('#fontUp').onclick = () => { fs = Math.min(26, fs + 2); applyFs(); };
+$('#fontDown').onclick = () => { fs = Math.max(14, fs - 2); applyFs(); };
+applyFs();
+$('#themeBtn').onclick = () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+};
+
+/* ===== حارس الخصوصية في المتصفح ===== */
+function toLatin(s) { return String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x0660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x06F0); }
+function maskPII(text) {
+  let t = toLatin(text); const hits = [];
+  const rep = (re, label) => { t = t.replace(re, () => { hits.push(label); return '[' + label + ' محجوب]'; }); };
+  rep(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, 'بريد');
+  rep(/(?:كلمة\s*(?:ال)?سر|باسورد|password|pass)\s*[:=]?\s*\S+/gi, 'كلمة مرور');
+  rep(/(?<!\d)\d(?:[\s-]?\d){13}(?!\d)/g, 'رقم قومي');
+  rep(/(?:\+?20[\s-]?)?0?1[0125](?:[\s-]?\d){8}/g, 'هاتف');
+  rep(/(?<!\d)\d(?:[\s-]?\d){8}(?!\d)/g, 'رقم ضريبي');
+  return { text: t, hits };
+}
+
+/* ===== الاتصال بالخادم ===== */
+async function api(body) {
+  if (!API_URL) throw new Error('NO_API');
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  return r.json();
+}
+
+/* ===== البطاقة البصرية ===== */
+function statusPill(s) {
+  const cls = /منتهٍ|منتهي/.test(s) ? 'bad' : /قارب|معلن|غير متحقق/.test(s) ? 'warn' : 'ok';
+  return `<span class="pill ${cls}">${esc(statusText(s || 'ساري'))}</span>`;
+}
+function statusText(s) {
+  if (LANG !== 'en') return s;
+  const m = String(s).match(/قارب على الانتهاء \((\d+) يوماً\)/);
+  if (m) return 'Expiring soon (' + m[1] + ' days)';
+  return ({ 'ساري': 'In force', 'منتهٍ': 'Expired', 'منتهي': 'Expired', 'معلن': 'Announced, rules not issued', 'غير متحقق': 'Unverified', 'مؤكد': 'Confirmed', 'مؤكد من النص': 'Confirmed from the text' })[s] || s;
+}
+function localRule(id) {
+  const r = LOCAL_KB.find(x => x.Rule_ID === id); if (!r) return null;
+  return { id: r.Rule_ID, law: r.Law, article: r.Article, page: r.Page, topic: r.Topic, simple: r.Simple_AR, officialText: r.Official_Text, effective: r.Effective_Date, expiry: r.Expiry_Date, status: localStatus(r), forms: r.Forms, alternative: r.Alternative, source: r.Source };
+}
+function localStatus(r) {
+  if (r.Status === 'معلن' || r.Status === 'غير متحقق') return r.Status;
+  if (!r.Expiry_Date) return r.Status === 'منتهي' ? 'منتهٍ' : 'ساري';
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((new Date(r.Expiry_Date + 'T00:00:00') - today) / 86400000);
+  if (days < 0) return 'منتهٍ';
+  return days <= 30 ? 'قارب على الانتهاء (' + days + ' يوماً)' : 'ساري';
+}
+function rulesHtml(rules) {
+  const note = LANG === 'en' && (rules || []).length ? '<div class="en-note muted">Rule summaries are shown in Arabic, the language of the Official Gazette text.</div>' : '';
+  return note + (rules || []).map(r => `<div class="rule"><b>${esc(r.topic)}</b> ${statusPill(r.status)}
+    <div>${esc(r.simple)}</div>
+    ${r.officialText ? `<div class="legal-q">«${esc(r.officialText)}»</div>` : ''}
+    <div class="src clip"><span class="clip-h">${r.source && /الجريدة/.test(r.source) ? t('من الجريدة الرسمية', 'From the Official Gazette') : t('المرجع', 'Reference')}</span><span class="clip-ref">${esc(enRef(r.law))} — ${esc(enRef(r.article))}${r.page ? ' — ' + esc(enRef(r.page)) : ''}</span>${r.effective ? ' — ' + t('يسري من ', 'effective ') + esc(r.effective) : ''}${r.source ? '<br><span class="small">' + esc(r.source) + '</span>' : ''}</div>
+    ${r.alternative ? `<div class="small">${t('البديل', 'Alternative')}: ${esc(r.alternative)}</div>` : ''}</div>`).join('');
+}
+// ختم «مُتحقق»: يظهر فقط إذا كانت لكل قاعدة مذكورة صفحة في الجريدة وحالتها ليست «غير متحقق» أو «معلن»
+function stampHtml(rules) {
+  const ok = (rules || []).length && rules.every(r => r.page && !/غير متحقق|معلن/.test(r.status || '') && !/غير متحقق/.test(r.page));
+  return ok ? `<div class="stamp-row"><div class="stamp" role="img" aria-label="${t('مُتحقق من نص المصدر', 'Source text verified')}"><b>${t('مُتحقق', 'VERIFIED')}</b><span>${t('من نص المصدر', 'source text')}</span></div></div>` : '';
+}
+function actionsHtml(summary, requestId) {
+  const wa = 'https://wa.me/?text=' + encodeURIComponent(summary + t('\n— رفيق الممول (تقدير استرشادي غير ملزم)', '\n— Rafeeq (indicative, non-binding estimate)'));
+  return `<div class="row" style="margin-top:12px">
+    <button class="btn ghost" onclick="readAloud(this)" data-text="${esc(summary)}">${t('اقرأ لي', 'Read aloud')}</button>
+    <a class="btn ghost" href="${wa}" target="_blank" rel="noopener">${t('أرسل لقريب على واتساب', 'Share on WhatsApp')}</a>
+    <button class="btn ghost" onclick="window.print()">${t('اطبع الملخص', 'Print summary')}</button>
+    ${requestId ? `<span class="small muted">${t('هل أفادك؟', 'Was this helpful?')}</span><button class="btn ghost" onclick="fb('${requestId}',true,this)">${t('أفادني', 'Yes')}</button><button class="btn ghost" onclick="fb('${requestId}',false,this)">${t('لم يفدني', 'No')}</button>` : ''}
+  </div>`;
+}
+window.readAloud = function (b) {
+  try { const u = new SpeechSynthesisUtterance(b.dataset.text); u.lang = /[\u0600-\u06FF]/.test(b.dataset.text) ? 'ar-EG' : 'en-US'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { b.textContent = t('القراءة غير مدعومة', 'Not supported'); }
+};
+window.fb = async function (id, val, b) {
+  try { await api({ action: 'feedback', requestId: id, helpful: val }); b.parentElement.innerHTML = '<span class="small muted">' + t('شكراً لتقييمك.', 'Thank you.') + '</span>'; } catch (e) {}
+};
+
+/* نصوص المحرك بالإنجليزية (المحرك نفسه لا يُعدَّل؛ الترجمة في طبقة العرض فقط) */
+const EN_MSG = {
+  INVALID_INPUT: 'Enter a positive number for annual turnover in EGP.',
+  EXCLUDED_CONSULTING: 'Professional consulting activities that earn at least 90% of their turnover from one or two persons are not covered by the simplified regime. The Minister of Finance may exempt some activities.',
+  EXCLUDED_SPLITTING: 'Businesses that split or divide an existing activity without an economic reason do not benefit. The burden of proof is on the Tax Authority.',
+  CONDITION_EINVOICE: 'To benefit, you must join the electronic systems, including issuing e-invoices or e-receipts, and file returns on time.',
+  OVERSHOOT_ONCE: 'Turnover exceeded the ceiling by no more than 20%, once within 5 years of applying: the business stays in the regime at 1.5%. If it exceeds more, or repeats within the period, the benefit ends from the following year.',
+  BENEFIT_ENDS_NEXT_YEAR: 'Turnover exceeded the ceiling by more than 20%, or the overshoot was repeated: "the business\'s benefit from this law ends from the following year" (Art. 10). The text sets no different rate for the overshoot year itself; the 1.5% figure is a literal reading of the text.'
+};
+const EN_DISCLAIMER = 'Indicative, non-binding estimate under Law 6 of 2025. It is not a ruling or a binding opinion of the Egyptian Tax Authority. It covers the simplified income tax only; VAT is calculated separately.';
+const EN_ROUNDING = 'Base rounded down to the nearest 10 EGP: Art. 8 of Law 91/2005 as replaced by Law 7/2024 (p. 3), applied through Art. 6 of Law 6/2025 (p. 9)';
+const EN_NOTES = ['VAT return every 3 months (Art. 12)', 'Audit after 5 years from applying (Art. 12)', 'No withholding and no advance payments (Art. 11)', 'No opting out before 5 years (Art. 5)', 'Benefit starts the day after applying: Tax Authority statement of 12-11-2025, not the law text'];
+const EN_BOOKS = ['Fixed assets register', 'Raw materials inventory register', 'Sales journal', 'Purchases journal', 'Tax summary book', 'E-invoice / e-receipt'];
+function calcCardHtml(res, rules, requestId) {
+  if (LANG === 'en') res = Object.assign({}, res, { message: EN_MSG[res.status] || (res.status === 'ELIGIBLE' ? '' : res.message), disclaimer: EN_DISCLAIMER, rounding: res.rounding ? EN_ROUNDING : res.rounding, notes: res.notes ? EN_NOTES : res.notes, books: res.books ? EN_BOOKS : res.books, law: enRef(res.law), article: enRef(res.article) });
+  if (res.estimatedTax === undefined) {
+    return `<div class="card k acc-orange"><p class="q">${esc(res.message)}</p>${res.article ? `<div class="src small muted">${esc(res.law)} — ${esc(res.article)}</div>` : ''}${rulesHtml(rules)}<div class="note">${esc(res.disclaimer)}</div>${actionsHtml(res.message, requestId)}</div>`;
+  }
+  const summary = t(`التقدير الاسترشادي لضريبة الدخل المبسطة: ${fmt(res.estimatedTax)} جنيه بنسبة ${res.ratePct}% على وعاء ${fmt(res.roundedBase)} جنيه.`, `Indicative simplified income tax: EGP ${fmt(res.estimatedTax)} at ${res.ratePct}% on a base of EGP ${fmt(res.roundedBase)}.`);
+  const forms = res.forms ? t(`<div class="rule"><b>النماذج:</b> الانضمام ${esc(res.forms.join)}، والإقرار السنوي ${esc(res.forms.annualReturn)}، والعدول ${esc(res.forms.optOut)} — قرار 420 لسنة 2025</div>`, `<div class="rule"><b>Forms:</b> joining Form (1/10) Requests, annual return Form (20) Returns, opting out Form (1/11) Requests (after at least 5 years) — Decree 420 of 2025</div>`) : '';
+  const books = res.books ? `<div class="rule"><b>${t('الدفاتر والمستندات', 'Books and documents')}:</b> ${res.books.map(esc).join(t('، ', ', '))}</div>` : '';
+  const notes = res.notes ? `<div class="rule"><b>${t('تنبيهات', 'Notes')}:</b><ul>${res.notes.map(n => '<li>' + esc(n) + '</li>').join('')}</ul></div>` : '';
+  const RATES = [0.4, 0.5, 0.75, 1, 1.5];
+  const scale = `<div class="scale">${RATES.map(r => `<div class="${Number(res.ratePct) === r ? 'on' : ''}">${r}%</div>`).join('')}</div><div class="scale-l">${t('<span>أقل من 500 ألف</span><span>حتى 2 مليون</span><span>حتى 3 ملايين</span><span>حتى 10 ملايين</span><span>حتى 20 مليوناً</span>', '<span>Under 500K</span><span>Up to 2M</span><span>Up to 3M</span><span>Up to 10M</span><span>Up to 20M</span>')}</div>`;
+  return `<div class="card k k-calc acc-gold">
+    <div class="panel">
+      <div class="small">${t('التقدير الاسترشادي لضريبة الدخل في النظام المبسط', 'Indicative income tax under the simplified regime')}</div>
+      <div class="result-big">${t(fmt(res.estimatedTax) + ' جنيه', 'EGP ' + fmt(res.estimatedTax))}</div>
+      <div>${t('النسبة', 'Rate')} ${res.ratePct}% — ${esc(res.law)} ${esc(res.article)} ${statusPill(res.status === 'ELIGIBLE' ? 'ساري' : 'مؤكد من النص')}</div>
+      ${scale}
+      <div class="small" style="margin-top:8px">${t('الوعاء بعد التقريب', 'Base after rounding')}: ${t(fmt(res.roundedBase) + ' جنيه', 'EGP ' + fmt(res.roundedBase))} (${esc(res.rounding)})</div>
+    </div>
+    <div class="body">
+    ${res.message ? `<div class="rule">${esc(res.message)}</div>` : ''}
+    ${forms}${books}${notes}${stampHtml(rules)}${rulesHtml(rules)}
+    <div class="note">${esc(res.disclaimer)}</div>
+    ${actionsHtml(summary, requestId)}
+    </div>
+  </div>`;
+}
+
+/* ===== معالج الحاسبة ===== */
+let W = {};
+const steps = [
+  { key: 'annualRevenue', type: 'number', q: 'كم حجم أعمالك (مبيعاتك أو إيراداتك) في السنة بالجنيه؟', hint: 'اكتب الرقم كاملاً، مثل 2500000', en: 'What is your annual turnover (sales or revenue) in EGP?', enHint: 'Type the full number, e.g. 2500000' },
+  { key: 'isProfessionalConsulting', type: 'yn', q: 'هل نشاطك استشارات مهنية؟', en: 'Is your activity professional consulting?' },
+  { key: 'top2ClientsSharePct', type: 'number', q: 'كم في المئة من إيرادك يأتي من شخص أو شخصين؟ (م4 من قانون 6)', when: w => w.isProfessionalConsulting, hint: 'رقم من 0 إلى 100', en: 'What percentage of your revenue comes from one or two persons? (Art. 4 of Law 6)', enHint: 'A number from 0 to 100' },
+  { key: 'isEInvoiceCompliant', type: 'yn', q: 'هل أنت منضم لمنظومة الفاتورة أو الإيصال الإلكتروني؟', en: 'Have you joined the e-invoice or e-receipt system?' },
+  { key: 'usedOvershootBefore', type: 'yn', q: 'هل سبق أن تجاوز حجم أعمالك 20 مليون جنيه خلال الخمس سنوات من طلب الاستفادة؟', when: w => w.annualRevenue > 20000000, en: 'Has your turnover exceeded EGP 20 million before, within 5 years of applying?' }
+];
+let si = 0;
+const STATION = { annualRevenue: 0, isProfessionalConsulting: 1, top2ClientsSharePct: 1, isEInvoiceCompliant: 2, usedOvershootBefore: 2 };
+function journeyHtml(n) {
+  return '<ol class="journey">' + (LANG === 'en' ? ['Turnover', 'Activity', 'E-invoice', 'Result'] : ['حجم الأعمال', 'النشاط', 'الفاتورة الإلكترونية', 'النتيجة']).map((t, i) => `<li class="${i < n ? 'done' : i === n ? 'now' : ''}">${t}</li>`).join('') + '</ol>';
+}
+function startWizard() { W = {}; si = 0; $('#calcOut').innerHTML = ''; showStep(); }
+function nextIndex(i) { let j = i + 1; while (j < steps.length && steps[j].when && !steps[j].when(W)) j++; return j; }
+function prevIndex(i) { let j = i - 1; while (j > 0 && steps[j].when && !steps[j].when(W)) j--; return Math.max(0, j); }
+function showStep() {
+  if (si >= steps.length) return finishWizard();
+  const s = steps[si];
+  let body = journeyHtml(STATION[s.key]) + `<p class="q">${t(s.q, s.en)}</p>`;
+  if (s.type === 'number') body += `<input type="text" inputmode="decimal" id="wIn" placeholder="${t(s.hint || '', s.enHint || '')}" value="${W[s.key] != null ? W[s.key] : ''}"><div class="row" style="margin-top:12px"><button class="btn" id="wNext">${t('التالي', 'Next')}</button>${si ? '<button class="btn ghost" id="wBack">' + t('رجوع', 'Back') + '</button>' : ''}</div><div id="wErr" class="small" style="color:var(--bad)"></div>`;
+  else body += `<div class="yn"><button class="btn" id="wYes">${t('نعم', 'Yes')}</button><button class="btn ghost" id="wNo">${t('لا', 'No')}</button></div>${si ? '<div style="margin-top:10px"><button class="btn ghost" id="wBack">' + t('رجوع', 'Back') + '</button></div>' : ''}`;
+  $('#wiz').innerHTML = body;
+  if ($('#wBack')) $('#wBack').onclick = () => { si = prevIndex(si); showStep(); };
+  if (s.type === 'number') {
+    const submit = () => {
+      const v = Number(toLatin($('#wIn').value).replace(/[,\s،٬]/g, ''));
+      if (!Number.isFinite(v) || v < 0 || (s.key === 'annualRevenue' && v <= 0) || (s.key === 'top2ClientsSharePct' && v > 100)) { $('#wErr').textContent = t('اكتب رقماً صحيحاً.', 'Enter a valid number.'); return; }
+      W[s.key] = v; si = nextIndex(si); showStep();
+    };
+    $('#wNext').onclick = submit; $('#wIn').onkeydown = e => { if (e.key === 'Enter') submit(); }; $('#wIn').focus();
+  } else {
+    $('#wYes').onclick = () => { W[s.key] = true; si = nextIndex(si); showStep(); };
+    $('#wNo').onclick = () => { W[s.key] = false; si = nextIndex(si); showStep(); };
+  }
+}
+async function finishWizard() {
+  $('#wiz').innerHTML = '<p class="q">' + t('جاري الحساب...', 'Calculating...') + '</p><button class="btn ghost" onclick="startWizard()">' + t('ابدأ من جديد', 'Start again') + '</button>';
+  const params = { annualRevenue: W.annualRevenue, isProfessionalConsulting: !!W.isProfessionalConsulting, top2ClientsSharePct: W.top2ClientsSharePct || 0, isEInvoiceCompliant: W.isEInvoiceCompliant !== false, usedOvershootBefore: !!W.usedOvershootBefore };
+  let res, rules, rid = '';
+  try { const r = await api({ action: 'calculate', params }); res = r.result; rules = r.rules; rid = r.requestId; }
+  catch (e) {
+    res = calcLaw6(params);
+    const ids = res.status === 'ELIGIBLE' ? ['KB-002', 'KB-012'] : /OVERSHOOT|BENEFIT_ENDS/.test(res.status) ? ['KB-003', 'KB-012'] : /EXCLUDED/.test(res.status) ? ['KB-008'] : res.status === 'CONDITION_EINVOICE' ? ['KB-007'] : [];
+    rules = ids.map(localRule).filter(Boolean);
+  }
+  $('#wiz').innerHTML = journeyHtml(3) + '<button class="btn ghost" onclick="startWizard()">' + t('احسب مرة أخرى', 'Calculate again') + '</button>';
+  $('#calcOut').innerHTML = calcCardHtml(res, rules, rid);
+}
+window.startWizard = startWizard;
+
+/* ===== اسأل ===== */
+$('#askBtn').onclick = async () => {
+  const raw = $('#askText').value.trim(); if (!raw) return;
+  const m = maskPII(raw);
+  if (m.hits.length) $('#askText').value = m.text;
+  const warn = m.hits.length ? `<div class="note">${t('حجبنا قبل الإرسال', 'Masked before sending')}: ${m.hits.map(piiLabel).join(t('، ', ', '))}. ${t('لا تكتب بياناتك الشخصية.', 'Do not type personal data.')}</div>` : '';
+  $('#askOut').innerHTML = '<div class="card muted">' + t('جاري التفكير...', 'Thinking...') + '</div>';
+  try {
+    const r = await api({ action: 'ask', question: m.text, lang: LANG });
+    if (!r.ok) throw new Error(r.error);
+    if (r.kind === 'calc') { $('#askOut').innerHTML = warn + `<div class="small muted">${t('فهمنا أن حجم أعمالك ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We understood your turnover as EGP ' + fmt(r.extracted.annualRevenue) + '.')}</div>` + calcCardHtml(r.result, r.rules, r.requestId); return; }
+    const head = r.kind === 'escalated' ? `<span class="pill warn">${t('تحويل لموظف', 'Referred to an officer')}</span>` : r.kind === 'refuse' ? `<span class="pill bad">${t('مرفوض', 'Declined')}</span>` : `<span class="pill ok">${t('ثقة', 'Confidence')} ${r.confidence}%</span>`;
+    const fu = (r.followUps || []).map(q => `<button class="btn ghost" onclick="document.querySelector('#askText').value=this.textContent;document.querySelector('#askBtn').click()">${esc(q)}</button>`).join('');
+    $('#askOut').innerHTML = warn + `<div class="card k ${r.kind === 'escalated' ? 'k-escalate acc-orange' : r.kind === 'refuse' ? 'acc-red' : 'k-legal acc-cyan'}">${head}<p class="q">${esc(r.answer)}</p>${r.kind === 'answer' ? stampHtml(r.rules) : ''}${rulesHtml(r.rules)}${r.disclaimer ? `<div class="note">${esc(r.disclaimer)}</div>` : ''}${fu ? '<div class="row" style="margin-top:10px">' + fu + '</div>' : ''}${actionsHtml(r.answerFull || r.answer, r.requestId)}</div>`;
+  } catch (e) {
+    const n = Number(toLatin(m.text).replace(/[,،٬]/g, '').match(/\d+(?:\.\d+)?/) || NaN);
+    const mult = /مليون|million|\bm\b/i.test(m.text) ? 1e6 : /ألف|الف|thousand|\bk\b/i.test(m.text) ? 1e3 : 1;
+    if (n > 0) {
+      const res = calcLaw6({ annualRevenue: n * mult });
+      $('#askOut').innerHTML = warn + `<div class="card muted small">${t('الخادم غير متصل، فاستخدمنا المحرك المحلي لحساب الرقم فقط.', 'The server is offline, so we used the local engine to calculate the number only.')}</div>` + calcCardHtml(res, ['KB-002', 'KB-012'].map(localRule).filter(Boolean), '');
+    } else {
+      $('#askOut').innerHTML = warn + `<div class="card">${t('الخادم غير متصل الآن. الأسئلة القانونية تحتاج الاتصال. جرّب «وضع الموظف» للبحث في القواعد، أو «احسب ضريبتي».', 'The server is offline. Legal questions need the connection. Try “Calculate my tax”.')}</div>`;
+    }
+  }
+};
+/* الصوت: Web Speech API (يعمل غالباً في Chrome) */
+(function () {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { $('#micBtn').disabled = true; $('#micState').dataset.unsupported = '1'; $('#micState').textContent = t('الإدخال الصوتي غير مدعوم في هذا المتصفح.', 'Voice input is not supported in this browser.'); return; }
+  const rec = new SR(); rec.lang = 'ar-EG'; rec.interimResults = false;
+  $('#micBtn').onclick = () => { try { rec.lang = LANG === 'en' ? 'en-US' : 'ar-EG'; rec.start(); $('#micState').textContent = t('أستمع...', 'Listening...'); } catch (e) {} };
+  rec.onresult = e => { $('#askText').value = e.results[0][0].transcript; $('#micState').textContent = ''; };
+  rec.onerror = () => { $('#micState').textContent = t('لم أسمع جيداً. حاول مرة أخرى.', 'I could not hear well. Try again.'); };
+  rec.onend = () => { if (/أستمع|Listening/.test($('#micState').textContent)) $('#micState').textContent = ''; };
+})();
+
+/* ===== فاحص الأوراق ===== */
+const DOCS = [
+  { id: 'd1', t: 'طلب الانضمام على النموذج (1/10) طلبات', src: 'قرار 420/2025 م1', en: 'Joining request on Form (1/10) Requests' },
+  { id: 'd2', t: 'الانضمام لمنظومة الفاتورة أو الإيصال الإلكتروني', src: 'قانون 6/2025 م3', en: 'Joining the e-invoice or e-receipt system' },
+  { id: 'd3', t: 'سجل الأصول الثابتة', src: 'قرار 420/2025 م3', en: 'Fixed assets register' },
+  { id: 'd4', t: 'سجل مخزون الخامات', src: 'قرار 420/2025 م3', en: 'Raw materials inventory register' },
+  { id: 'd5', t: 'دفتر يومية المبيعات', src: 'قرار 420/2025 م3', en: 'Sales journal' },
+  { id: 'd6', t: 'دفتر يومية المشتريات', src: 'قرار 420/2025 م3', en: 'Purchases journal' },
+  { id: 'd7', t: 'دفتر ملخص الضريبة', src: 'قرار 420/2025 م3', en: 'Tax summary book' }
+];
+function renderDocList() {
+  $('#docList').innerHTML = DOCS.map(d => `<label style="font-weight:400"><input type="checkbox" id="${d.id}"> ${t(d.t, d.en)} <span class="small muted">(${enRef(d.src)})</span></label>`).join('');
+  $('#docOut').innerHTML = '';
+}
+let docFile = null;
+$('#docImg').onchange = e => { const f = e.target.files[0]; if (!f) return; docFile = f; $('#docRead').disabled = false; const u = URL.createObjectURL(f); $('#docPreview').innerHTML = `<img class="preview" src="${u}" alt="صورة النموذج المرفوعة">`; };
+// تصغير الصورة على الجهاز قبل الإرسال (أقصى بُعد 1600 بكسل، JPEG)
+function shrinkImage(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(); img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', 0.8).split(',')[1]);
+    }; img.onerror = rej; img.src = URL.createObjectURL(file);
+  });
+}
+$('#docRead').onclick = async () => {
+  if (!docFile) return;
+  const out = $('#docOut');
+  if (!API_URL) { out.innerHTML = '<div class="card"><p class="q">' + t('قراءة الصورة تعمل بعد ربط الخادم.', 'Image reading works once the server is connected.') + '</p><p class="small muted">' + t('في هذه المعاينة استخدم قائمة الاختيار ثم «ماذا ينقصني؟».', 'In this preview, use the checklist, then “What am I missing?”.') + '</p></div>'; return; }
+  out.innerHTML = '<div class="card">جارٍ قراءة الصورة…</div>';
+  try {
+    const r = await api({ action: 'check_doc', imageBase64: await shrinkImage(docFile), mimeType: 'image/jpeg' });
+    if (!r.ok) { out.innerHTML = `<div class="card"><p class="q">${esc(r.message || 'تعذّر الفحص.')}</p></div>`; return; }
+    if (r.kind === 'disabled') { out.innerHTML = `<div class="card"><p class="q">${esc(r.answer)}</p></div>`; return; }
+    const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+    out.innerHTML = `<div class="card">${r.personalDataWarning ? '<p class="pill warn">يبدو أن الصورة فيها بيانات شخصية. استخدم نموذجاً اصطناعياً.</p>' : ''}
+      ${r.docType ? `<div class="small muted">نوع المستند</div><b>${esc(r.docType)}</b>` : ''}
+      <p class="q">${esc(r.answer)}</p>
+      ${r.missing && r.missing.length ? '<b>ينقصه:</b><ul>' + li(r.missing) + '</ul>' : ''}
+      ${r.present && r.present.length ? '<b>موجود:</b><ul>' + li(r.present) + '</ul>' : ''}
+      <div class="small muted">الثقة ${r.confidence} من 100${r.ticketId ? ' • رقم التحويل ' + esc(r.ticketId) : ''}</div>
+      <div class="small muted">${esc(r.disclaimer || '')}</div></div>${r.rules && r.rules.length ? rulesHtml(r.rules) : ''}`;
+  } catch (e) { out.innerHTML = '<div class="card"><p class="q">تعذّر الاتصال. استخدم قائمة الاختيار.</p></div>'; }
+};
+$('#docCheck').onclick = () => {
+  const miss = DOCS.filter(d => !$('#' + d.id).checked);
+  const have = DOCS.length - miss.length;
+  $('#docOut').innerHTML = `<div class="card k ${miss.length ? 'acc-orange' : 'acc-green'}"><div class="small muted">${t('جاهز', 'Ready')} ${have} ${t('من', 'of')} ${DOCS.length}</div><div class="meter"><div style="width:${Math.round(have / DOCS.length * 100)}%"></div></div>${miss.length ? '<p class="q">' + t('ينقصك ', 'Missing: ') + miss.length + ':</p><ul>' + miss.map(d => `<li>${t(d.t, d.en)} <span class="small muted">— ${enRef(d.src)}</span></li>`).join('') + '</ul>' : '<p class="q">' + t('لديك الحد الأدنى المطلوب.', 'You have the minimum required.') + '</p>'}<div class="small muted">${t('يجوز مسك السجلات والدفاتر ورقياً أو إلكترونياً (قرار 420/2025 م3).', 'Registers and books may be kept on paper or electronically (Decree 420/2025 Art. 3).')}</div></div>`;
+};
+
+/* ===== عداد المهل و ics ===== */
+const DEADLINES = [
+  { title: 'آخر موعد لطلبات إنهاء المنازعات الضريبية', date: '2026-12-31', src: 'قانون 152 لسنة 2026', rule: 'KB-016', en: 'Last day to apply for ending tax disputes' }
+];
+function renderCountdown() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  $('#countdown').innerHTML = DEADLINES.map((d, i) => {
+    const days = Math.round((new Date(d.date + 'T00:00:00') - today) / 86400000);
+    const acc = days < 0 ? 'acc-red' : days <= 30 ? 'acc-orange' : 'acc-green';
+    return `<div class="card ${acc}"><div class="small muted">${esc(enRef(d.src))}</div><b>${esc(t(d.title, d.en))}</b><div class="days">${days >= 0 ? days + t(' يوماً', ' days') : t('انتهت', 'Ended')}</div><div class="small">${d.date}</div><button class="btn ghost" onclick="ics(${i})" style="margin-top:8px">${t('أضف تذكيراً لتقويمي', 'Add a reminder to my calendar')}</button></div>`;
+  }).join('') + `<div class="card acc-cyan"><b>${t('إقرار القيمة المضافة لمشروعات النظام المبسط', 'VAT return for simplified-regime businesses')}</b><div class="days">${t('كل 3 أشهر', 'Every 3 months')}</div><div class="small">${t('خلال الشهر التالي لانتهاء الربع، مع السداد (قانون 6/2025 م12)', 'Within the month after the quarter ends, with payment (Law 6/2025 Art. 12)')}</div></div>`;
+}
+window.ics = function (i) {
+  const d = DEADLINES[i]; const dt = d.date.replace(/-/g, '');
+  const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Rafeeq//AR', 'BEGIN:VEVENT', 'UID:' + dt + '-' + i + '@rafeeq', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + dt, 'SUMMARY:' + d.title, 'DESCRIPTION:' + d.src + ' — تذكير من رفيق الممول', 'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:' + d.title, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'rafeeq-reminder.ics'; a.click();
+};
+
+/* ===== مترجم المصطلحات ===== */
+const GLOSS = [
+  ['حجم الأعمال', 'إجمالي ما تبيعه أو تحصّله من نشاطك في السنة قبل خصم أي مصروفات.'],
+  ['الوعاء', 'المبلغ الذي تُحسب عليه الضريبة. في النظام المبسط هو حجم الأعمال بعد تقريبه لأقرب عشرة جنيهات أقل.'],
+  ['النظام المبسط', 'نظام قانون 6 لسنة 2025 للمشروعات حتى 20 مليون جنيه: نسبة صغيرة من حجم الأعمال بدل الحساب التفصيلي.'],
+  ['الإقرار', 'النموذج الذي تقدمه للمصلحة تعلن فيه دخلك أو مبيعاتك عن فترة محددة.'],
+  ['الربط النهائي', 'الضريبة التي استقر عليها حسابك بعد الفحص أو الاتفاق.'],
+  ['الخصم تحت حساب الضريبة', 'أن يخصم من يدفع لك نسبة ويوردها للمصلحة. مشروعات النظام المبسط لا تخضع له.'],
+  ['الدفعات المقدمة', 'سداد جزء من الضريبة مقدماً خلال السنة. لا تسري على مشروعات النظام المبسط.'],
+  ['مقابل التأخير', 'مبلغ إضافي على الضريبة المتأخرة، ولا يتجاوز 100% من أصلها (قانون 7/2025 م45 مكرراً).'],
+  ['الفاتورة الإلكترونية', 'فاتورة تصدر عبر منظومة المصلحة بدلاً من الورقية، والانضمام لها شرط للاستفادة.'],
+  ['العدول', 'الخروج من النظام المبسط بعد الانضمام، ولا يجوز قبل 5 سنوات.'],
+  ['الرصيد الدائن', 'ضريبة قيمة مضافة دفعتها على مشترياتك أكبر مما حصّلته على مبيعاتك.']
+];
+const GLOSS_EN = [
+  ['Turnover (حجم الأعمال)', 'Everything you sell or collect from your activity in a year, before deducting any expenses.'],
+  ['Tax base (الوعاء)', 'The amount the tax is calculated on. In the simplified regime it is turnover rounded down to the nearest 10 EGP.'],
+  ['Simplified regime (النظام المبسط)', 'The regime of Law 6 of 2025 for businesses up to EGP 20 million: a small percentage of turnover instead of detailed accounting.'],
+  ['Tax return (الإقرار)', 'The form you submit to the Tax Authority declaring your income or sales for a period.'],
+  ['Final assessment (الربط النهائي)', 'The tax finally settled for you after audit or agreement.'],
+  ['Withholding (الخصم تحت حساب الضريبة)', 'When the payer deducts a percentage and pays it to the Tax Authority. Simplified-regime businesses are not subject to it.'],
+  ['Advance payments (الدفعات المقدمة)', 'Paying part of the tax in advance during the year. They do not apply to simplified-regime businesses.'],
+  ['Late-payment charge (مقابل التأخير)', 'An extra amount on late tax, not exceeding 100% of the original tax (Law 7/2025 Art. 45 bis).'],
+  ['E-invoice (الفاتورة الإلكترونية)', 'An invoice issued through the Tax Authority system instead of paper. Joining it is a condition to benefit.'],
+  ['Opting out (العدول)', 'Leaving the simplified regime after joining. Not allowed before 5 years.'],
+  ['Credit balance (الرصيد الدائن)', 'VAT you paid on purchases that is larger than the VAT you collected on sales.']
+];
+function renderGlossary(q) {
+  const G = LANG === 'en' ? GLOSS_EN : GLOSS;
+  const f = G.filter(g => !q || g[0].includes(q) || g[1].includes(q));
+  $('#glossList').innerHTML = f.map(g => `<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('') || '<dd class="muted">' + t('لا توجد نتيجة.', 'No result.') + '</dd>';
+}
+$('#glossQ').oninput = e => renderGlossary(e.target.value.trim());
+
+/* ===== وضع الموظف ===== */
+$('#offBtn').onclick = async () => {
+  const q = maskPII($('#offQ').value).text.trim();
+  let results = null, tickets = [];
+  try { const r = await api({ action: 'officer_search', query: q }); results = r.results; tickets = r.openTickets || []; } catch (e) {}
+  if (!results) { const w = q.split(/\s+/).filter(x => x.length > 1); results = LOCAL_KB.filter(r => !q || w.every(x => [r.Rule_ID, r.Law, r.Article, r.Topic, r.Official_Text, r.Simple_AR, r.Forms].join(' ').includes(x))); }
+  const rows = results.map(r => `<tr><td><b>${esc(r.Rule_ID)}</b><br>${statusPill(localStatus(r))}</td><td>${esc(r.Law)}<br><span class="small muted">${esc(r.Article)} ${esc(r.Page)}</span></td><td><b>${esc(r.Topic)}</b><br>${esc(r.Simple_AR)}${r.Official_Text ? `<div class="small muted">«${esc(r.Official_Text)}»</div>` : ''}</td><td class="small">${esc(r.Effective_Date)}${r.Expiry_Date ? ' ← ' + esc(r.Expiry_Date) : ''}</td></tr>`).join('');
+  const tk = tickets.length ? `<div class="card"><h3>${t('تذاكر مفتوحة', 'Open tickets')}</h3><table><tr><th>${t('التذكرة', 'Ticket')}</th><th>${t('السؤال (بعد الحجب)', 'Question (masked)')}</th><th>${t('السبب', 'Reason')}</th></tr>${tickets.map(t => `<tr><td>${esc(t.Ticket_ID)}</td><td>${esc(t.Masked_Question)}</td><td>${esc(t.Reason)}</td></tr>`).join('')}</table></div>` : '';
+  $('#offOut').innerHTML = `<div class="card">${LANG === 'en' ? '<div class="en-note muted">Rules are shown in Arabic, the language of the Official Gazette text.</div>' : ''}<div class="small muted">${results.length} ${t('قاعدة', 'rules')}</div><table><tr><th>${t('الرقم', 'ID')}</th><th>${t('المصدر', 'Source')}</th><th>${t('القاعدة', 'Rule')}</th><th>${t('السريان', 'Effective')}</th></tr>${rows}</table></div>` + tk;
+};
+
+/* ===== لوحة المصلحة ===== */
+function barList(obj) { const max = Math.max(1, ...Object.values(obj || {})); return Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="margin:6px 0"><div class="small">${esc(k)} — ${v}</div><div class="bar-h" style="width:${Math.round(v * 100 / max)}%"></div></div>`).join('') || '<span class="muted">لا بيانات كافية.</span>'; }
+$('#loadStats').onclick = async () => {
+  try { const r = await api({ action: 'stats' }); $('#minOut').innerHTML = `<div>إجمالي الطلبات: <b>${r.total}</b> — نسبة التحويل: <b>${r.escalationRatePct ?? '—'}%</b> — متوسط الزمن: <b>${r.avgLatencyMs ?? '—'} مللي ثانية</b> — أفادني: <b>${r.helpfulPct ?? '—'}%</b></div><h3 style="margin-top:12px">حسب النية</h3>${barList(r.byIntent)}<h3>القواعد الأكثر طلباً</h3>${barList(r.byRule)}<p class="small muted">${esc(r.note)}</p>`; }
+  catch (e) { $('#minOut').textContent = t('الخادم غير متصل.', 'The server is offline.'); }
+};
+$('#loadRadar').onclick = async () => {
+  try { const r = await api({ action: 'radar' }); $('#minOut').innerHTML = `<h3>رادار الغموض</h3>${barList(r.clusters)}<p class="small muted">${esc(r.note)}</p>`; }
+  catch (e) { $('#minOut').textContent = t('الخادم غير متصل.', 'The server is offline.'); }
+};
+/* محاكي السياسة: توزيع افتراضي ثابت (أرقام تجريبية موسومة) */
+const SIM_POP = (() => { const a = []; let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 1000; i++) { const u = rnd(); a.push(Math.round(u < .6 ? 50000 + rnd() * 450000 : u < .85 ? 500000 + rnd() * 1500000 : u < .93 ? 2000000 + rnd() * 1000000 : u < .98 ? 3000000 + rnd() * 7000000 : 10000000 + rnd() * 10000000)); } return a; })();
+$('#simBtn').onclick = () => {
+  const r1 = Number($('#simR1').value) / 100, r2 = Number($('#simR2').value) / 100, cap = Number($('#simCap').value);
+  const base = SIM_POP.reduce((t, v) => t + (calcLaw6({ annualRevenue: v }).estimatedTax || 0), 0);
+  const sim = SIM_POP.reduce((t, v) => { const b = roundBaseDown10(v); const rate = v < cap ? r1 : v < 2000000 ? r2 : v < 3000000 ? .0075 : v < 10000000 ? .01 : .015; return t + Math.round(b * rate * 100) / 100; }, 0);
+  const moved = SIM_POP.filter(v => (v < 500000) !== (v < cap)).length;
+  const pct = (base ? (sim - base) * 100 / base : 0).toFixed(1);
+  $('#simOut').innerHTML = t(`<div class="rule">الحصيلة الحالية (تجريبية): <b>${fmt(base)}</b> جنيه — بعد التعديل: <b>${fmt(sim)}</b> جنيه — الفرق: <b>${fmt(sim - base)}</b> جنيه (${pct}%) — مشروعات تغيرت شريحتها: <b>${moved}</b> من 1,000.</div><div class="note">أرقام تجريبية لتوضيح الفكرة فقط، وليست بيانات المصلحة.</div>`,
+    `<div class="rule">Current revenue (synthetic): <b>EGP ${fmt(base)}</b> — after change: <b>EGP ${fmt(sim)}</b> — difference: <b>EGP ${fmt(sim - base)}</b> (${pct}%) — businesses that changed bracket: <b>${moved}</b> of 1,000.</div><div class="note">Synthetic numbers to illustrate the idea only, not Tax Authority data.</div>`);
+};
+
+/* ===== 5 ديسمبر: إرفاق السؤال (ملف نصي، ملف صوتي، صورة سؤال) ===== */
+const MAX_Q = 1500;
+function piiLabel(h) { return LANG === 'en' ? ({ 'بريد': 'email', 'كلمة مرور': 'password', 'رقم قومي': 'national ID', 'هاتف': 'phone', 'رقم ضريبي': 'tax number' })[h] || h : h; }
+function setAttach(html) { $('#attachState').innerHTML = html; }
+// يضع النص في خانة السؤال بعد الحجب والقص، ليراجعه المستخدم قبل «اسأل»
+function fillQuestion(text, srvHits, source) {
+  let q = String(text || '').replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]{2,}/g, ' ').trim();
+  const m = maskPII(q); q = m.text;
+  const hits = [...new Set((srvHits || []).concat(m.hits))];
+  let cut = false; if (q.length > MAX_Q) { q = q.slice(0, MAX_Q); cut = true; }
+  if (!q) { setAttach(`<div class="note">${t('لم نجد نصاً في ' + source + '.', 'No text found in the ' + source + '.')}</div>`); return; }
+  $('#askText').value = q;
+  setAttach(`<div class="note acc-green">${t('وضعنا نص ' + source + ' في خانة السؤال. راجعه واحذف ما لا تريد، ثم اضغط «اسأل».', 'We put the text of the ' + source + ' in the question box. Review it, delete anything you do not want, then press “Ask”.')}${hits.length ? '<br>' + t('حجبنا', 'Masked') + ': ' + hits.map(piiLabel).join(t('، ', ', ')) + '.' : ''}${cut ? '<br>' + t('قصصنا النص عند 1500 حرف.', 'We cut the text at 1,500 characters.') : ''}</div>`);
+  $('#askText').focus();
+}
+function fileExt(f) { return (String(f.name || '').split('.').pop() || '').toLowerCase(); }
+// فك ملف docx (ملف zip) على الجهاز بلا مكتبات: نقرأ word/document.xml ونستخرج الفقرات
+async function inflateRaw(u8) {
+  const ds = new DecompressionStream('deflate-raw');
+  return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer());
+}
+async function zipEntry(buf, name) {
+  const v = new DataView(buf), u8 = new Uint8Array(buf);
+  let e = -1; for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 66000); i--) if (v.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('NOT_ZIP');
+  let off = v.getUint32(e + 16, true); const n = v.getUint16(e + 10, true);
+  for (let k = 0; k < n; k++) {
+    if (v.getUint32(off, true) !== 0x02014b50) break;
+    const method = v.getUint16(off + 10, true), csize = v.getUint32(off + 20, true);
+    const nl = v.getUint16(off + 28, true), xl = v.getUint16(off + 30, true), cl = v.getUint16(off + 32, true), loc = v.getUint32(off + 42, true);
+    const fname = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nl));
+    if (fname === name) {
+      const start = loc + 30 + v.getUint16(loc + 26, true) + v.getUint16(loc + 28, true);
+      const data = u8.subarray(start, start + csize);
+      return method === 0 ? data : await inflateRaw(data);
+    }
+    off += 46 + nl + xl + cl;
+  }
+  throw new Error('NO_ENTRY');
+}
+async function readDocx(file) {
+  const xml = new TextDecoder().decode(await zipEntry(await file.arrayBuffer(), 'word/document.xml'));
+  const ent = x => x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  return xml.split(/<\/w:p>/).map(par => ent((par.match(/<w:t(?:\s[^>]*)?>[^<]*<\/w:t>|<w:tab\/>/g) || []).map(x => x === '<w:tab/>' ? ' ' : x.replace(/<[^>]+>/g, '')).join(''))).filter(x => x.trim()).join('\n');
+}
+// pdf: مكتبة pdf.js المجانية تُحمّل عند الحاجة فقط، والملف يبقى على الجهاز
+function loadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = base + 'pdf.min.js'; sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js'; res(window.pdfjsLib); }; sc.onerror = rej; document.head.appendChild(sc); });
+}
+async function readPdf(file) {
+  const lib = await loadPdfJs();
+  const doc = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const out = []; for (let i = 1; i <= Math.min(doc.numPages, 5); i++) { const c = await (await doc.getPage(i)).getTextContent(); out.push(c.items.map(x => x.str).join(' ')); }
+  return out.join('\n');
+}
+$('#askFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const ext = fileExt(f), src = t('الملف', 'file');
+  if (f.size > 5 * 1024 * 1024) { setAttach(`<div class="note">${t('الملف كبير. الحد 5 ميجابايت.', 'The file is too large. The limit is 5 MB.')}</div>`); return; }
+  setAttach(`<span class="muted">${t('نقرأ الملف على جهازك…', 'Reading the file on your device…')}</span>`);
+  try {
+    if (ext === 'txt' || f.type === 'text/plain') return fillQuestion(await f.text(), [], src);
+    if (ext === 'docx') return fillQuestion(await readDocx(f), [], src);
+    if (ext === 'pdf' || f.type === 'application/pdf') {
+      try { return fillQuestion(await readPdf(f), [], src); }
+      catch (err) { setAttach(`<div class="note">${t('تعذّر قراءة ملف PDF على هذا الجهاز. انسخ السؤال منه والصقه هنا، أو احفظه بصيغة txt أو docx.', 'Could not read this PDF on this device. Copy the question and paste it here, or save it as txt or docx.')}</div>`); return; }
+    }
+    setAttach(`<div class="note">${t('الصيغ المقبولة: txt أو docx أو pdf.', 'Accepted formats: txt, docx or pdf.')}</div>`);
+  } catch (err) { setAttach(`<div class="note">${t('تعذّرت قراءة الملف. انسخ السؤال والصقه هنا.', 'Could not read the file. Copy the question and paste it here.')}</div>`); }
+};
+const AUDIO_EXT = { ogg: 'audio/ogg', opus: 'audio/ogg', oga: 'audio/ogg', mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'audio/mp4', wav: 'audio/wav', aac: 'audio/aac', flac: 'audio/flac', webm: 'audio/webm' };
+function fileB64(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(f); }); }
+// الصوت والصورة: يحتاجان النموذج للتفريغ، فنطلب موافقة صريحة قبل الإرسال
+function consentThenExtract(media, f, getData, mimeType) {
+  const src = media === 'audio' ? t('المقطع الصوتي', 'audio clip') : t('الصورة', 'photo');
+  if (!API_URL) { setAttach(`<div class="note">${media === 'audio' ? t('تحويل الملف الصوتي إلى نص يعمل بعد ربط الخادم. في هذه المعاينة استخدم «تكلم بالصوت» أو اكتب سؤالك.', 'Converting an audio file to text works once the server is connected. In this preview, use “Speak” or type your question.') : t('قراءة السؤال من الصورة تعمل بعد ربط الخادم. في هذه المعاينة اكتب سؤالك.', 'Reading a question from a photo works once the server is connected. In this preview, type your question.')}</div>`); return; }
+  setAttach(`<div class="note">${t('سيُرسل ' + src + ' (' + esc(f.name || '') + ') للنموذج اللغوي لاستخراج نص السؤال فقط. لا نحفظه، ونحجب النص الناتج. لا ترسل بيانات شخصية حقيقية.', 'The ' + src + ' (' + esc(f.name || '') + ') will be sent to the language model only to extract the question text. We do not keep it, and we mask the result. Do not send real personal data.')}<div class="row" style="margin-top:8px"><button class="btn" id="exGo">${t('موافق، حوّله إلى نص', 'OK, convert to text')}</button><button class="btn ghost" id="exNo">${t('إلغاء', 'Cancel')}</button></div></div>`);
+  $('#exNo').onclick = () => setAttach('');
+  $('#exGo').onclick = async () => {
+    setAttach(`<span class="muted">${t('جارٍ التحويل إلى نص…', 'Converting to text…')}</span>`);
+    try {
+      const r = await api({ action: 'extract', media, data: await getData(), mimeType });
+      if (!r.ok) { setAttach(`<div class="note">${esc(r.message || t('تعذّر التحويل.', 'Conversion failed.'))}</div>`); return; }
+      if (r.kind !== 'extracted') { setAttach(`<div class="note">${esc(r.answer || '')}</div>`); return; }
+      fillQuestion(r.text, r.privacyMasked, src);
+      if (r.personalDataWarning) $('#attachState').insertAdjacentHTML('beforeend', `<p class="pill warn">${t('يبدو أن الملف فيه بيانات شخصية. استخدم بيانات اصطناعية.', 'The file seems to contain personal data. Use synthetic data.')}</p>`);
+    } catch (err) { setAttach(`<div class="note">${t('تعذّر الاتصال. اكتب سؤالك.', 'Connection failed. Type your question.')}</div>`); }
+  };
+}
+$('#askAudio').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const ext = fileExt(f), ty = String(f.type || '').split(';')[0].toLowerCase();
+  const mime = AUDIO_EXT[ext] || (ty.startsWith('audio/') ? ty : '');
+  if (!mime) { setAttach(`<div class="note">${t('الصيغ المقبولة: ogg أو opus (رسالة واتساب) أو mp3 أو m4a أو wav أو aac أو flac أو webm.', 'Accepted formats: ogg, opus (WhatsApp voice note), mp3, m4a, wav, aac, flac or webm.')}</div>`); return; }
+  if (f.size > 4 * 1024 * 1024) { setAttach(`<div class="note">${t('الملف الصوتي كبير. الحد 4 ميجابايت (نحو دقيقتين).', 'The audio file is too large. The limit is 4 MB (about two minutes).')}</div>`); return; }
+  consentThenExtract('audio', f, () => fileB64(f), mime);
+};
+$('#askImg').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (!/^image\//.test(f.type || '')) { setAttach(`<div class="note">${t('اختر صورة JPG أو PNG.', 'Choose a JPG or PNG image.')}</div>`); return; }
+  consentThenExtract('image', f, () => shrinkImage(f), 'image/jpeg');
+};
+
+/* ===== 5 ديسمبر: تبديل الواجهة بين العربية والإنجليزية ===== */
+const I18N = {
+"رفيق الممول": "Rafeeq",
+"مساعد إرشادي للتيسيرات الضريبية — نموذج أولي": "Guidance assistant for Egyptian tax facilitation — prototype",
+"أ+": "A+",
+"أ−": "A−",
+"الوضع": "Theme",
+"حدودنا": "Our limits",
+"الخصوصية": "Privacy",
+"بيانات اصطناعية فقط. لا تكتب رقمك القومي أو الضريبي أو هاتفك أو بريدك. التقديرات استرشادية غير ملزمة.": "Synthetic data only. Do not type your national ID, tax number, phone or email. Estimates are indicative and non-binding.",
+"أهلاً بك في رفيق الممول": "Welcome to Rafeeq",
+"من أنت؟ اختر بابك، وكل شيء بعد ذلك خطوة بخطوة.": "Who are you? Choose your door; everything after that is step by step.",
+"ممول أو مستثمر": "Taxpayer or investor",
+"احسب ضريبتك، واسأل بالكتابة أو بالصوت، واعرف ما ينقص أوراقك ومواعيدك.": "Calculate your tax, ask in writing or by voice, and see what your papers and deadlines need.",
+"ابدأ من هنا": "Start here",
+"موظف المصلحة": "Tax Authority officer",
+"بحث سريع بالمادة والنص أثناء المقابلة، وتذاكر التحويل، ولوحة مؤشرات مجهولة الهوية.": "Quick search by article and text during interviews, referral tickets, and an anonymous indicators dashboard.",
+"دخول الموظف": "Officer entry",
+"في النموذج الأولي لا يوجد تسجيل دخول. في الإنتاج يدخل الموظف عبر نظام دخول المصلحة.": "The prototype has no login. In production, officers sign in through the Tax Authority's login system.",
+"أنت في: مسار الممول": "You are in: Taxpayer path",
+"تغيير": "Change",
+"ماذا تريد أن تعرف اليوم؟": "What would you like to know today?",
+"اختر زراً واحداً. كل شيء خطوة بخطوة.": "Choose one button. Everything is step by step.",
+"احسب ضريبتي": "Calculate my tax",
+"أربع خطوات قصيرة، ثم بطاقة بالنتيجة والمادة والصفحة (قانون 6 لسنة 2025)": "Four short steps, then a card with the result, article and page (Law 6 of 2025)",
+"اسأل سؤالاً": "Ask a question",
+"بالكتابة أو بالصوت وبالعامية": "In writing or by voice, in plain language",
+"افحص أوراقي": "Check my papers",
+"ما الذي ينقصك قبل الانضمام": "What you are missing before joining",
+"مواعيد ومهل": "Dates and deadlines",
+"عداد المهل وتذكير على تقويمك": "Deadline countdown and a calendar reminder",
+"مترجم المصطلحات": "Glossary",
+"كلمات الضرائب بلغة بسيطة": "Tax words in plain language",
+"أنت في: مسار الموظف": "You are in: Officer path",
+"أدوات الموظف": "Officer tools",
+"للإدارة العامة لخدمات المستثمرين والمأموريات أثناء المقابلات.": "For the Investor Services department and tax offices during interviews.",
+"وضع الموظف": "Officer mode",
+"بحث بالمادة والنص والتذاكر": "Search by article, text and tickets",
+"لوحة المصلحة": "Authority dashboard",
+"مؤشرات مجمعة بلا أسماء، ورادار الغموض، ومحاكي الأثر": "Aggregated indicators without names, ambiguity radar, and impact simulator",
+"حدودنا وضماناتنا": "Our limits and safeguards",
+"ما نفعله وما لا نفعله": "What we do and what we do not do",
+"رجوع": "Back",
+"حاسبة النظام المبسط": "Simplified regime calculator",
+"اسأل رفيق الممول": "Ask Rafeeq",
+"سؤالك": "Your question",
+"اسأل": "Ask",
+"تكلم بالصوت": "Speak",
+"أو أرفق سؤالك:": "Or attach your question:",
+"ملف نصي": "Text file",
+"ملف صوتي": "Audio file",
+"صورة سؤال أو خطاب": "Photo of a question or letter",
+"يُحجب أي رقم قومي أو ضريبي أو هاتف أو بريد قبل الإرسال. الملف النصي يُقرأ على جهازك ولا يُرسل؛ نضع نصه في خانة السؤال لتراجعه أولاً.": "Any national ID, tax number, phone or email is masked before sending. A text file is read on your device and not sent; we put its text in the question box so you can review it first.",
+"فاحص الأوراق": "Papers checker",
+"علّم ما لديك، وسنقول لك ما ينقصك للانضمام للنظام المبسط (قرار 420 لسنة 2025 م1 وم3).": "Tick what you have, and we will tell you what you are missing to join the simplified regime (Decree 420 of 2025, Art. 1 and Art. 3).",
+"صورة نموذج (اختياري، نموذج اصطناعي فقط)": "Photo of a form (optional, synthetic forms only)",
+"الصورة تبقى على جهازك ولا تُرسل إلا إذا ضغطت «اقرأ الصورة». لا نحفظها. استخدم نموذجاً اصطناعياً فقط، لا مستنداً حقيقياً.": "The photo stays on your device and is sent only if you press “Read photo”. We do not keep it. Use a synthetic form only, not a real document.",
+"ماذا ينقصني؟": "What am I missing?",
+"اقرأ الصورة": "Read photo",
+"عداد المهل": "Deadline countdown",
+"التذكير يُحفظ كملف على جهازك (ics) ويُضاف لتقويمك. لا نحتفظ بأي بيانات اتصال.": "The reminder is saved as a file on your device (ics) and added to your calendar. We keep no contact data.",
+"وضع الموظف الخبير": "Expert officer mode",
+"ابحث برقم المادة أو القانون أو كلمة": "Search by article number, law or keyword",
+"بحث": "Search",
+"الإحصاءات المجهولة": "Anonymous statistics",
+"رادار الغموض": "Ambiguity radar",
+"محاكي أثر تعديل الشرائح": "Bracket change impact simulator",
+"أرقام تجريبية موسومة: توزيع افتراضي لعدد 1,000 مشروع، وليس بيانات المصلحة.": "Labelled synthetic numbers: an assumed distribution of 1,000 businesses, not Tax Authority data.",
+"نسبة الشريحة الأولى %": "First bracket rate %",
+"نسبة الشريحة الثانية %": "Second bracket rate %",
+"سقف الشريحة الأولى (جنيه)": "First bracket ceiling (EGP)",
+"احسب الأثر التجريبي": "Calculate synthetic impact",
+"الخصوصية وحماية بياناتك": "Privacy and protecting your data",
+"باختصار": "In short",
+"لا نطلب اسمك ولا رقمك القومي أو الضريبي ولا هاتفك أو بريدك، ولا نحتاجها لنجيبك. اكتب سؤالك بدونها.": "We do not ask for your name, national ID, tax number, phone or email, and we do not need them to answer you. Write your question without them.",
+"ما الذي يحدث لسؤالك؟": "What happens to your question?",
+"قبل الإرسال يحجب جهازك تلقائياً أي رقم قومي أو ضريبي أو هاتف أو بريد أو كلمة مرور، ثم يحجبها الخادم مرة ثانية قبل وصول النص للنموذج اللغوي.": "Before sending, your device automatically masks any national ID, tax number, phone, email or password; the server masks them again before the text reaches the language model.",
+"الحساب يتم بمحرك ثابت على جهازك أو على الخادم، والنموذج اللغوي لا يحسب.": "Calculations are done by a fixed engine on your device or on the server; the language model does not calculate.",
+"لا نحفظ نص سؤالك في السجل. السجل يحفظ فقط: الوقت، ونوع الطلب، وأرقام القواعد المستخدمة، ودرجة الثقة، وهل حُوّل لموظف.": "We do not keep your question text in the log. The log keeps only: time, request type, rule IDs used, confidence, and whether it was referred to an officer.",
+"إذا حُوّل سؤالك لموظف يُحفظ نصه بعد الحجب مع ملخص قصير بلا بيانات شخصية، ليرد عليك الموظف.": "If your question is referred to an officer, its masked text is kept with a short summary without personal data, so the officer can reply.",
+"الملفات والصور والصوت": "Files, photos and audio",
+"الملف النصي (txt أو docx أو pdf) يُقرأ على جهازك ولا يُرسل. نضع نصه في خانة السؤال لتراجعه وتحذف ما لا تريد قبل الإرسال.": "A text file (txt, docx or pdf) is read on your device and not sent. We put its text in the question box so you can review it and delete anything before sending.",
+"الصورة والملف الصوتي لا يمكن حجب ما بداخلهما قبل الإرسال، لذلك يُرسلان للنموذج للتفريغ فقط بعد موافقتك، ولا نحفظهما في أي مكان، ويُحجب النص الناتج قبل أن يعود إليك. هذه الخاصية مغلقة افتراضياً على الخادم.": "Photos and audio cannot be masked before sending, so they are sent to the model for transcription only, after your consent. We do not keep them anywhere, and the resulting text is masked before it returns to you. This feature is off by default on the server.",
+"في النموذج الأولي استخدم بيانات ونماذج اصطناعية فقط، لا مستندات حقيقية.": "In the prototype, use synthetic data and forms only, not real documents.",
+"الحذف التلقائي": "Automatic deletion",
+"السجل المجهول يُحذف تلقائياً بعد": "The anonymous log is deleted automatically after",
+"90 يوماً": "90 days",
+"تذاكر التحويل المغلقة تُحذف تلقائياً بعد": "Closed referral tickets are deleted automatically after",
+"180 يوماً": "180 days",
+"المدتان قابلتان للتعديل من إعدادات الخادم، والحذف يعمل يومياً دون تدخل.": "Both periods can be changed in the server settings, and deletion runs daily without intervention.",
+"التذكير بالمهل ملف (ics) يُحفظ على جهازك وحدك، ولا نحتفظ بأي بيانات اتصال.": "Deadline reminders are an (ics) file saved on your device only; we keep no contact data.",
+"المؤشرات في لوحة المصلحة مجمعة، وتُخفى أي مجموعة أقل من 5.": "Indicators on the Authority dashboard are aggregated, and any group smaller than 5 is hidden.",
+"الأساس": "Basis",
+"نلتزم بمبدأ تقليل البيانات وتحديد مدة الحفظ وفق قانون حماية البيانات الشخصية رقم 151 لسنة 2020 ولائحته التنفيذية، وسرية البيانات الضريبية. القانون لا يحدد عدد أيام، بل يلزم بمدة واضحة مرتبطة بالغرض ومعلنة، فحددنا 90 و180 يوماً. أرقام المواد ورقم قرار اللائحة: غير متحقق منها في نصوصنا المحفوظة بعد.": "We follow data minimisation and storage limitation under Personal Data Protection Law No. 151 of 2020, its executive regulations, and tax data confidentiality. The law sets no fixed number of days; it requires a clear, declared period tied to the purpose, so we set 90 and 180 days. Article numbers and the regulation's decree number: not yet verified in our saved texts.",
+"النموذج الأولي يستخدم المستوى المجاني من Gemini، وقد تستخدم Google مدخلاته لتحسين خدماتها؛ لذلك نحجب البيانات قبل الإرسال ونستخدم بيانات اصطناعية فقط. في الإنتاج: نموذج مفتوح المصدر داخل بنية حكومية.": "The prototype uses the free tier of Gemini, and Google may use its inputs to improve its services; so we mask data before sending and use synthetic data only. In production: an open-source model inside government infrastructure.",
+"حدودنا وما لا نفعله": "Our limits and what we do not do",
+"نقدم تقديراً استرشادياً غير ملزم لضريبة الدخل في النظام المبسط فقط (قانون 6 لسنة 2025). القيمة المضافة تُحسب منفصلة.": "We give an indicative, non-binding estimate of income tax under the simplified regime only (Law 6 of 2025). VAT is calculated separately.",
+"لسنا بديلاً عن مصلحة الضرائب أو المحاسب، ولا نتصل بأنظمة المصلحة.": "We are not a substitute for the Tax Authority or an accountant, and we do not connect to Authority systems.",
+"كل إجابة مربوطة بقانون ومادة وتاريخ سريان. ما لم نتحقق منه نكتب عنه «غير متحقق».": "Every answer is linked to a law, an article and an effective date. What we have not verified is marked “Unverified”.",
+"إذا قلت ثقتنا في الإجابة عن 85% نحوّل سؤالك لموظف مختص.": "If our confidence in an answer is below 85%, we refer your question to a specialised officer.",
+"لا نطلب ولا نحفظ رقماً قومياً أو ضريبياً أو هاتفاً أو بريداً، ولا نحفظ نص سؤالك في السجل.": "We do not ask for or keep a national ID, tax number, phone or email, and we do not keep your question text in the log.",
+"لا نساعد في التهرب أو التحايل الضريبي.": "We do not help with tax evasion or avoidance schemes.",
+"السجلات تُحذف تلقائياً بعد مدة محددة. التفاصيل في": "Logs are deleted automatically after a set period. Details on the",
+"صفحة الخصوصية": "privacy page",
+"رفيق الممول — نموذج أولي لهاكاثون الذكاء الاصطناعي في المالية العامة (TAX-02) — شوجر لايف للتدريب": "Rafeeq — prototype for the AI in Public Finance Hackathon (TAX-02) — Sugar Life Training",
+"تكبير الخط": "Increase font size",
+"تصغير الخط": "Decrease font size",
+"تبديل الوضع الليلي": "Toggle dark mode",
+"مثال: مبيعاتي 2.5 مليون في السنة، أدفع كام؟": "Example: my sales are 2.5 million a year, how much do I pay?",
+"ابحث عن كلمة، مثل: وعاء": "Search for a word, e.g. tax base",
+"مثال: م10 أو بطاقة مؤقتة": "Example: Art. 10 or temporary card"
+};
+const ORIG_TXT = new WeakMap(), ORIG_ATTR = new WeakMap();
+const DYN = 'script,style,#wiz,#calcOut,#askOut,#docOut,#docList,#countdown,#glossList,#offOut,#minOut,#simOut,#attachState,#micState,#askText';
+function applyStatic() {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(DYN) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  let n; while ((n = w.nextNode())) {
+    const o = ORIG_TXT.has(n) ? ORIG_TXT.get(n) : n.nodeValue; const k = o.trim();
+    if (!I18N[k]) continue; ORIG_TXT.set(n, o); n.nodeValue = LANG === 'en' ? o.replace(k, I18N[k]) : o;
+  }
+  document.querySelectorAll('[placeholder],[aria-label]').forEach(el => {
+    const saved = ORIG_ATTR.get(el) || {};
+    ['placeholder', 'aria-label'].forEach(a => { const o = saved[a] != null ? saved[a] : el.getAttribute(a); if (o == null || !I18N[o]) return; saved[a] = o; el.setAttribute(a, LANG === 'en' ? I18N[o] : o); });
+    ORIG_ATTR.set(el, saved);
+  });
+}
+function setLang(l) {
+  LANG = l === 'en' ? 'en' : 'ar'; safeSet('rafeeq_lang', LANG);
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  document.title = t('رفيق الممول', 'Rafeeq — Taxpayer Companion');
+  const b = $('#langBtn'); b.textContent = LANG === 'en' ? 'العربية' : 'English'; b.lang = LANG === 'en' ? 'ar' : 'en'; b.setAttribute('aria-label', LANG === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
+  applyStatic();
+  if ($('#micState').dataset.unsupported) $('#micState').textContent = t('الإدخال الصوتي غير مدعوم في هذا المتصفح.', 'Voice input is not supported in this browser.');
+  setAttach(''); $('#askOut').innerHTML = ''; $('#minOut').textContent = t('تظهر هنا البيانات عند الاتصال بالخادم. تُخفى أي مجموعة أقل من 5.', 'Data appears here when connected to the server. Any group smaller than 5 is hidden.'); $('#simOut').innerHTML = ''; $('#offOut').innerHTML = ''; $('#docOut').innerHTML = '';
+  if (['calc', 'dates', 'glossary', 'docs'].includes(curView)) go(curView);
+}
+$('#langBtn').onclick = () => setLang(LANG === 'en' ? 'ar' : 'en');
+if (LANG === 'en') setLang('en');
+
+go('start');
+</script>
+</body>
+</html>
