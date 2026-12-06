@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رفيق الممول</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--deep:#0A1628;--navy:#0F2040;--navy2:#162A50;--paper:#F3F5F9;--mist:#E6EBF3;--gold:#F0B429;--goldsoft:#FFF4D6;--goldink:#7A5600;--ink:#1C2A3F;--muted:#55657D;--line:#CCD5E2;--card:#FFFFFF;--hd:#0F2040;--cyan:#0B7FA3;--green:#067A5C;--orange:#A3510F;--red:#B3202D;--cyanbg:#E3F5FB;--greenbg:#DFF6EF;--orangebg:#FDEEDF;--redbg:#FBE4E6;--ok:var(--green);--okbg:var(--greenbg);--warn:var(--goldink);--bad:var(--red);--badbg:var(--redbg);--legal:#FBF8EF;--fs:18px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0A1628;--mist:#162A50;--card:#0F2040;--ink:#F0F4FF;--muted:#8BA3C7;--line:#24395F;--hd:#F0F4FF;--goldsoft:#3A2E0C;--goldink:#F0B429;--cyan:#4CC9F0;--green:#06D6A0;--orange:#F4A261;--red:#FF6B76;--cyanbg:#0E2F45;--greenbg:#0B3330;--orangebg:#3A2615;--redbg:#3A1820;--legal:#14264A}}
@@ -56,6 +56,13 @@ img.preview{max-width:100%;max-height:260px;border-radius:12px;border:1px solid 
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 16px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .bar-h{height:12px;background:var(--gold);border-radius:6px}
+.pill.new{background:var(--cyanbg);color:var(--cyan);margin-inline-start:4px}
+.faq-topic{margin:0}.faq-topic summary{cursor:pointer;font-family:'Cairo',sans-serif;font-weight:700;color:var(--hd);padding:10px 0;display:flex;justify-content:space-between;gap:10px}
+.faq-topic summary .cnt{background:var(--mist);color:var(--hd);border-radius:999px;padding:0 10px;font-size:.85rem}
+.faq-q{display:block;width:100%;text-align:right;background:transparent;border:0;border-top:1px dashed var(--line);padding:10px 4px;font:inherit;color:var(--ink);cursor:pointer}
+.faq-q:hover,.faq-q:focus-visible{background:var(--mist)}
+.myth{border-inline-start:6px solid var(--red);background:var(--redbg);border-radius:12px;padding:12px 14px;margin:10px 0}
+.myth .wrong{font-weight:700;color:var(--red)}.myth .right{margin-top:6px}
 
 /* هوية رفيق بروح «التحول الرقمي للواء»: كحلي داكن + ذهبي + ألوان حالة متنوعة لكل نوع بطاقة */
 .acc-gold{--acc:#F0B429}.acc-cyan{--acc:var(--cyan)}.acc-green{--acc:var(--green)}.acc-orange{--acc:var(--orange)}.acc-red{--acc:var(--red)}.acc-navy{--acc:#3B5B92}
@@ -161,6 +168,84 @@ header .brand>span{font-size:1.65rem;line-height:1.25}header .brand small{font-f
  transform:rotate(-5deg);font-family:'Amiri',serif;line-height:1.15;background:rgba(179,222,203,.18);opacity:.92;user-select:none}
 .stamp b{font-size:1.25rem;letter-spacing:.02em}.stamp span{font-family:'Tajawal',sans-serif;font-size:.66rem;font-weight:700}
 [dir=ltr] .stamp{transform:rotate(5deg)}[dir=ltr] .stamp b{font-family:'Cairo',sans-serif;font-size:1rem}
+/* ===== 6 ديسمبر (ملاحظات أحمد على الواجهة): خط Times New Roman، فقرات مضبوطة الطرفين، عناوين عريضة، توسيط ===== */
+html{font-size:calc(var(--fs) + 1px)}
+body,body *:not(svg):not(path):not(circle):not(rect){font-family:'Times New Roman',Times,'Amiri',serif!important}
+body{line-height:1.75}
+h1,h2,h3,b,strong,label,th,.big b,.door b,.gloss dt,header .brand>span,.q{font-weight:700!important}
+h1,h2,h3{text-align:center}
+p,.q,.note,.legal-q,.clip,dd,.big span,.door span,#v-privacy li,#v-limits li{text-align:justify;text-justify:inter-word;text-align-last:center;hyphens:none}
+#v-privacy li,#v-limits li,td{text-align-last:auto}
+main>section>.card,main>section>p,main>section>.note{margin-inline:auto}
+.card,.note,.banner,footer,.who,label{text-align:center}
+.card td,.card th,.card table{text-align:right}[dir=ltr] .card td,[dir=ltr] .card th{text-align:left}
+.row,.attach,.yn,.tabs,.countdown,.grid,.journey{justify-content:center}
+.big,.door{align-items:center;text-align:center}
+.big .ico{align-self:center}
+textarea,input[type=text],input[type=number],select{text-align:start;text-align-last:auto}
+.back{display:block;margin-inline:0 auto}
+/* المحادثة */
+.chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.chat:empty{display:none}
+.turn.me{display:flex;justify-content:flex-start}
+.msg.me{max-width:85%;background:var(--mist);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:10px 14px;text-align:justify;text-align-last:auto;white-space:pre-line}
+[dir=ltr] .msg.me{border-radius:16px 16px 16px 4px}
+.msg .who-l{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:2px}
+.turn.bot .card{margin:0}
+.composer{border:2px solid var(--p-cyan,#A9CFE8)}
+.fu-h{margin-top:12px}
+.card ul,.card ol,main ul,main ol{text-align:start}.card li,main li{text-align:justify;text-align-last:auto}
+/* ===== 6 ديسمبر (الملاحظات الثانية لأحمد) ===== */
+html{font-size:calc(var(--fs) + 3px)}
+header .brand small{font-size:1.05rem!important;font-weight:700!important;color:#34465F!important;margin-top:2px}
+:root[data-theme="dark"] header .brand small{color:#34465F!important}
+.lead{font-size:1.45rem;font-weight:700;color:var(--hd);text-align:center!important;margin:4px 0 14px}
+.lead-s{font-size:1.1rem;font-weight:700;color:var(--hd)}
+.notice,p.small.muted{font-weight:700!important;color:var(--hd)!important;background:linear-gradient(135deg,#EEF3F8,#EEE8F6);border:1px solid #D9D2EC;border-radius:14px;padding:10px 16px;margin:14px auto;text-align:center!important;text-align-last:center!important}
+:root[data-theme="dark"] .notice,:root[data-theme="dark"] p.small.muted{background:#323947;border-color:#414A5A}
+.banner{font-weight:700;font-size:.98rem;line-height:1.7}
+.doors{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.door span{font-size:1.05rem;line-height:1.8}
+.door.lead-door{background:linear-gradient(150deg,#FBF3DF 0%,#F6E2D0 100%);color:#34465F;border:2px solid var(--p-gold)}
+.door.lead-door b{color:#34465F}.door.lead-door span{color:#5F6E84}.door.lead-door svg{stroke:#B08A3E}.door.lead-door .go{background:var(--p-orange);color:#34465F}
+.big{min-height:110px;justify-content:center}.big b{font-size:1.35rem}
+main li,td,th,.card td,.card th{text-align:center!important;text-align-last:center!important}
+main ul,main ol{list-style-position:inside;padding-inline-start:0}
+.big-tabs{gap:14px;margin:6px 0 4px}
+.big-tabs button{flex:1;min-width:200px;border:0;border-radius:16px;padding:16px 18px;font-size:1.3rem;font-weight:700;cursor:pointer;color:#34465F;box-shadow:0 2px 8px rgba(52,70,95,.12)}
+.big-tabs .tab-stats{background:linear-gradient(135deg,#A9CFE8,#CFC3EA)}.big-tabs .tab-radar{background:linear-gradient(135deg,#F4CDA9,#EFB9B9)}
+.big-tabs button:focus-visible,.big-tabs button:hover{outline:3px solid var(--p-gold);outline-offset:2px}
+.scale div{font-size:.95rem!important;color:#34465F!important;place-items:center;text-align:center}
+.scale div:nth-child(1){background:#B3DECB!important}.scale div:nth-child(2){background:#A9CFE8!important}.scale div:nth-child(3){background:#E8C98A!important}.scale div:nth-child(4){background:#F4CDA9!important}.scale div:nth-child(5){background:#EFB9B9!important}
+.scale div{opacity:.55}.scale div.on{opacity:1;outline:3px solid #34465F;outline-offset:1px}
+.big.hero .rates{justify-content:center}.big.hero .rates i{text-align:center;min-width:3.4em}
+.actbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:14px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#FBF3DF,#EEE8F6);border:1px solid #E3D6B5}
+.actbar .btn.ghost{background:#FFFFFF;font-weight:700}
+.actbar .small{font-weight:700;color:var(--hd)}
+:root[data-theme="dark"] .actbar{background:#3B3528;border-color:#5C5240}
+.refline{font-size:.92rem;font-weight:700;color:var(--goldink);background:var(--goldsoft);border-radius:10px;padding:6px 12px;margin:8px 0}
+.src-d{margin:8px 0}.src-d summary,.hist summary{cursor:pointer;font-weight:700;color:var(--cyan);text-align:center;padding:6px}
+.hist{background:var(--mist);border-radius:14px;padding:4px 10px}.hist-b{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.fu-h{font-weight:700;margin-top:14px;color:var(--hd)}
+.fu-row .btn{font-weight:700}
+.disc{font-size:.85rem;color:var(--muted);margin-top:10px;text-align:center}
+.docitem{display:flex;gap:10px;align-items:flex-start;justify-content:center;font-weight:700!important;margin:12px 0 2px}
+.where{font-size:.9rem;color:var(--muted);text-align:center;margin:0 0 6px}
+.where a{color:var(--cyan);font-weight:700}
+#glossList{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+#glossList>.small{grid-column:1/-1}
+.gterm{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--p-lav);border-radius:12px;padding:10px 14px}
+.door span,.big span{text-align:center!important;text-align-last:center!important}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.gterm dt{font-size:1.2rem;margin:0}.gterm dd{margin:4px 0 0;font-size:1rem}
+/* 6 ديسمبر: أمثلة أسئلة + إفصاح النسخة التجريبية */
+.ex-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 12px}
+.ex-row .ex-h{width:100%;margin:0;font-weight:700;color:var(--hd);text-align:center}
+.ex-row .ex-q{font-weight:700;white-space:normal;text-align:center}
+.chat:not(:empty)+.ex-row{display:none}
+.demo-note{max-width:760px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #34465F;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -177,18 +262,19 @@ header .brand>span{font-size:1.65rem;line-height:1.25}header .brand small{font-f
     </div>
   </div>
 </header>
-<div class="banner">بيانات اصطناعية فقط. لا تكتب رقمك القومي أو الضريبي أو هاتفك أو بريدك. التقديرات استرشادية غير ملزمة.</div>
+<div class="banner">بيانات اصطناعية فقط. لا تكتب رقمك القومي أو الضريبي أو هاتفك أو بريدك. التقديرات استرشادية غير ملزمة، ولا يترتب عليها أي مسؤولية علينا، والمرجع النهائي مصلحة الضرائب المصرية.</div>
 
 <main>
 <!-- شاشة البداية: اختيار المسار -->
 <section id="v-start">
   <h1>أهلاً بك في رفيق الممول</h1>
-  <p class="muted">من أنت؟ اختر بابك، وكل شيء بعد ذلك خطوة بخطوة.</p>
+  <p class="lead">من أنت؟ اختر، وكل شيء بعد ذلك خطوة بخطوة.</p>
   <div class="doors">
-    <button class="door pub" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>ممول أو مستثمر</b><span>احسب ضريبتك، واسأل بالكتابة أو بالصوت، واعرف ما ينقص أوراقك ومواعيدك.</span><span class="go">ابدأ من هنا</span></button>
-    <button class="door staff" data-go="staff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><b>موظف المصلحة</b><span>بحث سريع بالمادة والنص أثناء المقابلة، وتذاكر التحويل، ولوحة مؤشرات مجهولة الهوية.</span><span class="go">دخول الموظف</span></button>
+    <button class="door pub" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>ممول أو صاحب مشروع</b><span>احسب ضريبتك، واسأل بالكتابة أو بالصوت،<br>واعرف ما ينقص أوراقك ومواعيدك.</span><span class="go">ابدأ من هنا</span></button>
+    <button class="door staff" data-go="officer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><b>موظف المصلحة</b><span>بحث سريع بالقانون والمادة والنص أثناء المقابلة،<br>والأسئلة المحوّلة إليك من رفيق للرد عليها.</span><span class="go">دخول الموظف</span></button>
+    <button class="door lead-door" data-go="ministry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>قيادة المصلحة</b><span>مؤشرات مجمعة بلا أسماء، ورادار الغموض،<br>ومحاكي أثر تعديل الشرائح.</span><span class="go">دخول القيادة</span></button>
   </div>
-  <p class="small muted" style="margin-top:14px">في النموذج الأولي لا يوجد تسجيل دخول. في الإنتاج يدخل الموظف عبر نظام دخول المصلحة.</p>
+  <p class="notice">في النموذج الأولي لا يوجد تسجيل دخول. في الإنتاج يدخل الموظف والقيادة عبر نظام دخول المصلحة.</p>
 </section>
 
 <!-- مسار الممول -->
@@ -197,23 +283,12 @@ header .brand>span{font-size:1.65rem;line-height:1.25}header .brand small{font-f
   <h1>ماذا تريد أن تعرف اليوم؟</h1>
   <p class="muted">اختر زراً واحداً. كل شيء خطوة بخطوة.</p>
   <div class="grid">
-    <button class="big hero acc-gold" data-go="calc"><div><b>احسب ضريبتي</b><br><span>أربع خطوات قصيرة، ثم بطاقة بالنتيجة والمادة والصفحة (قانون 6 لسنة 2025)</span></div><div class="rates"><i>0.4%</i><i>0.5%</i><i>0.75%</i><i>1%</i><i>1.5%</i></div></button>
-    <button class="big acc-cyan" data-go="ask"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>اسأل سؤالاً</b><span>بالكتابة أو بالصوت وبالعامية</span></button>
-    <button class="big acc-green" data-go="docs"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 14l2 2 3.5-4"/></svg></span><b>افحص أوراقي</b><span>ما الذي ينقصك قبل الانضمام</span></button>
-    <button class="big acc-orange" data-go="dates"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13v3l2 1"/></svg></span><b>مواعيد ومهل</b><span>عداد المهل وتذكير على تقويمك</span></button>
-    <button class="big acc-navy" data-go="glossary"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg></span><b>مترجم المصطلحات</b><span>كلمات الضرائب بلغة بسيطة</span></button>
-  </div>
-</section>
-
-<!-- مسار الموظف -->
-<section id="v-staff" class="hidden">
-  <div class="who">أنت في: مسار الموظف <button data-go="start">تغيير</button></div>
-  <h1>أدوات الموظف</h1>
-  <p class="muted">للإدارة العامة لخدمات المستثمرين والمأموريات أثناء المقابلات.</p>
-  <div class="grid">
-    <button class="big acc-cyan" data-go="officer"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M9 11h4M11 9v4"/></svg></span><b>وضع الموظف</b><span>بحث بالمادة والنص والتذاكر</span></button>
-    <button class="big acc-gold" data-go="ministry"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>لوحة المصلحة</b><span>مؤشرات مجمعة بلا أسماء، ورادار الغموض، ومحاكي الأثر</span></button>
-    <button class="big acc-green" data-go="limits"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>حدودنا وضماناتنا</b><span>ما نفعله وما لا نفعله</span></button>
+    <button class="big hero acc-gold" data-go="calc"><div><b>احسب ضريبتي</b></div><div class="rates"><i>0.4%</i><i>0.5%</i><i>0.75%</i><i>1%</i><i>1.5%</i></div></button>
+    <button class="big acc-cyan" data-go="ask"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>اسأل سؤالاً</b></button>
+    <button class="big acc-green" data-go="docs"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 14l2 2 3.5-4"/></svg></span><b>افحص أوراقي</b></button>
+    <button class="big acc-orange" data-go="dates"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13v3l2 1"/></svg></span><b>مواعيد ومهل</b></button>
+    <button class="big acc-navy" data-go="glossary"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg></span><b>مترجم المصطلحات</b></button>
+    <button class="big acc-red" data-go="faq"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg></span><b>أسئلة شائعة وأخطاء منتشرة</b></button>
   </div>
 </section>
 
@@ -229,24 +304,26 @@ header .brand>span{font-size:1.65rem;line-height:1.25}header .brand small{font-f
 <section id="v-ask" class="hidden">
   <button class="btn ghost back" data-go="home">رجوع</button>
   <h2>اسأل رفيق الممول</h2>
-  <div class="card">
-    <label for="askText">سؤالك</label>
-    <textarea id="askText" placeholder="مثال: مبيعاتي 2.5 مليون في السنة، أدفع كام؟"></textarea>
+  <div id="askOut" class="chat" aria-live="polite"></div>
+  <div class="ex-row" id="askEx"><p class="ex-h">جرّب سؤالاً من هذه الأمثلة:</p><button class="btn ghost ex-q" type="button">مبيعاتي 3 مليون ونص في السنة، أدفع كام؟</button><button class="btn ghost ex-q" type="button">إيه الأوراق اللي محتاجها عشان أنضم للنظام المبسط؟</button><button class="btn ghost ex-q" type="button">لو اتأخرت في تقديم الإقرار، إيه اللي يحصل؟</button></div>
+  <div class="card composer" id="askComposer">
+    <label for="askText" id="askLbl">سؤالك</label>
+    <textarea id="askText" placeholder="مثال: مبيعاتي 2.5 مليون في السنة، أدفع كام؟ (اضغط Enter للإرسال)"></textarea>
     <div class="row" style="margin-top:10px">
       <button class="btn" id="askBtn">اسأل</button>
       <button class="btn ghost" id="micBtn">تكلم بالصوت</button>
+      <button class="btn ghost hidden" id="askNew">محادثة جديدة</button>
       <span class="small muted" id="micState"></span>
     </div>
-    <div class="attach">
+    <div class="attach hidden" id="askAttach">
       <span class="small muted">أو أرفق سؤالك:</span>
       <label class="btn ghost filebtn">ملف نصي<input type="file" id="askFile" accept=".txt,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
       <label class="btn ghost filebtn">ملف صوتي<input type="file" id="askAudio" accept="audio/*,.ogg,.opus,.mp3,.m4a,.wav,.aac,.flac,.webm"></label>
       <label class="btn ghost filebtn">صورة سؤال أو خطاب<input type="file" id="askImg" accept="image/*" capture="environment"></label>
     </div>
     <div id="attachState" class="small" aria-live="polite"></div>
-    <p class="small muted">يُحجب أي رقم قومي أو ضريبي أو هاتف أو بريد قبل الإرسال. الملف النصي يُقرأ على جهازك ولا يُرسل؛ نضع نصه في خانة السؤال لتراجعه أولاً.</p>
+    <p class="notice">يُحجب أي رقم قومي أو ضريبي أو هاتف أو بريد قبل الإرسال.</p>
   </div>
-  <div id="askOut"></div>
 </section>
 
 <!-- فحص الأوراق -->
@@ -254,7 +331,7 @@ header .brand>span{font-size:1.65rem;line-height:1.25}header .brand small{font-f
   <button class="btn ghost back" data-go="home">رجوع</button>
   <h2>فاحص الأوراق</h2>
   <div class="card">
-    <p>علّم ما لديك، وسنقول لك ما ينقصك للانضمام للنظام المبسط (قرار 420 لسنة 2025 م1 وم3).</p>
+    <p class="lead-s">قم بتحديد المربعات أدناه حسب المتوفر لديك، وسنخبرك بما ينقصك للانضمام للنظام المبسط، ومن أين تحصل عليه (قرار 420 لسنة 2025 م1 وم3).</p>
     <div id="docList" class="docgrid"></div>
     <label for="docImg">صورة نموذج (اختياري، نموذج اصطناعي فقط)</label>
     <input type="file" id="docImg" accept="image/*" capture="environment">
@@ -283,22 +360,40 @@ header .brand>span{font-size:1.65rem;line-height:1.25}header .brand small{font-f
   <div class="card"><input type="text" id="glossQ" placeholder="ابحث عن كلمة، مثل: وعاء"><dl class="gloss" id="glossList"></dl></div>
 </section>
 
+<!-- الأسئلة الشائعة والأخطاء المنتشرة -->
+<section id="v-faq" class="hidden">
+  <button class="btn ghost back" data-go="home">رجوع</button>
+  <h2>أسئلة شائعة وأخطاء منتشرة</h2>
+  <div class="card">
+    <h3>أخطاء شائعة منتشرة</h3>
+    <p class="small muted">معلومات خاطئة رأيناها متداولة في صفحات ومنشورات، وتصحيحها من النص الرسمي.</p>
+    <div id="mythList"></div>
+  </div>
+  <div class="card">
+    <h3>أسئلة الممولين حسب الموضوع</h3>
+    <p class="small muted">أسئلة مصاغة من أسئلة متداولة، بلا أسماء. اضغط على السؤال لتسأله لرفيق.</p>
+    <div id="faqList"></div>
+  </div>
+</section>
+
 <!-- وضع الموظف -->
 <section id="v-officer" class="hidden">
-  <button class="btn ghost back" data-go="staff">رجوع</button>
+  <button class="btn ghost back" data-go="start">رجوع</button>
   <h2>وضع الموظف الخبير</h2>
+  <p class="notice demo-note">نسخة تجريبية: لا يوجد تسجيل دخول في النموذج الأولي، والدخول بحساب موظف المصلحة في المرحلة الثانية.</p>
   <div class="card">
-    <label for="offQ">ابحث برقم المادة أو القانون أو كلمة</label>
-    <div class="row"><input type="text" id="offQ" placeholder="مثال: م10 أو بطاقة مؤقتة" style="flex:1"><button class="btn" id="offBtn">بحث</button></div>
+    <label for="offQ">ابحث برقم القانون وسنته، أو المادة، أو تاريخ القانون، أو جملة</label>
+    <div class="row"><input type="text" id="offQ" placeholder="مثال: قانون 6 لسنة 2025 م10، أو 12-2-2025، أو متى أقدم إقرار القيمة المضافة" style="flex:1"><button class="btn" id="offBtn">بحث</button></div>
   </div>
   <div id="offOut"></div>
 </section>
 
 <!-- لوحة المصلحة -->
 <section id="v-ministry" class="hidden">
-  <button class="btn ghost back" data-go="staff">رجوع</button>
-  <h2>لوحة المصلحة</h2>
-  <div class="tabs"><button class="btn ghost" id="loadStats">الإحصاءات المجهولة</button><button class="btn ghost" id="loadRadar">رادار الغموض</button></div>
+  <button class="btn ghost back" data-go="start">رجوع</button>
+  <h2>لوحة قيادة المصلحة</h2>
+  <p class="notice demo-note">نسخة تجريبية: لا يوجد تسجيل دخول في النموذج الأولي، والدخول بحساب موظف المصلحة في المرحلة الثانية.</p>
+  <div class="tabs big-tabs"><button class="tab-stats" id="loadStats">الإحصاءات المجهولة</button><button class="tab-radar" id="loadRadar">رادار الغموض</button></div>
   <div id="minOut" class="card muted">تظهر هنا البيانات عند الاتصال بالخادم. تُخفى أي مجموعة أقل من 5.</div>
   <div class="card">
     <h3>محاكي أثر تعديل الشرائح</h3>
@@ -325,6 +420,7 @@ header .brand>span{font-size:1.65rem;line-height:1.25}header .brand small{font-f
     <h3>ما الذي يحدث لسؤالك؟</h3>
     <ol>
       <li>قبل الإرسال يحجب جهازك تلقائياً أي رقم قومي أو ضريبي أو هاتف أو بريد أو كلمة مرور، ثم يحجبها الخادم مرة ثانية قبل وصول النص للنموذج اللغوي.</li>
+      <li>الحجب يعتمد على أشكال الأرقام والعناوين المعروفة، وقد لا يلتقط اسماً مكتوباً داخل جملة، لذلك لا تكتب اسمك أو اسم منشأتك.</li>
       <li>الحساب يتم بمحرك ثابت على جهازك أو على الخادم، والنموذج اللغوي لا يحسب.</li>
       <li>لا نحفظ نص سؤالك في السجل. السجل يحفظ فقط: الوقت، ونوع الطلب، وأرقام القواعد المستخدمة، ودرجة الثقة، وهل حُوّل لموظف.</li>
       <li>إذا حُوّل سؤالك لموظف يُحفظ نصه بعد الحجب مع ملخص قصير بلا بيانات شخصية، ليرد عليك الموظف.</li>
@@ -367,6 +463,8 @@ header .brand>span{font-size:1.65rem;line-height:1.25}header .brand small{font-f
       <li>إذا قلت ثقتنا في الإجابة عن 85% نحوّل سؤالك لموظف مختص.</li>
       <li>لا نطلب ولا نحفظ رقماً قومياً أو ضريبياً أو هاتفاً أو بريداً، ولا نحفظ نص سؤالك في السجل.</li>
       <li>لا نساعد في التهرب أو التحايل الضريبي.</li>
+      <li>أبواب موظف المصلحة وقيادتها في النموذج الأولي تجريبية بلا تسجيل دخول، وتعرض قواعد عامة وأرقاماً مجمعة فقط. الدخول بحساب المصلحة في المرحلة الثانية.</li>
+      <li>النموذج الأولي يعمل ببيانات اصطناعية فقط.</li>
       <li>السجلات تُحذف تلقائياً بعد مدة محددة. التفاصيل في <button class="linkbtn" data-go="privacy">صفحة الخصوصية</button>.</li>
     </ul>
   </div>
@@ -454,7 +552,43 @@ function calcLaw6(p) {
 }
 
 /* ===== نسخة محلية من قاعدة المعرفة لوضع الموظف والبطاقات (تُستبدل ببيانات الخادم عند الاتصال) ===== */
-const LOCAL_KB = [{"Rule_ID": "KB-001", "Law": "قانون 6 لسنة 2025", "Article": "م1", "Page": "ص8", "Topic": "نطاق النظام المبسط", "Official_Text": "", "Simple_AR": "المشروعات التي لا يتجاوز حجم أعمالها السنوي 20 مليون جنيه وتطلب الاستفادة، ومنها الأنشطة المهنية، مسجلة أو غير مسجلة.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (1/10) طلبات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-002", "Law": "قانون 6 لسنة 2025", "Article": "م10", "Page": "ص10", "Topic": "شرائح الضريبة", "Official_Text": "", "Simple_AR": "أقل من 500 ألف 0.4%، ومن 500 ألف لأقل من 2 مليون 0.5%، ومن 2 لأقل من 3 ملايين 0.75%، ومن 3 لأقل من 10 ملايين 1%، ومن 10 إلى 20 مليوناً 1.5%. النسبة على كامل حجم الأعمال وليست تصاعدية، وهي ضريبة الدخل فقط.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (20) إقرارات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-003", "Law": "قانون 6 لسنة 2025", "Article": "م10 الفقرة الأخيرة", "Page": "ص11", "Topic": "تجاوز 20 مليوناً", "Official_Text": "وحال تجاوز حجم الأعمال السنوى للمشروع عشرين مليون جنيه عن أي سنة خلال مدة خمس سنوات من تاريخ طلب الاستفادة من أحكام هذا القانون بنسبة لا تجاوز (20%) ولمرة واحدة يستمر المشروع فى الاستفادة من هذه الأحكام وفقاً لسعر الضريبة المقرر بالبند رقم (5) من هذه المادة، فإذا تم تجاوز حجم الأعمال السنوى للمشروع هذه النسبة أو تكرار تحققها خلال المدة المذكورة تنتهى استفادة المشروع من أحكام هذا القانون من السنة التالية", "Simple_AR": "أول تجاوز حتى 24 مليوناً يستمر بسعر 1.5% لمرة واحدة خلال 5 سنوات. أكثر من 24 مليوناً أو تجاوز ثانٍ: تنتهي الاستفادة من السنة التالية (والدليل الرسمي ص23 متسق).", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-004", "Law": "قانون 6 لسنة 2025 + تعليمات 25 لسنة 2025", "Article": "م11 + بند 13", "Page": "ص11 (م11؛ تعليمات 25 لم تُنشر في الجريدة)", "Topic": "الخصم والدفعات المقدمة", "Official_Text": "", "Simple_AR": "مشروعات النظام المبسط غير خاضعة للخصم والتحصيل تحت حساب الضريبة ولا للدفعات المقدمة.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-005", "Law": "قرار وزير المالية 420 لسنة 2025", "Article": "م1 وم2", "Page": "ص2", "Topic": "النماذج", "Official_Text": "", "Simple_AR": "طلب الانضمام إلكترونياً على النموذج (1/10) طلبات، وطلب العدول بعد 5 سنوات على الأقل على (1/11) طلبات، والإقرار السنوي على النموذج (20) إقرارات.", "Effective_Date": "2025-10-24", "Expiry_Date": "", "Status": "مؤكد", "Forms": "(1/10) و(1/11) طلبات، (20) إقرارات", "Alternative": "", "Source": "الوقائع المصرية العدد 237 تابع (د) 23-10-2025"}, {"Rule_ID": "KB-006", "Law": "قرار وزير المالية 420 لسنة 2025", "Article": "م3", "Page": "ص3", "Topic": "الدفاتر والسجلات", "Official_Text": "", "Simple_AR": "سجلان: الأصول الثابتة ومخزون الخامات. ثلاثة دفاتر: يومية المبيعات ويومية المشتريات وملخص الضريبة. ومستند: الفاتورة أو الإيصال الإلكتروني بحسب الأحوال. ورقياً أو إلكترونياً.", "Effective_Date": "2025-10-24", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الوقائع المصرية العدد 237 تابع (د) 23-10-2025"}, {"Rule_ID": "KB-007", "Law": "قانون 6 لسنة 2025", "Article": "م3", "Page": "ص9", "Topic": "شروط الاستفادة", "Official_Text": "", "Simple_AR": "تقديم الإقرارات في مواعيدها، والانضمام للمنظومات الإلكترونية ومنها الفاتورة أو الإيصال الإلكتروني وإصدارها.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-008", "Law": "قانون 6 لسنة 2025", "Article": "م4", "Page": "ص9", "Topic": "من لا يسري عليهم النظام", "Official_Text": "", "Simple_AR": "الاستشارات المهنية التي يتحقق 90% فأكثر من حجم أعمالها من شخص أو شخصين، ومن يقسّم نشاطاً قائماً دون مبرر اقتصادي (عبء الإثبات على المصلحة). لوزير المالية استثناء أنشطة من البند الأول.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-009", "Law": "قانون 6 لسنة 2025", "Article": "م5", "Page": "ص9", "Topic": "العدول", "Official_Text": "", "Simple_AR": "لا عدول عن طلب الاستفادة قبل مرور 5 سنوات من اليوم التالي لتقديم الطلب.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (1/11) طلبات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-010", "Law": "قانون 6 لسنة 2025", "Article": "م12", "Page": "ص11", "Topic": "الإقرارات والفحص", "Official_Text": "", "Simple_AR": "إقرار ضريبة الدخل سنوي مستقل. إقرار القيمة المضافة كل 3 أشهر خلال الشهر التالي مع السداد. المرتبات: إقرار التسوية السنوية فقط. الفحص بعد 5 سنوات من طلب الاستفادة.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-011", "Law": "قانون 6 لسنة 2025", "Article": "م16", "Page": "ص12", "Topic": "تاريخ السريان", "Official_Text": "", "Simple_AR": "يُعمل بالقانون من أول الشهر التالي لنشره، أي من 1 مارس 2025 (وليس 13 فبراير 2025).", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-012", "Law": "قانون 91 لسنة 2005 (م8 المستبدلة بالقانون 7 لسنة 2024) + قانون 6 لسنة 2025 م6", "Article": "م8 + م6", "Page": "ص3 (7/2024) + ص9 (6/2025)", "Topic": "تقريب الوعاء", "Official_Text": "ويتم تقريب مجموع صافي الدخل السنوى عند حساب الضريبة لأقرب عشرة جنيهات أقل", "Simple_AR": "حجم الأعمال يُقرَّب لأقرب عشرة جنيهات أقل قبل تطبيق النسبة، بإحالة م6 من قانون 6 للقانون الضريبي فيما لم يرد فيه نص.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 7 مكرر (أ) 21-2-2024 + الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-013", "Law": "قانون 7 لسنة 2025", "Article": "م45 مكرراً", "Page": "ص13", "Topic": "سقف مقابل التأخير", "Official_Text": "", "Simple_AR": "مقابل التأخير أو الضريبة الإضافية لا يتجاوز 100% من أصل الضريبة، ويسري بأثر رجعي على الفترات السابقة (تعليمات 25/2025 بند 11).", "Effective_Date": "2025-02-13", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-014", "Law": "قانون 150 لسنة 2026", "Article": "م27 مكرراً", "Page": "ص8-9", "Topic": "البطاقة الضريبية المؤقتة", "Official_Text": "", "Simple_AR": "بطاقة مؤقتة 8 أشهر بطلب الممول لاستكمال التأسيس والترخيص، ولا تُستخدم في إصدار الفواتير أو الإيصالات الإلكترونية.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-015", "Law": "قانون 151 لسنة 2026", "Article": "م42 (بعد الاستدراك)", "Page": "ص11-12", "Topic": "ضريبة التصرفات العقارية", "Official_Text": "يعتبر تصرفاً خاضعاً للضريبة التصرف بالبيع أو الوصية أو التبرع أو بالهبة، لغير الأصول أو الأزواج أو الفروع، أو تقرير حق انتفاع على العقار أو تأجيره لمدة تزيد على خمسين عاماً", "Simple_AR": "2.5% من إجمالي قيمة التصرف بلا تخفيض، والسداد خلال 60 يوماً. التصرف للأصول أو الأزواج أو الفروع غير خاضع بظاهر النص.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026 + استدراك العدد 32 مكرر 8-8-2026"}, {"Rule_ID": "KB-016", "Law": "قانون 152 لسنة 2026", "Article": "", "Page": "ص20", "Topic": "إنهاء المنازعات", "Official_Text": "", "Simple_AR": "تجديد العمل بقانون 79 لسنة 2016 لإنهاء المنازعات الضريبية حتى 31 ديسمبر 2026.", "Effective_Date": "2026-07-29", "Expiry_Date": "2026-12-31", "Status": "مؤكد", "Forms": "", "Alternative": "بعد انتهاء المهلة يُراجع الممول المصلحة", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-017", "Law": "قانون 149 لسنة 2026", "Article": "م1 من قانون 149 (تستبدل م3 فقرة أولى وم30 فقرة أولى بند 3 من قانون 67/2016)", "Page": "ص4 (السعر العام) + ص5 (رد الرصيد)", "Topic": "القيمة المضافة ورد الرصيد", "Official_Text": "", "Simple_AR": "السعر العام 14%. يُرد الرصيد الدائن لأكثر من 4 فترات متتالية، وفي مشروعات قانون 6 لأكثر من 3 أشهر.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-018", "Law": "قانون 151 لسنة 2026", "Article": "م56 مكرراً", "Page": "ص14", "Topic": "توزيعات الأرباح", "Official_Text": "", "Simple_AR": "ضريبة توزيعات الأرباح 10%، و5% للمقيدة بالبورصة.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-019", "Law": "قانون 151 لسنة 2026", "Article": "م4 من مواد الإصدار", "Page": "ص17-18", "Topic": "التسوية بأثر رجعي", "Official_Text": "", "Simple_AR": "للمنشآت حتى 10 ملايين عن الفترات من 1-1-2023 إلى ما قبل مارس 2025: من 1 لأقل من 2 مليون 0.5%، ومن 2 لأقل من 3 ملايين 0.75%، ومن 3 إلى 10 ملايين 1%. وأقل من مليون مبالغ ثابتة: ألف جنيه (أقل من 250 ألفاً)، و2,500 (250 لأقل من 500 ألف)، و5,000 (500 ألف لأقل من مليون). وللممول اختيار المحاسبة بقانون الدخل.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026 + استدراك العدد 32 مكرر 8-8-2026"}, {"Rule_ID": "KB-020", "Law": "قانون 5 لسنة 2025 + قرار 167 لسنة 2025", "Article": "م2 وم6", "Page": "قانون 5: م2 ص3-4، م6 ص5-6 + قرار 167: ص2", "Topic": "تسوية الأوضاع", "Official_Text": "", "Simple_AR": "مهلة طلب التسجيل وإنهاء المنازعات مُدت حتى 12-8-2025 بالقرار 167. لا نعلم بمد لاحق ولا نجزم بنفيه.", "Effective_Date": "2025-02-13", "Expiry_Date": "2025-08-12", "Status": "منتهي", "Forms": "", "Alternative": "يُراجع الممول المصلحة لمعرفة أي مد لاحق", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025 + الوقائع المصرية العدد 103 تابع 10-5-2025"}, {"Rule_ID": "KB-021", "Law": "قانون 148 لسنة 2026", "Article": "", "Page": "ص3", "Topic": "رسم تنمية الموارد", "Official_Text": "", "Simple_AR": "رسم مغادرة البلاد 100 جنيه (باستثناءات لسائقي النقل)، والأسمنت 35 جنيهاً للطن المنتَج.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-022", "Law": "إعلان مصلحة الضرائب 1-7-2026", "Article": "", "Page": "لا ينطبق (إعلان وليس نصاً منشوراً بالجريدة)", "Topic": "القائمة البيضاء وكارت التميز", "Official_Text": "", "Simple_AR": "مبادرة معلنة (بلاتينيوم وذهبي وفضي)، ولم تصدر لائحتها بعد.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "", "Source": ""}, {"Rule_ID": "KB-023", "Law": "بيان مصلحة الضرائب 12-11-2025", "Article": "", "Page": "لا ينطبق (بيان وليس نصاً منشوراً بالجريدة)", "Topic": "بدء الاستفادة", "Official_Text": "", "Simple_AR": "بحسب بيان المصلحة: الاستفادة تبدأ من اليوم التالي لتقديم الطلب. ليس نصاً في قانون 6 ولا القرار 420.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "", "Source": ""}, {"Rule_ID": "KB-024", "Law": "قانون 153 لسنة 2026", "Article": "م1 (تستبدل م83 مكرراً من قانون الدمغة 111 لسنة 1980)", "Page": "ص21 (والتزام جهة التسوية يكمل ص22)", "Topic": "ضريبة الدمغة على بيع الأوراق المالية", "Official_Text": "", "Simple_AR": "ضريبة دمغة على إجمالي عمليات بيع الأوراق المالية المقيدة بالبورصة (عدا وثائق الاستثمار): 0.5 في الألف على المشتري و0.5 في الألف على البائع، أو 0.25 في الألف على كل منهما لعمليات الشراء والبيع في اليوم نفسه. ويُلغى م5 من قانون 199 لسنة 2020. لا يتعلق بالنظام المبسط.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-025", "Law": "إعلان مصلحة الضرائب 2-2-2026", "Article": "", "Page": "لا ينطبق (إعلان وليس نصاً منشوراً بالجريدة)", "Topic": "تمويل المنضمين للنظام المبسط", "Official_Text": "", "Simple_AR": "أعلنت المصلحة تمويلاً للمشروعات المنضمة للنظام المبسط بالتعاون مع جهاز تنمية المشروعات المتوسطة والصغيرة ومتناهية الصغر. شروط التمويل وقيمته غير متحقق منها في نص منشور.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "يستعلم الممول من جهاز تنمية المشروعات أو المصلحة عن الشروط", "Source": "إعلان بوابة مصلحة الضرائب 2-2-2026"}, {"Rule_ID": "KB-026", "Law": "إعلان مصلحة الضرائب 20-1-2026 + تعليمات 46 لسنة 2025", "Article": "", "Page": "لا ينطبق (إعلان وتعليمات تنفيذية غير منشورة بالجريدة)", "Topic": "المقاصة الإلكترونية", "Official_Text": "", "Simple_AR": "أعلنت المصلحة تطوير المقاصة الإلكترونية بين الأرصدة الدائنة والمدينة للممول. وتعليمات 46 لسنة 2025 تنظم هذه المقاصة. التفاصيل الإجرائية تُراجع مع المصلحة.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "", "Source": "إعلان بوابة مصلحة الضرائب 20-1-2026 + تعليمات 46 لسنة 2025"}];
+const LOCAL_KB = [{"Rule_ID": "KB-001", "Law": "قانون 6 لسنة 2025", "Article": "م1", "Page": "ص8", "Topic": "نطاق النظام المبسط", "Official_Text": "", "Simple_AR": "المشروعات التي لا يتجاوز حجم أعمالها السنوي 20 مليون جنيه وتطلب الاستفادة، ومنها الأنشطة المهنية، مسجلة أو غير مسجلة.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (1/10) طلبات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-002", "Law": "قانون 6 لسنة 2025", "Article": "م10", "Page": "ص10", "Topic": "شرائح الضريبة", "Official_Text": "", "Simple_AR": "أقل من 500 ألف 0.4%، ومن 500 ألف لأقل من 2 مليون 0.5%، ومن 2 لأقل من 3 ملايين 0.75%، ومن 3 لأقل من 10 ملايين 1%، ومن 10 إلى 20 مليوناً 1.5%. النسبة على كامل حجم الأعمال وليست تصاعدية، وهي ضريبة الدخل فقط.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (20) إقرارات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-003", "Law": "قانون 6 لسنة 2025", "Article": "م10 الفقرة الأخيرة", "Page": "ص11", "Topic": "تجاوز 20 مليوناً", "Official_Text": "وحال تجاوز حجم الأعمال السنوى للمشروع عشرين مليون جنيه عن أي سنة خلال مدة خمس سنوات من تاريخ طلب الاستفادة من أحكام هذا القانون بنسبة لا تجاوز (20%) ولمرة واحدة يستمر المشروع فى الاستفادة من هذه الأحكام وفقاً لسعر الضريبة المقرر بالبند رقم (5) من هذه المادة، فإذا تم تجاوز حجم الأعمال السنوى للمشروع هذه النسبة أو تكرار تحققها خلال المدة المذكورة تنتهى استفادة المشروع من أحكام هذا القانون من السنة التالية", "Simple_AR": "أول تجاوز حتى 24 مليوناً يستمر بسعر 1.5% لمرة واحدة خلال 5 سنوات. أكثر من 24 مليوناً أو تجاوز ثانٍ: تنتهي الاستفادة من السنة التالية (والدليل الرسمي ص23 متسق).", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-004", "Law": "قانون 6 لسنة 2025 + تعليمات 25 لسنة 2025", "Article": "م11 + بند 13", "Page": "ص11 (م11؛ تعليمات 25 لم تُنشر في الجريدة)", "Topic": "الخصم والدفعات المقدمة", "Official_Text": "", "Simple_AR": "مشروعات النظام المبسط غير خاضعة للخصم والتحصيل تحت حساب الضريبة ولا للدفعات المقدمة.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-005", "Law": "قرار وزير المالية 420 لسنة 2025", "Article": "م1 وم2", "Page": "ص2", "Topic": "النماذج", "Official_Text": "", "Simple_AR": "طلب الانضمام إلكترونياً على النموذج (1/10) طلبات، وطلب العدول بعد 5 سنوات على الأقل على (1/11) طلبات، والإقرار السنوي على النموذج (20) إقرارات.", "Effective_Date": "2025-10-24", "Expiry_Date": "", "Status": "مؤكد", "Forms": "(1/10) و(1/11) طلبات، (20) إقرارات", "Alternative": "", "Source": "الوقائع المصرية العدد 237 تابع (د) 23-10-2025"}, {"Rule_ID": "KB-006", "Law": "قرار وزير المالية 420 لسنة 2025", "Article": "م3", "Page": "ص3", "Topic": "الدفاتر والسجلات", "Official_Text": "", "Simple_AR": "سجلان: الأصول الثابتة ومخزون الخامات. ثلاثة دفاتر: يومية المبيعات ويومية المشتريات وملخص الضريبة. ومستند: الفاتورة أو الإيصال الإلكتروني بحسب الأحوال. ورقياً أو إلكترونياً.", "Effective_Date": "2025-10-24", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الوقائع المصرية العدد 237 تابع (د) 23-10-2025"}, {"Rule_ID": "KB-007", "Law": "قانون 6 لسنة 2025", "Article": "م3", "Page": "ص9", "Topic": "شروط الاستفادة", "Official_Text": "", "Simple_AR": "تقديم الإقرارات في مواعيدها، والانضمام للمنظومات الإلكترونية ومنها الفاتورة أو الإيصال الإلكتروني وإصدارها.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-008", "Law": "قانون 6 لسنة 2025", "Article": "م4", "Page": "ص9", "Topic": "من لا يسري عليهم النظام", "Official_Text": "", "Simple_AR": "الاستشارات المهنية التي يتحقق 90% فأكثر من حجم أعمالها من شخص أو شخصين، ومن يقسّم نشاطاً قائماً دون مبرر اقتصادي (عبء الإثبات على المصلحة). لوزير المالية استثناء أنشطة من البند الأول.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-009", "Law": "قانون 6 لسنة 2025", "Article": "م5", "Page": "ص9", "Topic": "العدول", "Official_Text": "", "Simple_AR": "لا عدول عن طلب الاستفادة قبل مرور 5 سنوات من اليوم التالي لتقديم الطلب.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (1/11) طلبات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-010", "Law": "قانون 6 لسنة 2025", "Article": "م12", "Page": "ص11", "Topic": "الإقرارات والفحص", "Official_Text": "", "Simple_AR": "إقرار ضريبة الدخل سنوي مستقل. إقرار القيمة المضافة كل 3 أشهر خلال الشهر التالي مع السداد. المرتبات: إقرار التسوية السنوية فقط. الفحص بعد 5 سنوات من طلب الاستفادة.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-011", "Law": "قانون 6 لسنة 2025", "Article": "م16", "Page": "ص12", "Topic": "تاريخ السريان", "Official_Text": "", "Simple_AR": "يُعمل بالقانون من أول الشهر التالي لنشره، أي من 1 مارس 2025 (وليس 13 فبراير 2025).", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-012", "Law": "قانون 91 لسنة 2005 (م8 المستبدلة بالقانون 7 لسنة 2024) + قانون 6 لسنة 2025 م6", "Article": "م8 + م6", "Page": "ص3 (7/2024) + ص9 (6/2025)", "Topic": "تقريب الوعاء", "Official_Text": "ويتم تقريب مجموع صافي الدخل السنوى عند حساب الضريبة لأقرب عشرة جنيهات أقل", "Simple_AR": "حجم الأعمال يُقرَّب لأقرب عشرة جنيهات أقل قبل تطبيق النسبة، بإحالة م6 من قانون 6 للقانون الضريبي فيما لم يرد فيه نص.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 7 مكرر (أ) 21-2-2024 + الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-013", "Law": "قانون 7 لسنة 2025", "Article": "م45 مكرراً", "Page": "ص13", "Topic": "سقف مقابل التأخير", "Official_Text": "", "Simple_AR": "مقابل التأخير أو الضريبة الإضافية لا يتجاوز 100% من أصل الضريبة، ويسري بأثر رجعي على الفترات السابقة (تعليمات 25/2025 بند 11).", "Effective_Date": "2025-02-13", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025"}, {"Rule_ID": "KB-014", "Law": "قانون 150 لسنة 2026", "Article": "م27 مكرراً", "Page": "ص8-9", "Topic": "البطاقة الضريبية المؤقتة", "Official_Text": "", "Simple_AR": "بطاقة مؤقتة 8 أشهر بطلب الممول لاستكمال التأسيس والترخيص، ولا تُستخدم في إصدار الفواتير أو الإيصالات الإلكترونية.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-015", "Law": "قانون 151 لسنة 2026", "Article": "م42 (بعد الاستدراك)", "Page": "ص11-12", "Topic": "ضريبة التصرفات العقارية", "Official_Text": "يعتبر تصرفاً خاضعاً للضريبة التصرف بالبيع أو الوصية أو التبرع أو بالهبة، لغير الأصول أو الأزواج أو الفروع، أو تقرير حق انتفاع على العقار أو تأجيره لمدة تزيد على خمسين عاماً", "Simple_AR": "2.5% من إجمالي قيمة التصرف بلا تخفيض، والسداد خلال 60 يوماً. التصرف للأصول أو الأزواج أو الفروع غير خاضع بظاهر النص.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026 + استدراك العدد 32 مكرر 8-8-2026"}, {"Rule_ID": "KB-016", "Law": "قانون 152 لسنة 2026", "Article": "", "Page": "ص20", "Topic": "إنهاء المنازعات", "Official_Text": "", "Simple_AR": "تجديد العمل بقانون 79 لسنة 2016 لإنهاء المنازعات الضريبية حتى 31 ديسمبر 2026.", "Effective_Date": "2026-07-29", "Expiry_Date": "2026-12-31", "Status": "مؤكد", "Forms": "", "Alternative": "بعد انتهاء المهلة يُراجع الممول المصلحة", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-017", "Law": "قانون 149 لسنة 2026", "Article": "م1 من قانون 149 (تستبدل م3 فقرة أولى وم30 فقرة أولى بند 3 من قانون 67/2016)", "Page": "ص4 (السعر العام) + ص5 (رد الرصيد)", "Topic": "القيمة المضافة ورد الرصيد", "Official_Text": "", "Simple_AR": "السعر العام 14%. يُرد الرصيد الدائن لأكثر من 4 فترات متتالية، وفي مشروعات قانون 6 لأكثر من 3 أشهر.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-018", "Law": "قانون 151 لسنة 2026", "Article": "م56 مكرراً", "Page": "ص14", "Topic": "توزيعات الأرباح", "Official_Text": "", "Simple_AR": "ضريبة توزيعات الأرباح 10%، و5% للمقيدة بالبورصة.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-019", "Law": "قانون 151 لسنة 2026", "Article": "م4 من مواد الإصدار", "Page": "ص17-18", "Topic": "التسوية بأثر رجعي", "Official_Text": "", "Simple_AR": "للمنشآت حتى 10 ملايين عن الفترات من 1-1-2023 إلى ما قبل مارس 2025: من 1 لأقل من 2 مليون 0.5%، ومن 2 لأقل من 3 ملايين 0.75%، ومن 3 إلى 10 ملايين 1%. وأقل من مليون مبالغ ثابتة: ألف جنيه (أقل من 250 ألفاً)، و2,500 (250 لأقل من 500 ألف)، و5,000 (500 ألف لأقل من مليون). وللممول اختيار المحاسبة بقانون الدخل.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026 + استدراك العدد 32 مكرر 8-8-2026"}, {"Rule_ID": "KB-020", "Law": "قانون 5 لسنة 2025 + قرار 167 لسنة 2025", "Article": "م2 وم6", "Page": "قانون 5: م2 ص3-4، م6 ص5-6 + قرار 167: ص2", "Topic": "تسوية الأوضاع", "Official_Text": "", "Simple_AR": "مهلة طلب التسجيل وإنهاء المنازعات مُدت حتى 12-8-2025 بالقرار 167. لا نعلم بمد لاحق ولا نجزم بنفيه.", "Effective_Date": "2025-02-13", "Expiry_Date": "2025-08-12", "Status": "منتهي", "Forms": "", "Alternative": "يُراجع الممول المصلحة لمعرفة أي مد لاحق", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025 + الوقائع المصرية العدد 103 تابع 10-5-2025"}, {"Rule_ID": "KB-021", "Law": "قانون 148 لسنة 2026", "Article": "", "Page": "ص3", "Topic": "رسم تنمية الموارد", "Official_Text": "", "Simple_AR": "رسم مغادرة البلاد 100 جنيه (باستثناءات لسائقي النقل)، والأسمنت 35 جنيهاً للطن المنتَج.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-022", "Law": "إعلان مصلحة الضرائب 1-7-2026", "Article": "", "Page": "لا ينطبق (إعلان وليس نصاً منشوراً بالجريدة)", "Topic": "القائمة البيضاء وكارت التميز", "Official_Text": "", "Simple_AR": "مبادرة معلنة (بلاتينيوم وذهبي وفضي)، ولم تصدر لائحتها بعد.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "", "Source": ""}, {"Rule_ID": "KB-023", "Law": "بيان مصلحة الضرائب 12-11-2025", "Article": "", "Page": "لا ينطبق (بيان وليس نصاً منشوراً بالجريدة)", "Topic": "بدء الاستفادة", "Official_Text": "", "Simple_AR": "بحسب بيان المصلحة: الاستفادة تبدأ من اليوم التالي لتقديم الطلب. ليس نصاً في قانون 6 ولا القرار 420.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "", "Source": ""}, {"Rule_ID": "KB-024", "Law": "قانون 153 لسنة 2026", "Article": "م1 (تستبدل م83 مكرراً من قانون الدمغة 111 لسنة 1980)", "Page": "ص21 (والتزام جهة التسوية يكمل ص22)", "Topic": "ضريبة الدمغة على بيع الأوراق المالية", "Official_Text": "", "Simple_AR": "ضريبة دمغة على إجمالي عمليات بيع الأوراق المالية المقيدة بالبورصة (عدا وثائق الاستثمار): 0.5 في الألف على المشتري و0.5 في الألف على البائع، أو 0.25 في الألف على كل منهما لعمليات الشراء والبيع في اليوم نفسه. ويُلغى م5 من قانون 199 لسنة 2020. لا يتعلق بالنظام المبسط.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-025", "Law": "إعلان مصلحة الضرائب 2-2-2026", "Article": "", "Page": "لا ينطبق (إعلان وليس نصاً منشوراً بالجريدة)", "Topic": "تمويل المنضمين للنظام المبسط", "Official_Text": "", "Simple_AR": "أعلنت المصلحة تمويلاً للمشروعات المنضمة للنظام المبسط بالتعاون مع جهاز تنمية المشروعات المتوسطة والصغيرة ومتناهية الصغر. شروط التمويل وقيمته غير متحقق منها في نص منشور.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "يستعلم الممول من جهاز تنمية المشروعات أو المصلحة عن الشروط", "Source": "إعلان بوابة مصلحة الضرائب 2-2-2026"}, {"Rule_ID": "KB-026", "Law": "إعلان مصلحة الضرائب 20-1-2026 + تعليمات 46 لسنة 2025", "Article": "", "Page": "لا ينطبق (إعلان وتعليمات تنفيذية غير منشورة بالجريدة)", "Topic": "المقاصة الإلكترونية", "Official_Text": "", "Simple_AR": "أعلنت المصلحة تطوير المقاصة الإلكترونية بين الأرصدة الدائنة والمدينة للممول. وتعليمات 46 لسنة 2025 تنظم هذه المقاصة. التفاصيل الإجرائية تُراجع مع المصلحة.", "Effective_Date": "", "Expiry_Date": "", "Status": "معلن", "Forms": "", "Alternative": "", "Source": "إعلان بوابة مصلحة الضرائب 20-1-2026 + تعليمات 46 لسنة 2025"}, {"Rule_ID": "KB-027", "Law": "قانون 150 لسنة 2026 (يستبدل م38 من قانون الإجراءات الضريبية الموحد 206 لسنة 2020)", "Article": "م38", "Page": "ص8", "Topic": "الدفاتر بعد قانون 150 لسنة 2026", "Official_Text": "مع عدم الإخلال بأحكام القانون رقم 6 لسنة 2025 ...", "Simple_AR": "الدفاتر المنتظمة وفق قانون التجارة تلزم الممولين عموماً، مع عدم الإخلال بقانون 6 لسنة 2025. لذلك تبقى السجلات والدفاتر المبسطة لمشروعات النظام المبسط (قرار 420 م3)، ولم تُلغَ.", "Effective_Date": "2026-07-29", "Expiry_Date": "", "Status": "مؤكد", "Forms": "", "Alternative": "", "Source": "الجريدة الرسمية العدد 30 مكرر (أ) 28-7-2026"}, {"Rule_ID": "KB-028", "Law": "قانون 6 لسنة 2025", "Article": "م1 وم2 بند 3", "Page": "ص8-9 (ودليل الخدمات ص12)", "Topic": "الشركات والمشروع الجديد", "Official_Text": "بيانات الإقرار الذى يقدمه المشروع الذى يسجل ضريبيا بعد تاريخ العمل بهذا القانون", "Simple_AR": "القانون يخاطب «المشروعات» دون تحديد شكل قانوني، والمصلحة تذكر صراحة «الشركات والمنشآت التي لا يتجاوز رقم أعمالها 20 مليون جنيه»، فالشركة ومنها شركة الشخص الواحد يمكنها الانضمام ما لم تكن من المستبعدين في م4. المشروع الجديد يُحدد حجم أعماله من أول إقرار يقدمه بعد التسجيل (م2 بند 3)، ويستوفي النموذج (1/10) طلبات ضمن بيانات التأسيس (دليل الخدمات ص12). حجم أعمال صفر يعني ضريبة تقديرية صفر، مع بقاء شروط م3.", "Effective_Date": "2025-03-01", "Expiry_Date": "", "Status": "مؤكد", "Forms": "نموذج (1/10) طلبات", "Alternative": "", "Source": "الجريدة الرسمية العدد 6 مكرر (و) 12-2-2025 + صفحة الأسئلة الشائعة بموقع المصلحة eta.gov.eg/ar/alasylt-alshayt (اطلاع 6-12-2026) + دليل الخدمات الضريبية (الإصدار الثاني) ص12"}];
+/* مراجع للعلم في وضع الموظف: وصلت صوراً أو أخباراً، لا تدخل في الإجابات ولا في الحساب حتى يُتحقق منها */
+const REF_LIST = [
+  { id: 'REF-01', title: 'تعليمات مصلحة الضرائب 16 لسنة 2024', topic: 'نموذج 12 وحالة التسجيل بالقيمة المضافة', status: 'غير متحقق', note: 'صورة ورقية. لم نقرأ النص الرسمي كاملاً.' },
+  { id: 'REF-02', title: 'تعليمات لاحقة لتعليمات 16 لسنة 2024 (رقمها غير واضح)', topic: 'متابعة نموذج 12', status: 'غير متحقق', note: 'رقم التعليمات غير مقروء في الصورة.' },
+  { id: 'REF-03', title: 'تعليمات مصلحة الضرائب 5 لسنة 2026', topic: 'نسب صافي الربح الاسترشادية', status: 'غير متحقق', note: 'صورتان ورقيتان. للعلم فقط، لا تمس النظام المبسط.' },
+  { id: 'REF-04', title: 'قرار وزير المالية 641 لسنة 2026', topic: 'اللائحة التنفيذية لضريبة الدمغة بعد قانون 153 لسنة 2026', status: 'غير متحقق', note: 'صورة. يتفق موضوعه مع قانون 153/2026 (KB-024).' },
+  { id: 'REF-05', title: 'قرار مدّ إقرارات الضريبة العقارية على المباني حتى 31-12-2026', topic: 'الضريبة العقارية', status: 'غير متحقق', note: 'الصحف تذكر أنه القرار 550 لسنة 2026؛ لم نجده في الوقائع المصرية.' },
+  { id: 'REF-06', title: 'تعديل اللائحة التنفيذية لقانون القيمة المضافة (م78 ثانياً بند 28)', topic: 'وعاء 90% في القيمة المضافة', status: 'غير متحقق', note: 'رقم القرار يُذكر 639 أو 679 لسنة 2026؛ غير متحقق.' }
+];
+/* أسئلة الممولين المصاغة (من سجل الأسئلة الأربعين) مجمعة حسب الموضوع */
+const FAQ = [
+  ['التسجيل', ['أنا لسه فاتح محل ومعنديش بطاقة ضريبية، ينفع أدخل المبسط؟', 'التسجيل في النظام المبسط بيتعمل أونلاين ولا لازم أروح المأمورية؟', 'أنا دكتور وعندي عيادة صغيرة، ينفع أشترك في المبسط؟', 'قدمت طلب المبسط، الاستفادة بتبدأ من إمتى؟']],
+  ['حد العشرين مليوناً', ['مبيعاتي السنة دي وصلت 22 مليون، كده خرجت من المبسط؟', 'العشرين مليون دول صافي ربح ولا إجمالي المبيعات؟', 'عندي محلين بسجلين تجاريين، الحد بيتحسب لكل محل لوحده؟', 'أنا مستشار وكل شغلي مع شركة واحدة، ينفع أدخل المبسط؟']],
+  ['الشرائح والحساب', ['مبيعاتي مليون و200 ألف في السنة، هدفع ضريبة كام؟', 'النص في المية دي على المبيعات كلها ولا على الزيادة بس؟', 'لو مبيعاتي 499 ألف و995 جنيه، أدفع على أنهي نسبة؟', 'الضريبة دي فيها القيمة المضافة ولا دي حاجة تانية؟']],
+  ['المهل والمواعيد', ['آخر ميعاد لتقديم الإقرار السنوي بتاع المبسط إمتى؟', 'إقرار القيمة المضافة في المبسط بقدمه كل قد إيه؟', 'لسه فيه مهلة لتسوية أوضاعي القديمة قبل المبسط؟', 'قانون إنهاء المنازعات لسه شغال ولا خلص؟']],
+  ['الدفاتر والفواتير', ['لازم يبقى عندي محاسب ودفاتر رسمية في المبسط؟', 'ينفع أمسك الدفاتر على إكسل أو على الموبايل؟', 'لازم أطلع فاتورة إلكترونية حتى لو ببيع قطاعي للناس؟', 'أنا شغال خدمات مش بضاعة، برضه لازم سجل مخزون خامات؟', 'سمعت أن الدفاتر المبسطة اتلغت بالقانون الجديد، صحيح؟']],
+  ['الإقرارات والفحص', ['الإقرار بتاع المبسط اسمه إيه ورقمه كام؟', 'لو دخلت المبسط هيفحصوا دفاتري؟', 'عندي اتنين صنايعية، لازم أقدم إقرار مرتبات كل شهر؟', 'لو اتأخرت في الإقرار مرة، هخرج من المبسط؟', 'ليس لدي مبيعات طوال السنة، هل أقدم الإقرار السنوي؟']],
+  ['القيمة المضافة', ['أنا في المبسط، لسه لازم أسجل في القيمة المضافة؟', 'عندي رصيد قيمة مضافة ليا، أسترده بعد قد إيه؟', 'نسبة القيمة المضافة دلوقتي كام؟', 'ينفع الضرايب تخصم اللي ليا من اللي عليا؟']],
+  ['الأوراق المطلوبة', ['إيه الورق المطلوب عشان أطلع بطاقة ضريبية؟', 'البطاقة المؤقتة ينفع أطلع بيها فواتير؟', 'أنا شغال من البيت ومعنديش عقد إيجار، أتسجل إزاي؟', 'التمويل اللي بيقولوا عليه للمبسط، أقدم عليه منين؟']],
+  ['العقوبات', ['عليا ضرايب متأخرة من كذا سنة، الغرامة ممكن توصل لكام؟', 'لو ما طلعتش فاتورة إلكترونية، إيه اللي هيحصلي؟', 'مقابل التأخير ليه سقف ولا بيفضل يزيد؟', 'المأمورية بعتتلي جواب تقديري، أعمل إيه؟']],
+  ['الخروج من النظام', ['ينفع أخرج من المبسط بعد سنة لو مش مناسبني؟', 'لو عديت الحد مرتين يحصل إيه؟', 'لو قفلت النشاط خالص، أعمل إيه مع الضرايب؟', 'رسم مغادرة البلاد الجديد كام ومين بيدفعه؟']]
+];
+/* أخطاء شائعة منتشرة: كل تصحيح مربوط بقانون ومادة وصفحة من النصوص المحفوظة */
+const MYTHS = [
+  { wrong: 'قاعدة الـ90%: أي مشروع يأخذ 90% من إيراده من عميل أو اثنين لا يدخل النظام المبسط.', right: 'الاستبعاد يخص الاستشارات المهنية وحدها، إذا تحقق 90% فأكثر من حجم أعمالها من شخص أو شخصين.', ref: 'قانون 6 لسنة 2025، م4 بند 1، ص9 (KB-008)' },
+  { wrong: 'الدفاتر المبسطة أُلغيت بقانون 150 لسنة 2026، وصار كل ممول ملزماً بدفاتر قانون التجارة.', right: 'م38 المستبدلة تبدأ بعبارة «مع عدم الإخلال بأحكام القانون رقم 6 لسنة 2025»، فتبقى السجلات والدفاتر المبسطة لمشروعات النظام المبسط.', ref: 'قانون 150 لسنة 2026، م38، ص8 (KB-027) + قرار 420 لسنة 2025، م3، ص3 (KB-006)' },
+  { wrong: 'سقف مقابل التأخير 100% منصوص عليه في «المادة 7 من قانون 7 لسنة 2025».', right: 'السقف 100% من أصل الضريبة صحيح، لكن موضعه م45 مكرراً من قانون الإجراءات الضريبية الموحد، المضافة بقانون 7 لسنة 2025.', ref: 'قانون 7 لسنة 2025، م45 مكرراً، ص13 (KB-013)' }
+];
+/* شارة «محدَّث»: قاعدة بدأ سريانها خلال آخر 180 يوماً */
+function isRecentRule(eff) {
+  if (!eff) return false;
+  const d = new Date(eff + 'T00:00:00'); if (isNaN(d)) return false;
+  const days = (Date.now() - d.getTime()) / 86400000;
+  return days >= 0 && days <= 180;
+}
+function newPill(eff) { return isRecentRule(eff) ? `<span class="pill new" title="${t('بدأ سريانها خلال آخر 6 أشهر', 'Took effect in the last 6 months')}">${t('محدَّث', 'Updated')}</span>` : ''; }
 
 const $ = s => document.querySelector(s);
 const fmt = n => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -475,7 +609,7 @@ function enRef(x) {
 }
 
 /* ===== التنقل ===== */
-const views = ['start', 'home', 'staff', 'calc', 'ask', 'docs', 'dates', 'glossary', 'officer', 'ministry', 'limits', 'privacy'];
+const views = ['start', 'home', 'calc', 'ask', 'docs', 'dates', 'glossary', 'officer', 'ministry', 'limits', 'privacy', 'faq'];
 let curView = 'start';
 function go(v) {
   curView = v;
@@ -484,6 +618,7 @@ function go(v) {
   if (v === 'dates') renderCountdown();
   if (v === 'glossary') renderGlossary('');
   if (v === 'docs') renderDocList();
+  if (v === 'faq') renderFaq();
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
@@ -543,9 +678,13 @@ function localStatus(r) {
   if (days < 0) return 'منتهٍ';
   return days <= 30 ? 'قارب على الانتهاء (' + days + ' يوماً)' : 'ساري';
 }
+// سطر مرجع مختصر ظاهر دائماً: القانون والمادة والصفحة لكل قاعدة
+function refLine(rules) {
+  return (rules || []).length ? `<div class="refline">${t('المرجع', 'Reference')}: ${rules.map(r => esc(enRef(r.law)) + ' — ' + esc(enRef(r.article)) + (r.page ? ' — ' + esc(enRef(r.page)) : '')).join(' | ')}</div>` : '';
+}
 function rulesHtml(rules) {
   const note = LANG === 'en' && (rules || []).length ? '<div class="en-note muted">Rule summaries are shown in Arabic, the language of the Official Gazette text.</div>' : '';
-  return note + (rules || []).map(r => `<div class="rule"><b>${esc(r.topic)}</b> ${statusPill(r.status)}
+  return note + (rules || []).map(r => `<div class="rule"><b>${esc(r.topic)}</b> ${statusPill(r.status)}${newPill(r.effective)}
     <div>${esc(r.simple)}</div>
     ${r.officialText ? `<div class="legal-q">«${esc(r.officialText)}»</div>` : ''}
     <div class="src clip"><span class="clip-h">${r.source && /الجريدة/.test(r.source) ? t('من الجريدة الرسمية', 'From the Official Gazette') : t('المرجع', 'Reference')}</span><span class="clip-ref">${esc(enRef(r.law))} — ${esc(enRef(r.article))}${r.page ? ' — ' + esc(enRef(r.page)) : ''}</span>${r.effective ? ' — ' + t('يسري من ', 'effective ') + esc(r.effective) : ''}${r.source ? '<br><span class="small">' + esc(r.source) + '</span>' : ''}</div>
@@ -558,10 +697,10 @@ function stampHtml(rules) {
 }
 function actionsHtml(summary, requestId) {
   const wa = 'https://wa.me/?text=' + encodeURIComponent(summary + t('\n— رفيق الممول (تقدير استرشادي غير ملزم)', '\n— Rafeeq (indicative, non-binding estimate)'));
-  return `<div class="row" style="margin-top:12px">
+  return `<div class="actbar">
     <button class="btn ghost" onclick="readAloud(this)" data-text="${esc(summary)}">${t('اقرأ لي', 'Read aloud')}</button>
-    <a class="btn ghost" href="${wa}" target="_blank" rel="noopener">${t('أرسل لقريب على واتساب', 'Share on WhatsApp')}</a>
-    <button class="btn ghost" onclick="window.print()">${t('اطبع الملخص', 'Print summary')}</button>
+    <a class="btn ghost" href="${wa}" target="_blank" rel="noopener">${t('أرسل واتساب', 'WhatsApp')}</a>
+    <button class="btn ghost" onclick="window.print()">${t('اطبع', 'Print')}</button>
     ${requestId ? `<span class="small muted">${t('هل أفادك؟', 'Was this helpful?')}</span><button class="btn ghost" onclick="fb('${requestId}',true,this)">${t('أفادني', 'Yes')}</button><button class="btn ghost" onclick="fb('${requestId}',false,this)">${t('لم يفدني', 'No')}</button>` : ''}
   </div>`;
 }
@@ -641,7 +780,7 @@ function showStep() {
   if (s.type === 'number') {
     const submit = () => {
       const v = Number(toLatin($('#wIn').value).replace(/[,\s،٬]/g, ''));
-      if (!Number.isFinite(v) || v < 0 || (s.key === 'annualRevenue' && v <= 0) || (s.key === 'top2ClientsSharePct' && v > 100)) { $('#wErr').textContent = t('اكتب رقماً صحيحاً.', 'Enter a valid number.'); return; }
+      if (!Number.isFinite(v) || v < 0 || (s.key === 'top2ClientsSharePct' && v > 100)) { $('#wErr').textContent = t('اكتب رقماً صحيحاً.', 'Enter a valid number.'); return; }
       W[s.key] = v; si = nextIndex(si); showStep();
     };
     $('#wNext').onclick = submit; $('#wIn').onkeydown = e => { if (e.key === 'Enter') submit(); }; $('#wIn').focus();
@@ -654,6 +793,16 @@ async function finishWizard() {
   $('#wiz').innerHTML = '<p class="q">' + t('جاري الحساب...', 'Calculating...') + '</p><button class="btn ghost" onclick="startWizard()">' + t('ابدأ من جديد', 'Start again') + '</button>';
   const params = { annualRevenue: W.annualRevenue, isProfessionalConsulting: !!W.isProfessionalConsulting, top2ClientsSharePct: W.top2ClientsSharePct || 0, isEInvoiceCompliant: W.isEInvoiceCompliant !== false, usedOvershootBefore: !!W.usedOvershootBefore };
   let res, rules, rid = '';
+  // 6 ديسمبر: حجم أعمال صفر مقبول. المحرك المعتمد لا يُعدَّل، فنفحص الاستبعادات بالمحرك ثم نعرض الضريبة صفراً
+  if (W.annualRevenue === 0) {
+    const chk = calcLaw6(Object.assign({}, params, { annualRevenue: 1 }));
+    if (chk.status === 'ELIGIBLE') {
+      res = Object.assign({}, chk, { roundedBase: 0, estimatedTax: 0, message: t('حجم أعمالك صفر، فالضريبة التقديرية صفر جنيه، لأن النسبة تُطبق على حجم الأعمال. وتبقى شروط الاستفادة، ومنها تقديم الإقرارات في مواعيدها والانضمام للفاتورة أو الإيصال الإلكتروني (قانون 6 لسنة 2025 م3).', 'Your turnover is zero, so the estimated tax is EGP 0, because the rate applies to turnover. The conditions still apply, including filing returns on time and joining e-invoicing or e-receipts (Law 6 of 2025, Art. 3).') });
+      rules = ['KB-002', 'KB-007'].map(localRule).filter(Boolean);
+    } else { res = chk; rules = (/EXCLUDED/.test(chk.status) ? ['KB-008'] : ['KB-007']).map(localRule).filter(Boolean); }
+    $('#wiz').innerHTML = journeyHtml(3) + '<button class="btn ghost" onclick="startWizard()">' + t('احسب مرة أخرى', 'Calculate again') + '</button>';
+    $('#calcOut').innerHTML = calcCardHtml(res, rules, ''); return;
+  }
   try { const r = await api({ action: 'calculate', params }); res = r.result; rules = r.rules; rid = r.requestId; }
   catch (e) {
     res = calcLaw6(params);
@@ -666,53 +815,104 @@ async function finishWizard() {
 window.startWizard = startWizard;
 
 /* ===== اسأل ===== */
-$('#askBtn').onclick = async () => {
-  const raw = $('#askText').value.trim(); if (!raw) return;
+// Enter يرسل السؤال، وShift+Enter ينزل سطراً جديداً (طلب أحمد 5 ديسمبر)
+$('#askText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#askBtn').click(); } });
+$('#offQ').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('#offBtn').click(); } });
+/* محادثة متعددة الأدوار (6 ديسمبر، ملاحظة أحمد): كل سؤال ورد يُضاف تحت ما قبله، وخانة الرد تبقى أسفل آخر رد.
+   الخادم يجيب سؤالاً واحداً كل مرة، فإذا كان آخر رد لرفيق سؤالاً توضيحياً نرسل معه سياق آخر أدوار المحادثة. */
+let CHAT = [];
+function composerMode() {
+  const reply = CHAT.length > 0;
+  $('#askLbl').textContent = reply ? t('ردك على رفيق الممول', 'Your reply to Rafeeq') : t('سؤالك', 'Your question');
+  $('#askBtn').textContent = reply ? t('أرسل', 'Send') : t('اسأل', 'Ask');
+  $('#micBtn').textContent = reply ? t('رد بالصوت', 'Reply by voice') : t('تكلم بالصوت', 'Speak');
+  $('#askText').placeholder = reply ? t('اكتب ردك هنا، ثم اضغط Enter أو زر «أرسل»', 'Type your reply here, then press Enter or “Send”') : t('مثال: مبيعاتي 2.5 مليون في السنة، أدفع كام؟ (اضغط Enter للإرسال)', 'Example: my sales are 2.5 million a year, how much do I pay? (press Enter to send)');
+  $('#askNew').classList.toggle('hidden', !reply);
+}
+function withContext(q) {
+  const lastBot = [...CHAT].reverse().find(m => m.who === 'bot');
+  if (!lastBot || !/[؟?]/.test(lastBot.text)) return q;
+  const ctx = CHAT.slice(-4).map(m => (m.who === 'me' ? t('الممول: ', 'Taxpayer: ') : t('رفيق الممول: ', 'Rafeeq: ')) + m.text.replace(/\s+/g, ' ').slice(0, 300)).join('\n');
+  return (t('سياق المحادثة السابقة:', 'Earlier conversation:') + '\n' + ctx + '\n' + t('رد الممول الآن: ', 'The taxpayer now replies: ') + q).slice(-1450);
+}
+function foldHistory() {
+  const old = [...document.querySelectorAll('#askOut > .turn')]; if (!old.length) return;
+  let h = $('#askHist');
+  if (!h) { h = document.createElement('details'); h.id = 'askHist'; h.className = 'hist'; h.innerHTML = '<summary></summary><div class="hist-b"></div>'; $('#askOut').prepend(h); }
+  old.forEach(x => h.querySelector('.hist-b').appendChild(x));
+  h.querySelector('summary').textContent = t('المحادثة السابقة', 'Earlier conversation') + ' (' + h.querySelectorAll('.turn.me').length + ')';
+}
+function addTurn(html, who) {
+  const d = document.createElement('div'); d.className = 'turn ' + who; d.innerHTML = html; $('#askOut').appendChild(d); return d;
+}
+async function sendAsk(text) {
+  const raw = String(text || '').trim(); if (!raw || sendAsk.busy) return;
+  sendAsk.busy = true; $('#askBtn').disabled = true;
   const m = maskPII(raw);
-  if (m.hits.length) $('#askText').value = m.text;
   const warn = m.hits.length ? `<div class="note">${t('حجبنا قبل الإرسال', 'Masked before sending')}: ${m.hits.map(piiLabel).join(t('، ', ', '))}. ${t('لا تكتب بياناتك الشخصية.', 'Do not type personal data.')}</div>` : '';
-  $('#askOut').innerHTML = '<div class="card muted">' + t('جاري التفكير...', 'Thinking...') + '</div>';
+  foldHistory();
+  addTurn(`<div class="msg me"><span class="who-l">${t('أنت', 'You')}</span>${esc(m.text)}</div>`, 'me');
+  const question = withContext(m.text);
+  CHAT.push({ who: 'me', text: m.text });
+  $('#askText').value = ''; composerMode();
+  const bot = addTurn('<div class="card muted">' + t('جاري التفكير...', 'Thinking...') + '</div>', 'bot');
   try {
-    const r = await api({ action: 'ask', question: m.text, lang: LANG });
+    const r = await api({ action: 'ask', question: question, lang: LANG });
     if (!r.ok) throw new Error(r.error);
-    if (r.kind === 'calc') { $('#askOut').innerHTML = warn + `<div class="small muted">${t('فهمنا أن حجم أعمالك ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We understood your turnover as EGP ' + fmt(r.extracted.annualRevenue) + '.')}</div>` + calcCardHtml(r.result, r.rules, r.requestId); return; }
-    const head = r.kind === 'escalated' ? `<span class="pill warn">${t('تحويل لموظف', 'Referred to an officer')}</span>` : r.kind === 'refuse' ? `<span class="pill bad">${t('مرفوض', 'Declined')}</span>` : `<span class="pill ok">${t('ثقة', 'Confidence')} ${r.confidence}%</span>`;
-    const fu = (r.followUps || []).map(q => `<button class="btn ghost" onclick="document.querySelector('#askText').value=this.textContent;document.querySelector('#askBtn').click()">${esc(q)}</button>`).join('');
-    $('#askOut').innerHTML = warn + `<div class="card k ${r.kind === 'escalated' ? 'k-escalate acc-orange' : r.kind === 'refuse' ? 'acc-red' : 'k-legal acc-cyan'}">${head}<p class="q">${esc(r.answer)}</p>${r.kind === 'answer' ? stampHtml(r.rules) : ''}${rulesHtml(r.rules)}${r.disclaimer ? `<div class="note">${esc(r.disclaimer)}</div>` : ''}${fu ? '<div class="row" style="margin-top:10px">' + fu + '</div>' : ''}${actionsHtml(r.answerFull || r.answer, r.requestId)}</div>`;
+    if (r.kind === 'calc') {
+      bot.innerHTML = warn + `<div class="small muted">${t('فهمنا أن حجم أعمالك ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We understood your turnover as EGP ' + fmt(r.extracted.annualRevenue) + '.')}</div>` + calcCardHtml(r.result, r.rules, r.requestId);
+      CHAT.push({ who: 'bot', text: t('حسبنا الضريبة التقديرية لحجم أعمال ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We estimated the tax for a turnover of EGP ' + fmt(r.extracted.annualRevenue) + '.') });
+    } else {
+      const head = r.kind === 'escalated' ? `<span class="pill warn">${t('تحويل لموظف', 'Referred to an officer')}</span>` : r.kind === 'refuse' ? `<span class="pill bad">${t('مرفوض', 'Declined')}</span>` : `<span class="pill ok">${t('إجابة من نص رسمي', 'Answer from an official text')}</span>`;
+      const fu = (r.followUps || []).map(q => `<button class="btn ghost fu">${esc(q)}</button>`).join('');
+      bot.innerHTML = warn + `<div class="card k ${r.kind === 'escalated' ? 'k-escalate acc-orange' : r.kind === 'refuse' ? 'acc-red' : 'k-legal acc-cyan'}">${head}<p class="q">${esc(r.answer)}</p>${refLine(r.rules)}${(r.rules || []).length ? `<details class="src-d"><summary>${t('اعرض النص القانوني', 'Show the legal text')}</summary>${r.kind === 'answer' ? stampHtml(r.rules) : ''}${rulesHtml(r.rules)}</details>` : ''}${actionsHtml(r.answerFull || r.answer, r.requestId)}${fu ? '<div class="fu-h">' + t('أسئلة أخرى قد تهمك:', 'Other questions you may have:') + '</div><div class="row fu-row">' + fu + '</div>' : ''}${r.disclaimer ? `<div class="disc">${esc(r.disclaimer)}</div>` : ''}</div>`;
+      CHAT.push({ who: 'bot', text: String(r.answer || '') });
+    }
   } catch (e) {
     const n = Number(toLatin(m.text).replace(/[,،٬]/g, '').match(/\d+(?:\.\d+)?/) || NaN);
     const mult = /مليون|million|\bm\b/i.test(m.text) ? 1e6 : /ألف|الف|thousand|\bk\b/i.test(m.text) ? 1e3 : 1;
     if (n > 0) {
       const res = calcLaw6({ annualRevenue: n * mult });
-      $('#askOut').innerHTML = warn + `<div class="card muted small">${t('الخادم غير متصل، فاستخدمنا المحرك المحلي لحساب الرقم فقط.', 'The server is offline, so we used the local engine to calculate the number only.')}</div>` + calcCardHtml(res, ['KB-002', 'KB-012'].map(localRule).filter(Boolean), '');
+      bot.innerHTML = warn + `<div class="card muted small">${t('الخادم غير متصل، فاستخدمنا المحرك المحلي لحساب الرقم فقط.', 'The server is offline, so we used the local engine to calculate the number only.')}</div>` + calcCardHtml(res, ['KB-002', 'KB-012'].map(localRule).filter(Boolean), '');
+      CHAT.push({ who: 'bot', text: t('حساب محلي تقديري.', 'Local estimate.') });
     } else {
-      $('#askOut').innerHTML = warn + `<div class="card">${t('الخادم غير متصل الآن. الأسئلة القانونية تحتاج الاتصال. جرّب «وضع الموظف» للبحث في القواعد، أو «احسب ضريبتي».', 'The server is offline. Legal questions need the connection. Try “Calculate my tax”.')}</div>`;
+      bot.innerHTML = warn + `<div class="card">${t('الخادم غير متصل الآن. الأسئلة القانونية تحتاج الاتصال. جرّب «وضع الموظف» للبحث في القواعد، أو «احسب ضريبتي».', 'The server is offline. Legal questions need the connection. Try “Calculate my tax”.')}</div>`;
+      CHAT.push({ who: 'bot', text: t('الخادم غير متصل.', 'Server offline.') });
     }
+  } finally {
+    sendAsk.busy = false; $('#askBtn').disabled = false;
+    $('#askComposer').scrollIntoView({ block: 'end', behavior: 'smooth' });
+    if (matchMedia('(pointer:fine)').matches) $('#askText').focus();
   }
-};
+}
+$('#askBtn').onclick = () => sendAsk($('#askText').value);
+$('#askOut').addEventListener('click', e => { const b = e.target.closest('.fu'); if (b) sendAsk(b.textContent); });
+$('#askNew').onclick = () => { CHAT = []; if ($('#askHist')) $('#askHist').remove(); $('#askOut').innerHTML = ''; $('#askText').value = ''; composerMode(); $('#askText').focus(); };
 /* الصوت: Web Speech API (يعمل غالباً في Chrome) */
 (function () {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { $('#micBtn').disabled = true; $('#micState').dataset.unsupported = '1'; $('#micState').textContent = t('الإدخال الصوتي غير مدعوم في هذا المتصفح.', 'Voice input is not supported in this browser.'); return; }
   const rec = new SR(); rec.lang = 'ar-EG'; rec.interimResults = false;
   $('#micBtn').onclick = () => { try { rec.lang = LANG === 'en' ? 'en-US' : 'ar-EG'; rec.start(); $('#micState').textContent = t('أستمع...', 'Listening...'); } catch (e) {} };
-  rec.onresult = e => { $('#askText').value = e.results[0][0].transcript; $('#micState').textContent = ''; };
+  // 6 ديسمبر: النص المسموع يُرسل تلقائياً ويظهر في المحادثة، فيرد رفيق مباشرة
+  rec.onresult = e => { const said = e.results[0][0].transcript; $('#micState').textContent = ''; $('#askText').value = said; sendAsk(said); };
   rec.onerror = () => { $('#micState').textContent = t('لم أسمع جيداً. حاول مرة أخرى.', 'I could not hear well. Try again.'); };
   rec.onend = () => { if (/أستمع|Listening/.test($('#micState').textContent)) $('#micState').textContent = ''; };
 })();
 
 /* ===== فاحص الأوراق ===== */
 const DOCS = [
-  { id: 'd1', t: 'طلب الانضمام على النموذج (1/10) طلبات', src: 'قرار 420/2025 م1', en: 'Joining request on Form (1/10) Requests' },
-  { id: 'd2', t: 'الانضمام لمنظومة الفاتورة أو الإيصال الإلكتروني', src: 'قانون 6/2025 م3', en: 'Joining the e-invoice or e-receipt system' },
-  { id: 'd3', t: 'سجل الأصول الثابتة', src: 'قرار 420/2025 م3', en: 'Fixed assets register' },
-  { id: 'd4', t: 'سجل مخزون الخامات', src: 'قرار 420/2025 م3', en: 'Raw materials inventory register' },
-  { id: 'd5', t: 'دفتر يومية المبيعات', src: 'قرار 420/2025 م3', en: 'Sales journal' },
-  { id: 'd6', t: 'دفتر يومية المشتريات', src: 'قرار 420/2025 م3', en: 'Purchases journal' },
-  { id: 'd7', t: 'دفتر ملخص الضريبة', src: 'قرار 420/2025 م3', en: 'Tax summary book' }
+  { id: 'd1', t: 'طلب الانضمام على النموذج (1/10) طلبات', src: 'قرار 420/2025 م1', en: 'Joining request on Form (1/10) Requests', where: 'يُقدَّم إلكترونياً على موقع مصلحة الضرائب المصرية، ولا يوجد نموذج ورقي للتنزيل في مصادرنا.', enWhere: 'Submitted online on the Egyptian Tax Authority website. Our sources have no paper form to download.', link: 'https://www.eta.gov.eg' },
+  { id: 'd2', t: 'الانضمام لمنظومة الفاتورة أو الإيصال الإلكتروني', src: 'قانون 6/2025 م3', en: 'Joining the e-invoice or e-receipt system', where: 'التسجيل في منظومة الفاتورة أو الإيصال الإلكتروني من موقع مصلحة الضرائب المصرية.', enWhere: 'Register for the e-invoice or e-receipt system on the Egyptian Tax Authority website.', link: 'https://www.eta.gov.eg' },
+  { id: 'd3', t: 'سجل الأصول الثابتة', src: 'قرار 420/2025 م3', en: 'Fixed assets register', where: 'يُمسك ورقياً أو إلكترونياً (قرار 420 م3). لا يوجد لدينا نموذج رسمي منشور لشكله: غير متحقق. اسأل المأمورية أو محاسبك.', enWhere: 'Kept on paper or electronically (Decree 420 Art. 3). We have no published official template for it: unverified. Ask your tax office or accountant.' },
+  { id: 'd4', t: 'سجل مخزون الخامات', src: 'قرار 420/2025 م3', en: 'Raw materials inventory register', where: 'يُمسك ورقياً أو إلكترونياً (قرار 420 م3). لا يوجد لدينا نموذج رسمي منشور لشكله: غير متحقق. اسأل المأمورية أو محاسبك.', enWhere: 'Kept on paper or electronically (Decree 420 Art. 3). We have no published official template for it: unverified. Ask your tax office or accountant.' },
+  { id: 'd5', t: 'دفتر يومية المبيعات', src: 'قرار 420/2025 م3', en: 'Sales journal', where: 'يُمسك ورقياً أو إلكترونياً (قرار 420 م3). لا يوجد لدينا نموذج رسمي منشور لشكله: غير متحقق. اسأل المأمورية أو محاسبك.', enWhere: 'Kept on paper or electronically (Decree 420 Art. 3). We have no published official template for it: unverified. Ask your tax office or accountant.' },
+  { id: 'd6', t: 'دفتر يومية المشتريات', src: 'قرار 420/2025 م3', en: 'Purchases journal', where: 'يُمسك ورقياً أو إلكترونياً (قرار 420 م3). لا يوجد لدينا نموذج رسمي منشور لشكله: غير متحقق. اسأل المأمورية أو محاسبك.', enWhere: 'Kept on paper or electronically (Decree 420 Art. 3). We have no published official template for it: unverified. Ask your tax office or accountant.' },
+  { id: 'd7', t: 'دفتر ملخص الضريبة', src: 'قرار 420/2025 م3', en: 'Tax summary book', where: 'يُمسك ورقياً أو إلكترونياً (قرار 420 م3). لا يوجد لدينا نموذج رسمي منشور لشكله: غير متحقق. اسأل المأمورية أو محاسبك.', enWhere: 'Kept on paper or electronically (Decree 420 Art. 3). We have no published official template for it: unverified. Ask your tax office or accountant.' }
 ];
+function whereLine(d) { return `<div class="where">${t('من أين؟', 'Where?')} ${esc(t(d.where, d.enWhere))}${d.link ? ` <a href="${d.link}" target="_blank" rel="noopener">${t('موقع المصلحة', 'ETA website')}</a>` : ''}</div>`; }
 function renderDocList() {
-  $('#docList').innerHTML = DOCS.map(d => `<label style="font-weight:400"><input type="checkbox" id="${d.id}"> ${t(d.t, d.en)} <span class="small muted">(${enRef(d.src)})</span></label>`).join('');
+  $('#docList').innerHTML = DOCS.map(d => `<label class="docitem"><input type="checkbox" id="${d.id}"> <span>${t(d.t, d.en)} <span class="small muted">(${enRef(d.src)})</span></span></label>`).join('');
   $('#docOut').innerHTML = '';
 }
 let docFile = null;
@@ -750,7 +950,7 @@ $('#docRead').onclick = async () => {
 $('#docCheck').onclick = () => {
   const miss = DOCS.filter(d => !$('#' + d.id).checked);
   const have = DOCS.length - miss.length;
-  $('#docOut').innerHTML = `<div class="card k ${miss.length ? 'acc-orange' : 'acc-green'}"><div class="small muted">${t('جاهز', 'Ready')} ${have} ${t('من', 'of')} ${DOCS.length}</div><div class="meter"><div style="width:${Math.round(have / DOCS.length * 100)}%"></div></div>${miss.length ? '<p class="q">' + t('ينقصك ', 'Missing: ') + miss.length + ':</p><ul>' + miss.map(d => `<li>${t(d.t, d.en)} <span class="small muted">— ${enRef(d.src)}</span></li>`).join('') + '</ul>' : '<p class="q">' + t('لديك الحد الأدنى المطلوب.', 'You have the minimum required.') + '</p>'}<div class="small muted">${t('يجوز مسك السجلات والدفاتر ورقياً أو إلكترونياً (قرار 420/2025 م3).', 'Registers and books may be kept on paper or electronically (Decree 420/2025 Art. 3).')}</div></div>`;
+  $('#docOut').innerHTML = `<div class="card k ${miss.length ? 'acc-orange' : 'acc-green'}"><div class="small muted">${t('جاهز', 'Ready')} ${have} ${t('من', 'of')} ${DOCS.length}</div><div class="meter"><div style="width:${Math.round(have / DOCS.length * 100)}%"></div></div>${miss.length ? '<p class="q">' + t('ينقصك ', 'Missing: ') + miss.length + ':</p><ul>' + miss.map(d => `<li><b>${t(d.t, d.en)}</b> <span class="small muted">— ${enRef(d.src)}</span>${whereLine(d)}</li>`).join('') + '</ul>' : '<p class="q">' + t('لديك الحد الأدنى المطلوب.', 'You have the minimum required.') + '</p>'}<div class="small muted">${t('يجوز مسك السجلات والدفاتر ورقياً أو إلكترونياً (قرار 420/2025 م3).', 'Registers and books may be kept on paper or electronically (Decree 420/2025 Art. 3).')}</div></div>`;
 };
 
 /* ===== عداد المهل و ics ===== */
@@ -772,50 +972,157 @@ window.ics = function (i) {
 };
 
 /* ===== مترجم المصطلحات ===== */
-const GLOSS = [
-  ['حجم الأعمال', 'إجمالي ما تبيعه أو تحصّله من نشاطك في السنة قبل خصم أي مصروفات.'],
-  ['الوعاء', 'المبلغ الذي تُحسب عليه الضريبة. في النظام المبسط هو حجم الأعمال بعد تقريبه لأقرب عشرة جنيهات أقل.'],
-  ['النظام المبسط', 'نظام قانون 6 لسنة 2025 للمشروعات حتى 20 مليون جنيه: نسبة صغيرة من حجم الأعمال بدل الحساب التفصيلي.'],
-  ['الإقرار', 'النموذج الذي تقدمه للمصلحة تعلن فيه دخلك أو مبيعاتك عن فترة محددة.'],
-  ['الربط النهائي', 'الضريبة التي استقر عليها حسابك بعد الفحص أو الاتفاق.'],
-  ['الخصم تحت حساب الضريبة', 'أن يخصم من يدفع لك نسبة ويوردها للمصلحة. مشروعات النظام المبسط لا تخضع له.'],
-  ['الدفعات المقدمة', 'سداد جزء من الضريبة مقدماً خلال السنة. لا تسري على مشروعات النظام المبسط.'],
-  ['مقابل التأخير', 'مبلغ إضافي على الضريبة المتأخرة، ولا يتجاوز 100% من أصلها (قانون 7/2025 م45 مكرراً).'],
-  ['الفاتورة الإلكترونية', 'فاتورة تصدر عبر منظومة المصلحة بدلاً من الورقية، والانضمام لها شرط للاستفادة.'],
-  ['العدول', 'الخروج من النظام المبسط بعد الانضمام، ولا يجوز قبل 5 سنوات.'],
-  ['الرصيد الدائن', 'ضريبة قيمة مضافة دفعتها على مشترياتك أكبر مما حصّلته على مبيعاتك.']
+/* مترجم المصطلحات الموسع (6 ديسمبر 2026): تعريفات عامة مبسطة. أي رقم أو مادة مذكورة هنا موجودة في قاعدة المعرفة. */
+const GLOSS_ALL = [
+  ['حجم الأعمال', 'Turnover', 'إجمالي ما تبيعه أو تحصّله من نشاطك في السنة قبل خصم أي مصروفات.', 'Everything you sell or collect from your activity in a year, before deducting any expenses.'],
+  ['الوعاء الضريبي', 'Tax base', 'المبلغ الذي تُحسب عليه الضريبة. في النظام المبسط هو حجم الأعمال بعد تقريبه لأقرب عشرة جنيهات أقل.', 'The amount the tax is calculated on. In the simplified regime it is turnover rounded down to the nearest 10 EGP.'],
+  ['النظام المبسط', 'Simplified regime', 'نظام قانون 6 لسنة 2025 للمشروعات التي لا يتجاوز حجم أعمالها 20 مليون جنيه: نسبة صغيرة من حجم الأعمال بدل الحساب التفصيلي.', 'The regime of Law 6 of 2025 for businesses with turnover up to EGP 20 million: a small percentage of turnover instead of detailed accounting.'],
+  ['شرائح الضريبة', 'Tax brackets', 'مستويات حجم الأعمال، ولكل مستوى نسبة. في النظام المبسط من 0.4% إلى 1.5%، وتُطبق النسبة على كامل حجم الأعمال.', 'Turnover levels, each with a rate. In the simplified regime from 0.4% to 1.5%, applied to the whole turnover.'],
+  ['السعر الضريبي', 'Tax rate', 'النسبة المئوية التي تُضرب في الوعاء لحساب الضريبة.', 'The percentage multiplied by the tax base to compute the tax.'],
+  ['الممول', 'Taxpayer', 'الشخص أو المنشأة الملزمة بتقديم إقرار أو سداد ضريبة.', 'The person or business that must file a return or pay a tax.'],
+  ['المكلف', 'Registered person (VAT)', 'من يلزمه قانون القيمة المضافة بالتسجيل وتحصيل الضريبة على مبيعاته.', 'The person the VAT law requires to register and collect tax on sales.'],
+  ['المشروع', 'Business / project', 'النشاط التجاري أو الصناعي أو المهني الذي يحقق إيراداً. قانون 6 لسنة 2025 يخاطب «المشروعات».', 'A commercial, industrial or professional activity that earns revenue. Law 6 of 2025 addresses «projects».'],
+  ['النشاط المهني', 'Professional activity', 'عمل يعتمد على مهارة أو شهادة، مثل المحاماة والطب والمحاسبة والاستشارات.', 'Work based on a skill or qualification, such as law, medicine, accounting or consulting.'],
+  ['البطاقة الضريبية', 'Tax card', 'مستند يثبت تسجيلك لدى المصلحة ويحمل رقمك الضريبي.', 'A document proving your registration with the Tax Authority and showing your tax number.'],
+  ['البطاقة الضريبية المؤقتة', 'Temporary tax card', 'بطاقة مدتها 8 أشهر بطلب الممول لاستكمال التأسيس والترخيص، ولا تُستخدم في إصدار الفواتير الإلكترونية (قانون 150 لسنة 2026).', 'An 8-month card on request to complete setup and licensing; not usable for issuing e-invoices (Law 150 of 2026).'],
+  ['الرقم الضريبي', 'Tax registration number', 'الرقم الذي تعطيه المصلحة لكل ممول مسجل. لا تكتبه في رفيق.', 'The number the Tax Authority gives each registered taxpayer. Do not type it into Rafeeq.'],
+  ['التسجيل الضريبي', 'Tax registration', 'فتح ملف لك لدى المصلحة لتصبح ممولاً معروفاً لها.', 'Opening a file with the Tax Authority so it knows you as a taxpayer.'],
+  ['المأمورية', 'Tax office', 'مكتب المصلحة الذي يتبعه ملفك حسب نشاطك أو مكانه.', 'The Tax Authority office your file belongs to, by activity or location.'],
+  ['الإقرار الضريبي', 'Tax return', 'النموذج الذي تقدمه للمصلحة تعلن فيه دخلك أو مبيعاتك عن فترة محددة.', 'The form you submit declaring your income or sales for a period.'],
+  ['الإقرار السنوي', 'Annual return', 'إقرار ضريبة الدخل عن سنة كاملة. في النظام المبسط على النموذج (20) إقرارات.', 'The income tax return for a full year. In the simplified regime it is Form (20) Returns.'],
+  ['الإقرار المعدل', 'Amended return', 'إقرار جديد يصحح سهواً أو خطأً في إقرار سابق.', 'A new return that corrects an omission or error in an earlier one.'],
+  ['النموذج (1/10) طلبات', 'Form (1/10) Requests', 'طلب الانضمام للنظام المبسط، ويُقدَّم إلكترونياً (قرار 420 لسنة 2025).', 'The request to join the simplified regime, submitted online (Decree 420 of 2025).'],
+  ['النموذج (1/11) طلبات', 'Form (1/11) Requests', 'طلب العدول عن النظام المبسط بعد 5 سنوات على الأقل.', 'The request to leave the simplified regime after at least 5 years.'],
+  ['العدول', 'Opting out', 'الخروج من النظام المبسط بعد الانضمام، ولا يجوز قبل 5 سنوات.', 'Leaving the simplified regime after joining. Not allowed before 5 years.'],
+  ['الربط الضريبي', 'Tax assessment', 'تحديد قيمة الضريبة المستحقة عليك.', 'Fixing the amount of tax you owe.'],
+  ['الربط النهائي', 'Final assessment', 'الضريبة التي استقر عليها حسابك بعد الفحص أو الاتفاق.', 'The tax finally settled for you after audit or agreement.'],
+  ['الفحص الضريبي', 'Tax audit', 'مراجعة المصلحة لدفاترك وإقراراتك للتأكد من صحتها. في النظام المبسط بعد 5 سنوات من طلب الاستفادة.', 'The Tax Authority checking your books and returns. In the simplified regime, after 5 years from applying.'],
+  ['التقدير الجزافي', 'Estimated assessment', 'تقدير المصلحة للضريبة دون الاعتماد على دفاتر منتظمة.', 'The Tax Authority estimating tax without relying on regular books.'],
+  ['الدفاتر المنتظمة', 'Regular books', 'دفاتر محاسبية كاملة وفق قانون التجارة تلزم الممولين عموماً، مع بقاء دفاتر النظام المبسط لمشروعاته.', 'Full accounting books under the Commercial Law that taxpayers generally keep; simplified-regime books remain for its businesses.'],
+  ['سجل الأصول الثابتة', 'Fixed assets register', 'سجل بالأشياء التي يملكها المشروع ويستخدمها لمدة طويلة، مثل الآلات والأجهزة والسيارات.', 'A register of long-term items the business owns and uses, such as machines, equipment and vehicles.'],
+  ['سجل مخزون الخامات', 'Raw materials register', 'سجل بالمواد الخام الداخلة والخارجة من المخزن.', 'A register of raw materials coming in and going out of stock.'],
+  ['دفتر يومية المبيعات', 'Sales journal', 'دفتر تسجل فيه مبيعاتك يوماً بيوم.', 'A book recording your sales day by day.'],
+  ['دفتر يومية المشتريات', 'Purchases journal', 'دفتر تسجل فيه مشترياتك يوماً بيوم.', 'A book recording your purchases day by day.'],
+  ['دفتر ملخص الضريبة', 'Tax summary book', 'دفتر يجمع أرقامك لحساب الضريبة في النظام المبسط.', 'A book that gathers your figures to compute the simplified-regime tax.'],
+  ['الفاتورة الإلكترونية', 'E-invoice', 'فاتورة تصدر عبر منظومة المصلحة بين المنشآت بدل الورقية، والانضمام للمنظومات الإلكترونية شرط للاستفادة.', 'An invoice issued through the Tax Authority system between businesses instead of paper; joining is a condition to benefit.'],
+  ['الإيصال الإلكتروني', 'E-receipt', 'إيصال يصدر عبر منظومة المصلحة عند البيع للمستهلك النهائي.', 'A receipt issued through the Tax Authority system when selling to the final consumer.'],
+  ['ضريبة الدخل', 'Income tax', 'ضريبة على ما تكسبه من نشاطك أو عملك. النظام المبسط يخص ضريبة الدخل فقط.', 'Tax on what you earn from your activity or work. The simplified regime covers income tax only.'],
+  ['ضريبة القيمة المضافة', 'Value added tax (VAT)', 'ضريبة على البيع والخدمات يدفعها المستهلك ويحصّلها البائع ويوردها. سعرها العام 14%.', 'Tax on sales and services paid by the consumer, collected and remitted by the seller. General rate 14%.'],
+  ['إقرار القيمة المضافة', 'VAT return', 'إقرار القيمة المضافة. لمشروعات النظام المبسط كل 3 أشهر خلال الشهر التالي مع السداد.', 'The VAT return. For simplified-regime businesses, every 3 months within the following month, with payment.'],
+  ['الرصيد الدائن', 'Credit balance', 'ضريبة قيمة مضافة دفعتها على مشترياتك أكبر مما حصّلته على مبيعاتك.', 'VAT you paid on purchases that is larger than the VAT you collected on sales.'],
+  ['رد الضريبة', 'Tax refund', 'إعادة المصلحة لمبلغ دفعته زيادة عن المستحق.', 'The Tax Authority returning an amount you paid above what was due.'],
+  ['المقاصة', 'Offsetting', 'خصم ما لك عند المصلحة مما عليك لها بدل الدفع والرد.', 'Deducting what the Tax Authority owes you from what you owe it, instead of paying and refunding.'],
+  ['الخصم تحت حساب الضريبة', 'Withholding', 'أن يخصم من يدفع لك نسبة ويوردها للمصلحة. مشروعات النظام المبسط لا تخضع له.', 'When the payer deducts a percentage and pays it to the Tax Authority. Simplified-regime businesses are not subject to it.'],
+  ['الدفعات المقدمة', 'Advance payments', 'سداد جزء من الضريبة مقدماً خلال السنة. لا تسري على مشروعات النظام المبسط.', 'Paying part of the tax in advance during the year. They do not apply to simplified-regime businesses.'],
+  ['مقابل التأخير', 'Late-payment charge', 'مبلغ إضافي على الضريبة المتأخرة، ولا يتجاوز 100% من أصلها (قانون 7 لسنة 2025 م45 مكرراً).', 'An extra amount on late tax, not exceeding 100% of the original tax (Law 7 of 2025 Art. 45 bis).'],
+  ['الضريبة الإضافية', 'Additional tax', 'مبلغ يُفرض بسبب مخالفة أو تأخير، ويخضع للسقف نفسه.', 'An amount imposed for a violation or delay, subject to the same cap.'],
+  ['أصل الضريبة', 'Principal tax', 'قيمة الضريبة نفسها دون أي مبالغ إضافية.', 'The tax itself without any extra amounts.'],
+  ['التهرب الضريبي', 'Tax evasion', 'إخفاء دخل أو بيانات لعدم دفع الضريبة. جريمة، ورفيق لا يساعد فيه.', 'Hiding income or data to avoid tax. A crime; Rafeeq does not help with it.'],
+  ['التجنب المشروع', 'Lawful tax planning', 'اختيار الطريق القانوني الأقل عبئاً، مثل الانضمام للنظام المبسط إذا انطبق عليك.', 'Choosing the lawful option with the lowest burden, such as joining the simplified regime if it applies.'],
+  ['تقسيم النشاط', 'Activity splitting', 'تجزئة نشاط قائم دون مبرر اقتصادي للبقاء تحت الحد. يمنع الاستفادة من النظام المبسط.', 'Dividing an existing activity without economic reason to stay under the ceiling. It bars the simplified regime.'],
+  ['التجاوز', 'Overshoot', 'زيادة حجم الأعمال على 20 مليوناً. أول تجاوز حتى 24 مليوناً يستمر بسعر 1.5% لمرة واحدة خلال 5 سنوات.', 'Turnover above EGP 20 million. A first overshoot up to 24 million stays at 1.5% once within 5 years.'],
+  ['تاريخ السريان', 'Effective date', 'اليوم الذي يبدأ فيه العمل بالقانون أو القرار.', 'The day a law or decree starts to apply.'],
+  ['اللائحة التنفيذية', 'Executive regulations', 'قرار يصدر لتوضيح طريقة تطبيق القانون.', 'A decree issued to explain how a law is applied.'],
+  ['قرار وزاري', 'Ministerial decree', 'قرار يصدره وزير المالية لتنظيم التطبيق، مثل قرار 420 لسنة 2025.', 'A decree by the Minister of Finance to organise application, such as Decree 420 of 2025.'],
+  ['التعليمات التنفيذية', 'Executive instructions', 'تعليمات من المصلحة لموظفيها لتوحيد التطبيق.', 'Instructions from the Tax Authority to its staff to unify application.'],
+  ['الجريدة الرسمية', 'Official Gazette', 'الجريدة التي تُنشر فيها القوانين ليبدأ العمل بها. رفيق يذكر صفحتها مع كل حكم.', 'The gazette where laws are published to take effect. Rafeeq cites its page with each rule.'],
+  ['الوقائع المصرية', 'Egyptian Gazette (Al-Waqa\'i)', 'ملحق تُنشر فيه القرارات الوزارية.', 'The supplement where ministerial decrees are published.'],
+  ['المنازعة الضريبية', 'Tax dispute', 'خلاف بينك وبين المصلحة على قيمة الضريبة.', 'A disagreement between you and the Tax Authority on the tax amount.'],
+  ['إنهاء المنازعات', 'Dispute settlement', 'تسوية الخلاف بالاتفاق. مهلة طلباته الحالية حتى 31 ديسمبر 2026 (قانون 152 لسنة 2026).', 'Settling the dispute by agreement. The current application window runs to 31 December 2026 (Law 152 of 2026).'],
+  ['الطعن', 'Appeal', 'الاعتراض الرسمي على قرار أو ربط ضريبي.', 'A formal objection to a tax decision or assessment.'],
+  ['لجنة الطعن', 'Appeals committee', 'لجنة تنظر اعتراض الممول على الربط.', 'A committee that hears a taxpayer\'s objection to an assessment.'],
+  ['توزيعات الأرباح', 'Dividends', 'ما توزعه الشركة من أرباح على الشركاء. ضريبتها 10%، و5% للمقيدة بالبورصة.', 'Profits a company distributes to partners. Taxed at 10%, and 5% for listed companies.'],
+  ['التصرفات العقارية', 'Real estate disposals', 'بيع أو هبة عقار. ضريبتها 2.5% من إجمالي قيمة التصرف، والسداد خلال 60 يوماً.', 'Selling or gifting property. Taxed at 2.5% of the total value, paid within 60 days.'],
+  ['ضريبة الدمغة', 'Stamp duty', 'ضريبة على بعض المعاملات والمحررات، مثل بيع الأوراق المالية.', 'A tax on certain transactions and documents, such as selling securities.'],
+  ['رسم تنمية الموارد', 'Resource development fee', 'رسم على بعض السلع والخدمات لتمويل الدولة.', 'A fee on certain goods and services to fund the state.'],
+  ['ضريبة المرتبات', 'Payroll tax', 'ضريبة دخل على أجور العاملين يحجزها صاحب العمل. في النظام المبسط إقرار التسوية السنوية فقط.', 'Income tax on employee wages withheld by the employer. In the simplified regime, only the annual settlement return.'],
+  ['صافي الربح', 'Net profit', 'الإيراد بعد خصم المصروفات. النظام المبسط لا يحسب عليه بل على حجم الأعمال.', 'Revenue after expenses. The simplified regime does not tax it; it taxes turnover.'],
+  ['المصروفات', 'Expenses', 'ما تنفقه لتشغيل نشاطك، مثل الإيجار والأجور والخامات.', 'What you spend to run your activity, such as rent, wages and materials.'],
+  ['الإيراد', 'Revenue', 'المال الذي يدخل لنشاطك من البيع أو الخدمات.', 'Money coming into your activity from sales or services.'],
+  ['السنة الضريبية', 'Tax year', 'الفترة التي يُحسب عنها الإقرار السنوي.', 'The period the annual return covers.'],
+  ['شهادة العفو', 'Amnesty certificate', 'شهادة تُمنح لغير المسجلين سابقاً عند تسجيلهم، وفق تعليمات المصلحة 17 لسنة 2025.', 'A certificate given to previously unregistered taxpayers when they register, under Tax Authority instructions 17 of 2025.'],
+  ['كارت التميز', 'Excellence card', 'مبادرة أعلنتها المصلحة (بلاتينيوم وذهبي وفضي)، ولم تصدر لائحتها بعد.', 'An initiative announced by the Tax Authority (platinum, gold, silver); its regulations are not yet issued.'],
+  ['الحزمة الأولى من التيسيرات', 'First facilitation package', 'مجموعة قوانين 2025 لتيسير الضرائب، ومنها قانون 6 لسنة 2025 للمشروعات الصغيرة.', 'The 2025 set of laws easing taxes, including Law 6 of 2025 for small businesses.'],
+  ['الحزمة الثانية من التيسيرات', 'Second facilitation package', 'قوانين نُشرت في الجريدة الرسمية في 28 يوليو 2026 وعدّلت عدة قوانين ضريبية.', 'Laws published in the Official Gazette on 28 July 2026 that amended several tax laws.']
 ];
-const GLOSS_EN = [
-  ['Turnover (حجم الأعمال)', 'Everything you sell or collect from your activity in a year, before deducting any expenses.'],
-  ['Tax base (الوعاء)', 'The amount the tax is calculated on. In the simplified regime it is turnover rounded down to the nearest 10 EGP.'],
-  ['Simplified regime (النظام المبسط)', 'The regime of Law 6 of 2025 for businesses up to EGP 20 million: a small percentage of turnover instead of detailed accounting.'],
-  ['Tax return (الإقرار)', 'The form you submit to the Tax Authority declaring your income or sales for a period.'],
-  ['Final assessment (الربط النهائي)', 'The tax finally settled for you after audit or agreement.'],
-  ['Withholding (الخصم تحت حساب الضريبة)', 'When the payer deducts a percentage and pays it to the Tax Authority. Simplified-regime businesses are not subject to it.'],
-  ['Advance payments (الدفعات المقدمة)', 'Paying part of the tax in advance during the year. They do not apply to simplified-regime businesses.'],
-  ['Late-payment charge (مقابل التأخير)', 'An extra amount on late tax, not exceeding 100% of the original tax (Law 7/2025 Art. 45 bis).'],
-  ['E-invoice (الفاتورة الإلكترونية)', 'An invoice issued through the Tax Authority system instead of paper. Joining it is a condition to benefit.'],
-  ['Opting out (العدول)', 'Leaving the simplified regime after joining. Not allowed before 5 years.'],
-  ['Credit balance (الرصيد الدائن)', 'VAT you paid on purchases that is larger than the VAT you collected on sales.']
-];
+const GLOSS = GLOSS_ALL.map(g => [g[0], g[2]]);
+const GLOSS_EN = GLOSS_ALL.map(g => [g[1] + ' (' + g[0] + ')', g[3]]);
+
 function renderGlossary(q) {
   const G = LANG === 'en' ? GLOSS_EN : GLOSS;
-  const f = G.filter(g => !q || g[0].includes(q) || g[1].includes(q));
-  $('#glossList').innerHTML = f.map(g => `<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('') || '<dd class="muted">' + t('لا توجد نتيجة.', 'No result.') + '</dd>';
+  const nq = normAr(q); const f = G.filter(g => !q || normAr(g[0]).includes(nq) || normAr(g[1]).includes(nq));
+  $('#glossList').innerHTML = `<div class="small muted">${f.length} ${t('مصطلحاً', 'terms')}</div>` + f.map(g => `<div class="gterm"><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('') || '<dd class="muted">' + t('لا توجد نتيجة.', 'No result.') + '</dd>';
 }
 $('#glossQ').oninput = e => renderGlossary(e.target.value.trim());
+
+/* ===== الأسئلة الشائعة والأخطاء المنتشرة ===== */
+function renderFaq() {
+  const en = LANG === 'en' ? '<div class="en-note muted">Shown in Arabic, the language of the questions and the Official Gazette text.</div>' : '';
+  $('#mythList').innerHTML = en + MYTHS.map(m => `<div class="myth"><div class="wrong">${t('شائع وخاطئ', 'Common but wrong')}: ${esc(m.wrong)}</div><div class="right"><b>${t('الصحيح', 'Correct')}:</b> ${esc(m.right)}</div><div class="small muted">${esc(m.ref)}</div></div>`).join('');
+  const total = FAQ.reduce((n, g) => n + g[1].length, 0);
+  $('#faqList').innerHTML = `<div class="small muted">${total} ${t('سؤالاً في', 'questions in')} ${FAQ.length} ${t('موضوعات', 'topics')}</div>` + FAQ.map(([topic, qs]) => `<details class="faq-topic"><summary><span>${esc(topic)}</span><span class="cnt">${qs.length}</span></summary>${qs.map(q => `<button class="faq-q" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</details>`).join('');
+}
+$('#faqList').addEventListener('click', e => {
+  const b = e.target.closest('.faq-q'); if (!b) return;
+  go('ask'); $('#askText').value = b.dataset.q; $('#askText').focus();
+});
 
 /* ===== وضع الموظف ===== */
 $('#offBtn').onclick = async () => {
   const q = maskPII($('#offQ').value).text.trim();
   let results = null, tickets = [];
-  try { const r = await api({ action: 'officer_search', query: q }); results = r.results; tickets = r.openTickets || []; } catch (e) {}
-  if (!results) { const w = q.split(/\s+/).filter(x => x.length > 1); results = LOCAL_KB.filter(r => !q || w.every(x => [r.Rule_ID, r.Law, r.Article, r.Topic, r.Official_Text, r.Simple_AR, r.Forms].join(' ').includes(x))); }
-  const rows = results.map(r => `<tr><td><b>${esc(r.Rule_ID)}</b><br>${statusPill(localStatus(r))}</td><td>${esc(r.Law)}<br><span class="small muted">${esc(r.Article)} ${esc(r.Page)}</span></td><td><b>${esc(r.Topic)}</b><br>${esc(r.Simple_AR)}${r.Official_Text ? `<div class="small muted">«${esc(r.Official_Text)}»</div>` : ''}</td><td class="small">${esc(r.Effective_Date)}${r.Expiry_Date ? ' ← ' + esc(r.Expiry_Date) : ''}</td></tr>`).join('');
-  const tk = tickets.length ? `<div class="card"><h3>${t('تذاكر مفتوحة', 'Open tickets')}</h3><table><tr><th>${t('التذكرة', 'Ticket')}</th><th>${t('السؤال (بعد الحجب)', 'Question (masked)')}</th><th>${t('السبب', 'Reason')}</th></tr>${tickets.map(t => `<tr><td>${esc(t.Ticket_ID)}</td><td>${esc(t.Masked_Question)}</td><td>${esc(t.Reason)}</td></tr>`).join('')}</table></div>` : '';
-  $('#offOut').innerHTML = `<div class="card">${LANG === 'en' ? '<div class="en-note muted">Rules are shown in Arabic, the language of the Official Gazette text.</div>' : ''}<div class="small muted">${results.length} ${t('قاعدة', 'rules')}</div><table><tr><th>${t('الرقم', 'ID')}</th><th>${t('المصدر', 'Source')}</th><th>${t('القاعدة', 'Rule')}</th><th>${t('السريان', 'Effective')}</th></tr>${rows}</table></div>` + tk;
+  // 6 ديسمبر: نجلب القواعد كلها ثم نبحث هنا بالقانون والسنة والمادة والتاريخ والجملة
+  try { const r = await api({ action: 'officer_search', query: '' }); results = r.results; tickets = r.openTickets || []; } catch (e) {}
+  results = smartSearch(results || LOCAL_KB, q);
+  const rows = results.map(r => `<tr><td><b>${esc(r.Rule_ID)}</b><br>${statusPill(localStatus(r))}${newPill(r.Effective_Date)}</td><td>${esc(r.Law)}<br><span class="small muted">${esc(r.Article)} ${esc(r.Page)}</span></td><td><b>${esc(r.Topic)}</b><br>${esc(r.Simple_AR)}${r.Official_Text ? `<div class="small muted">«${esc(r.Official_Text)}»</div>` : ''}</td><td class="small">${esc(r.Effective_Date)}${r.Expiry_Date ? ' ← ' + esc(r.Expiry_Date) : ''}</td></tr>`).join('');
+  const tk = tickets.length ? `<div class="card"><h3>${t('أسئلة حوّلها رفيق إليك (تنتظر ردك)', 'Questions Rafeeq referred to you (awaiting your reply)')}</h3><table><tr><th>${t('رقم التحويل', 'Referral')}</th><th>${t('السؤال (بعد الحجب)', 'Question (masked)')}</th><th>${t('السبب', 'Reason')}</th></tr>${tickets.map(t => `<tr><td>${esc(t.Ticket_ID)}</td><td>${esc(t.Masked_Question)}</td><td>${esc(t.Reason)}</td></tr>`).join('')}</table></div>` : '';
+  const rw = q.split(/\s+/).filter(x => x.length > 1);
+  const refs = REF_LIST.filter(r => !q || rw.some(x => [r.id, r.title, r.topic, r.note].join(' ').includes(x)));
+  const rf = refs.length ? `<div class="card"><h3>${t('مراجع للعلم (غير متحقق منها)', 'Reference items (unverified)')}</h3><p class="small muted">${t('وصلتنا صوراً أو أخباراً. لا تدخل في إجابات رفيق ولا في الحساب حتى نقرأ نصها الرسمي.', 'Received as images or news. Not used in answers or calculations until the official text is read.')}</p><table><tr><th>${t('الرقم', 'ID')}</th><th>${t('المرجع', 'Reference')}</th><th>${t('ملاحظة', 'Note')}</th></tr>${refs.map(r => `<tr><td><b>${esc(r.id)}</b><br>${statusPill(r.status)}</td><td><b>${esc(r.title)}</b><br><span class="small muted">${esc(r.topic)}</span></td><td class="small">${esc(r.note)}</td></tr>`).join('')}</table></div>` : '';
+  $('#offOut').innerHTML = `<div class="card">${LANG === 'en' ? '<div class="en-note muted">Rules are shown in Arabic, the language of the Official Gazette text.</div>' : ''}<div class="small muted">${results.length} ${t('قاعدة', 'rules')}</div><table><tr><th>${t('الرقم', 'ID')}</th><th>${t('المصدر', 'Source')}</th><th>${t('القاعدة', 'Rule')}</th><th>${t('السريان', 'Effective')}</th></tr>${rows}</table></div>` + rf + tk;
 };
 
+
+/* بحث الموظف الذكي (6 ديسمبر، طلب أحمد): رقم القانون وسنته، المادة، تاريخ القانون، أو جملة كاملة */
+function normAr(x) { return toLatin(String(x || '')).replace(/[إأآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u0652\u0640]/g, '').toLowerCase(); }
+const STOP = ['في', 'من', 'علي', 'عن', 'الي', 'ما', 'هل', 'او', 'هو', 'هي', 'كم', 'متي', 'كيف', 'اي', 'ان', 'مع', 'لا', 'انا', 'لو', 'ده', 'دي', 'ايه', 'ازاي'];
+function stem(w) { return w.replace(/^(وال|بال|فال|كال|لل|ال|و)(?=.{3,})/, ''); }
+function smartSearch(list, q) {
+  let n = normAr(q).replace(/[،,؟?.:؛]/g, ' ');
+  if (!n.trim()) return list;
+  let law = null, yr = null, art = null, date = null;
+  let m = n.match(/(?:قانون|القانون|قرار|القرار|تعليمات)?\s*(\d{1,4})\s*(?:لسنه|سنه|\/)\s*(\d{4})/);
+  if (m) { law = m[1]; yr = m[2]; n = n.replace(m[0], ' '); }
+  m = n.match(/(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+  if (m) { date = m[1] ? [m[1], +m[2], +m[3]] : [m[6], +m[5], +m[4]]; n = n.replace(m[0], ' '); }
+  m = n.match(/(?:^|\s)(?:م|ماده|الماده|مادة)\s*(\d{1,3})(?!\d)/);
+  if (m) { art = m[1]; n = n.replace(m[0], ' '); }
+  m = n.match(/(?:^|\s)(\d{4})(?:\s|$)/);
+  if (m && !yr && !date) { yr = m[1]; n = n.replace(m[0], ' '); }
+  const words = n.split(/\s+/).map(stem).filter(w => w.length > 1 && !STOP.includes(w));
+  const out = [];
+  list.forEach(r => {
+    const lawTxt = normAr(r.Law), artTxt = normAr(r.Article), hay = normAr([r.Rule_ID, r.Law, r.Article, r.Page, r.Topic, r.Official_Text, r.Simple_AR, r.Forms, r.Source, r.Effective_Date].join(' '));
+    if (law && !(new RegExp('(^|\\D)' + law + '\\s*(لسنه|/)\\s*' + yr).test(lawTxt) || new RegExp('(^|\\D)' + law + '\\s*(لسنه|/)\\s*' + yr).test(artTxt))) return;
+    if (yr && !law && !hay.includes(yr)) return;
+    if (art && !new RegExp('م\\s*' + art + '(?!\\d)').test(artTxt)) return;
+    if (date) {
+      const iso = date[0] + '-' + String(date[1]).padStart(2, '0') + '-' + String(date[2]).padStart(2, '0');
+      const dmy = date[2] + '-' + date[1] + '-' + date[0];
+      if (!(r.Effective_Date === iso || normAr(r.Source).includes(dmy))) return;
+    }
+    let score = 0;
+    if (words.length) {
+      const hit = words.filter(w => hay.includes(w)).length;
+      if (hit / words.length < 0.4) return;
+      score = hit;
+      if (hay.includes(words.join(' '))) score += 5;
+    }
+    out.push([score, r]);
+  });
+  out.sort((a, b) => b[0] - a[0]);
+  return (words.length && !law && !art && !date && !yr ? out.slice(0, 8) : out).map(x => x[1]);
+}
 /* ===== لوحة المصلحة ===== */
 function barList(obj) { const max = Math.max(1, ...Object.values(obj || {})); return Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="margin:6px 0"><div class="small">${esc(k)} — ${v}</div><div class="bar-h" style="width:${Math.round(v * 100 / max)}%"></div></div>`).join('') || '<span class="muted">لا بيانات كافية.</span>'; }
 $('#loadStats').onclick = async () => {
@@ -944,7 +1251,17 @@ $('#askImg').onchange = e => {
 };
 
 /* ===== 5 ديسمبر: تبديل الواجهة بين العربية والإنجليزية ===== */
+document.querySelectorAll('.ex-q').forEach(b => b.addEventListener('click', () => { const t = document.getElementById('askText'); t.value = b.textContent; document.getElementById('askBtn').click(); }));
 const I18N = {
+"جرّب سؤالاً من هذه الأمثلة:": "Try one of these example questions:",
+"مبيعاتي 3 مليون ونص في السنة، أدفع كام؟": "My sales are 3.5 million a year. How much do I pay?",
+"إيه الأوراق اللي محتاجها عشان أنضم للنظام المبسط؟": "What papers do I need to join the simplified regime?",
+"لو اتأخرت في تقديم الإقرار، إيه اللي يحصل؟": "What happens if I file my return late?",
+"نسخة تجريبية: لا يوجد تسجيل دخول في النموذج الأولي، والدخول بحساب موظف المصلحة في المرحلة الثانية.": "Demo version: there is no sign-in in the prototype. Sign-in with an ETA staff account comes in Phase 2.",
+"الحجب يعتمد على أشكال الأرقام والعناوين المعروفة، وقد لا يلتقط اسماً مكتوباً داخل جملة، لذلك لا تكتب اسمك أو اسم منشأتك.": "Masking relies on known number and address patterns and may miss a name written inside a sentence, so do not type your name or your business name.",
+"أبواب موظف المصلحة وقيادتها في النموذج الأولي تجريبية بلا تسجيل دخول، وتعرض قواعد عامة وأرقاماً مجمعة فقط. الدخول بحساب المصلحة في المرحلة الثانية.": "The staff and leadership doors in the prototype are demos without sign-in and show only public rules and aggregated numbers. Sign-in with an ETA account comes in Phase 2.",
+"النموذج الأولي يعمل ببيانات اصطناعية فقط.": "The prototype works with synthetic data only.",
+
 "رفيق الممول": "Rafeeq",
 "مساعد إرشادي للتيسيرات الضريبية — نموذج أولي": "Guidance assistant for Egyptian tax facilitation — prototype",
 "أ+": "A+",
@@ -952,16 +1269,16 @@ const I18N = {
 "الوضع": "Theme",
 "حدودنا": "Our limits",
 "الخصوصية": "Privacy",
-"بيانات اصطناعية فقط. لا تكتب رقمك القومي أو الضريبي أو هاتفك أو بريدك. التقديرات استرشادية غير ملزمة.": "Synthetic data only. Do not type your national ID, tax number, phone or email. Estimates are indicative and non-binding.",
+"بيانات اصطناعية فقط. لا تكتب رقمك القومي أو الضريبي أو هاتفك أو بريدك. التقديرات استرشادية غير ملزمة، ولا يترتب عليها أي مسؤولية علينا، والمرجع النهائي مصلحة الضرائب المصرية.": "Synthetic data only. Do not type your national ID, tax number, phone or email. Estimates are indicative and non-binding, we bear no liability for them, and the Egyptian Tax Authority is the final reference.",
 "أهلاً بك في رفيق الممول": "Welcome to Rafeeq",
-"من أنت؟ اختر بابك، وكل شيء بعد ذلك خطوة بخطوة.": "Who are you? Choose your door; everything after that is step by step.",
-"ممول أو مستثمر": "Taxpayer or investor",
-"احسب ضريبتك، واسأل بالكتابة أو بالصوت، واعرف ما ينقص أوراقك ومواعيدك.": "Calculate your tax, ask in writing or by voice, and see what your papers and deadlines need.",
+"من أنت؟ اختر، وكل شيء بعد ذلك خطوة بخطوة.": "Who are you? Choose, and everything after that is step by step.",
+"ممول أو صاحب مشروع": "Taxpayer or business owner",
+"احسب ضريبتك، واسأل بالكتابة أو بالصوت،": "Calculate your tax, ask in writing or by voice,",
 "ابدأ من هنا": "Start here",
 "موظف المصلحة": "Tax Authority officer",
-"بحث سريع بالمادة والنص أثناء المقابلة، وتذاكر التحويل، ولوحة مؤشرات مجهولة الهوية.": "Quick search by article and text during interviews, referral tickets, and an anonymous indicators dashboard.",
+"بحث سريع بالقانون والمادة والنص أثناء المقابلة،": "Quick search by law, article and text during interviews,",
 "دخول الموظف": "Officer entry",
-"في النموذج الأولي لا يوجد تسجيل دخول. في الإنتاج يدخل الموظف عبر نظام دخول المصلحة.": "The prototype has no login. In production, officers sign in through the Tax Authority's login system.",
+"في النموذج الأولي لا يوجد تسجيل دخول. في الإنتاج يدخل الموظف والقيادة عبر نظام دخول المصلحة.": "The prototype has no login. In production, officers and leadership sign in through the Tax Authority login system.",
 "أنت في: مسار الممول": "You are in: Taxpayer path",
 "تغيير": "Change",
 "ماذا تريد أن تعرف اليوم؟": "What would you like to know today?",
@@ -995,9 +1312,9 @@ const I18N = {
 "ملف نصي": "Text file",
 "ملف صوتي": "Audio file",
 "صورة سؤال أو خطاب": "Photo of a question or letter",
-"يُحجب أي رقم قومي أو ضريبي أو هاتف أو بريد قبل الإرسال. الملف النصي يُقرأ على جهازك ولا يُرسل؛ نضع نصه في خانة السؤال لتراجعه أولاً.": "Any national ID, tax number, phone or email is masked before sending. A text file is read on your device and not sent; we put its text in the question box so you can review it first.",
+"يُحجب أي رقم قومي أو ضريبي أو هاتف أو بريد قبل الإرسال.": "Any national ID, tax number, phone or email is masked before sending.",
 "فاحص الأوراق": "Papers checker",
-"علّم ما لديك، وسنقول لك ما ينقصك للانضمام للنظام المبسط (قرار 420 لسنة 2025 م1 وم3).": "Tick what you have, and we will tell you what you are missing to join the simplified regime (Decree 420 of 2025, Art. 1 and Art. 3).",
+"قم بتحديد المربعات أدناه حسب المتوفر لديك، وسنخبرك بما ينقصك للانضمام للنظام المبسط، ومن أين تحصل عليه (قرار 420 لسنة 2025 م1 وم3).": "Tick the boxes below for what you have, and we will tell you what you are missing to join the simplified regime, and where to get it (Decree 420 of 2025, Arts. 1 and 3).",
 "صورة نموذج (اختياري، نموذج اصطناعي فقط)": "Photo of a form (optional, synthetic forms only)",
 "الصورة تبقى على جهازك ولا تُرسل إلا إذا ضغطت «اقرأ الصورة». لا نحفظها. استخدم نموذجاً اصطناعياً فقط، لا مستنداً حقيقياً.": "The photo stays on your device and is sent only if you press “Read photo”. We do not keep it. Use a synthetic form only, not a real document.",
 "ماذا ينقصني؟": "What am I missing?",
@@ -1005,7 +1322,7 @@ const I18N = {
 "عداد المهل": "Deadline countdown",
 "التذكير يُحفظ كملف على جهازك (ics) ويُضاف لتقويمك. لا نحتفظ بأي بيانات اتصال.": "The reminder is saved as a file on your device (ics) and added to your calendar. We keep no contact data.",
 "وضع الموظف الخبير": "Expert officer mode",
-"ابحث برقم المادة أو القانون أو كلمة": "Search by article number, law or keyword",
+"ابحث برقم القانون وسنته، أو المادة، أو تاريخ القانون، أو جملة": "Search by law number and year, article, law date, or a sentence",
 "بحث": "Search",
 "الإحصاءات المجهولة": "Anonymous statistics",
 "رادار الغموض": "Ambiguity radar",
@@ -1051,12 +1368,26 @@ const I18N = {
 "تكبير الخط": "Increase font size",
 "تصغير الخط": "Decrease font size",
 "تبديل الوضع الليلي": "Toggle dark mode",
-"مثال: مبيعاتي 2.5 مليون في السنة، أدفع كام؟": "Example: my sales are 2.5 million a year, how much do I pay?",
+"مثال: مبيعاتي 2.5 مليون في السنة، أدفع كام؟ (اضغط Enter للإرسال)": "Example: my sales are 2.5 million a year, how much do I pay? (press Enter to send)",
 "ابحث عن كلمة، مثل: وعاء": "Search for a word, e.g. tax base",
-"مثال: م10 أو بطاقة مؤقتة": "Example: Art. 10 or temporary card"
+"مثال: قانون 6 لسنة 2025 م10، أو 12-2-2025، أو متى أقدم إقرار القيمة المضافة": "Example: Law 6 of 2025 Art. 10, or 12-2-2025, or when do I file the VAT return",
+"محادثة جديدة": "New conversation",
+"لوحة قيادة المصلحة": "Tax Authority leadership dashboard",
+"قيادة المصلحة": "Tax Authority leadership",
+"مؤشرات مجمعة بلا أسماء، ورادار الغموض،": "Aggregated indicators with no names, ambiguity radar,",
+"ومحاكي أثر تعديل الشرائح.": "and a bracket-change impact simulator.",
+"دخول القيادة": "Leadership entry",
+"واعرف ما ينقص أوراقك ومواعيدك.": "and see what your papers and deadlines need.",
+"والأسئلة المحوّلة إليك من رفيق للرد عليها.": "and questions Rafeeq referred to you for a reply.",
+"أسئلة شائعة وأخطاء منتشرة": "FAQ and common mistakes",
+"أكثر ما يسأله الممولون، وتصحيح معلومات خاطئة متداولة": "What taxpayers ask most, and corrections to widespread wrong information",
+"أخطاء شائعة منتشرة": "Common mistakes",
+"معلومات خاطئة رأيناها متداولة في صفحات ومنشورات، وتصحيحها من النص الرسمي.": "Wrong information we saw circulating in pages and posts, corrected from the official text.",
+"أسئلة الممولين حسب الموضوع": "Taxpayer questions by topic",
+"أسئلة مصاغة من أسئلة متداولة، بلا أسماء. اضغط على السؤال لتسأله لرفيق.": "Rephrased from real questions, with no names. Tap a question to ask Rafeeq."
 };
 const ORIG_TXT = new WeakMap(), ORIG_ATTR = new WeakMap();
-const DYN = 'script,style,#wiz,#calcOut,#askOut,#docOut,#docList,#countdown,#glossList,#offOut,#minOut,#simOut,#attachState,#micState,#askText';
+const DYN = 'script,style,#wiz,#calcOut,#askOut,#docOut,#docList,#countdown,#glossList,#faqList,#mythList,#offOut,#minOut,#simOut,#attachState,#micState,#askText,#askLbl,#askBtn,#micBtn,#askNew';
 function applyStatic() {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(DYN) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   let n; while ((n = w.nextNode())) {
@@ -1075,8 +1406,9 @@ function setLang(l) {
   document.title = t('رفيق الممول', 'Rafeeq — Taxpayer Companion');
   const b = $('#langBtn'); b.textContent = LANG === 'en' ? 'العربية' : 'English'; b.lang = LANG === 'en' ? 'ar' : 'en'; b.setAttribute('aria-label', LANG === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
   applyStatic();
+  if (curView === 'faq') renderFaq();
   if ($('#micState').dataset.unsupported) $('#micState').textContent = t('الإدخال الصوتي غير مدعوم في هذا المتصفح.', 'Voice input is not supported in this browser.');
-  setAttach(''); $('#askOut').innerHTML = ''; $('#minOut').textContent = t('تظهر هنا البيانات عند الاتصال بالخادم. تُخفى أي مجموعة أقل من 5.', 'Data appears here when connected to the server. Any group smaller than 5 is hidden.'); $('#simOut').innerHTML = ''; $('#offOut').innerHTML = ''; $('#docOut').innerHTML = '';
+  setAttach(''); CHAT = []; $('#askOut').innerHTML = ''; composerMode(); $('#minOut').textContent = t('تظهر هنا البيانات عند الاتصال بالخادم. تُخفى أي مجموعة أقل من 5.', 'Data appears here when connected to the server. Any group smaller than 5 is hidden.'); $('#simOut').innerHTML = ''; $('#offOut').innerHTML = ''; $('#docOut').innerHTML = '';
   if (['calc', 'dates', 'glossary', 'docs'].includes(curView)) go(curView);
 }
 $('#langBtn').onclick = () => setLang(LANG === 'en' ? 'ar' : 'en');
