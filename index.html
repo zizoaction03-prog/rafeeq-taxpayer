@@ -244,6 +244,13 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .ex-row .ex-q{font-weight:700;white-space:normal;text-align:center}
 .chat:not(:empty)+.ex-row{display:none}
 .demo-note{max-width:760px}
+/* 2.7: المحافظة، متابعة التحويل، الدخول، رد الموظف */
+.v27{max-width:760px;margin:14px auto 0;text-align:center}
+.v27 select,.v27 input[type=text],.v27 input[type=password]{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid #cfd8e3;min-width:220px;text-align:center}
+.v27 .row{justify-content:center;gap:8px;flex-wrap:wrap}
+.login-card{border:2px dashed #A9CFE8}
+.tk-reply{width:100%;min-height:70px;font:inherit;padding:8px;border-radius:10px;border:1px solid #cfd8e3;text-align:right}
+.k-redirect{background:#EEF3F8}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #34465F;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -289,6 +296,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <button class="big acc-orange" data-go="dates"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13v3l2 1"/></svg></span><b>مواعيد ومهل</b></button>
     <button class="big acc-navy" data-go="glossary"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg></span><b>مترجم المصطلحات</b></button>
     <button class="big acc-red" data-go="faq"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg></span><b>أسئلة شائعة وأخطاء منتشرة</b></button>
+  </div>
+  <div class="card v27" id="homeExtra">
+    <label for="govSel"><b>محافظتك (اختياري)</b></label>
+    <div class="row"><select id="govSel"><option value="">لا أريد التحديد</option></select></div>
+    <div id="offWrap" class="hidden"><label for="offSel"><b>مأموريتك (اختياري)</b></label>
+    <div class="row"><select id="offSel"><option value="">لا أعرف أو لا أريد التحديد</option></select></div>
+    <div class="small"><a href="https://eta.gov.eg/ar/taxation-districts" target="_blank" rel="noopener">دليل المأموريات وعناوينها على موقع المصلحة</a></div></div>
+    <hr style="border:none;border-top:1px solid #e3e8ef;margin:14px 0">
+    <label for="tkQ"><b>تابع سؤالك المحوّل لموظف</b></label>
+    <div class="row"><input type="text" id="tkQ" placeholder="T-261210-1A2B3C" dir="ltr"><button class="btn" id="tkBtn">تابع</button></div>
+    <div id="tkOut"></div>
   </div>
 </section>
 
@@ -385,6 +403,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <label for="offQ">ابحث برقم القانون وسنته، أو المادة، أو تاريخ القانون، أو جملة</label>
     <div class="row"><input type="text" id="offQ" placeholder="مثال: قانون 6 لسنة 2025 م10، أو 12-2-2025، أو متى أقدم إقرار القيمة المضافة" style="flex:1"><button class="btn" id="offBtn">بحث</button></div>
   </div>
+  <div id="offLogin"></div>
   <div id="offOut"></div>
 </section>
 
@@ -393,6 +412,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   <button class="btn ghost back" data-go="start">رجوع</button>
   <h2>لوحة قيادة المصلحة</h2>
   <p class="notice demo-note">نسخة تجريبية: لا يوجد تسجيل دخول في النموذج الأولي، والدخول بحساب موظف المصلحة في المرحلة الثانية.</p>
+  <div id="minLogin"></div>
   <div class="tabs big-tabs"><button class="tab-stats" id="loadStats">الإحصاءات المجهولة</button><button class="tab-radar" id="loadRadar">رادار الغموض</button></div>
   <div id="minOut" class="card muted">تظهر هنا البيانات عند الاتصال بالخادم. تُخفى أي مجموعة أقل من 5.</div>
   <div class="card">
@@ -422,7 +442,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       <li>قبل الإرسال يحجب جهازك تلقائياً أي رقم قومي أو ضريبي أو هاتف أو بريد أو كلمة مرور، ثم يحجبها الخادم مرة ثانية قبل وصول النص للنموذج اللغوي.</li>
       <li>الحجب يعتمد على أشكال الأرقام والعناوين المعروفة، وقد لا يلتقط اسماً مكتوباً داخل جملة، لذلك لا تكتب اسمك أو اسم منشأتك.</li>
       <li>الحساب يتم بمحرك ثابت على جهازك أو على الخادم، والنموذج اللغوي لا يحسب.</li>
-      <li>لا نحفظ نص سؤالك في السجل. السجل يحفظ فقط: الوقت، ونوع الطلب، وأرقام القواعد المستخدمة، ودرجة الثقة، وهل حُوّل لموظف.</li>
+      <li>لا نحفظ نص سؤالك في السجل. السجل يحفظ فقط: الوقت، ونوع الطلب، وأرقام القواعد المستخدمة، ودرجة الثقة، وهل حُوّل لموظف، والمحافظة والمأمورية إن اخترتهما.</li>
       <li>إذا حُوّل سؤالك لموظف يُحفظ نصه بعد الحجب مع ملخص قصير بلا بيانات شخصية، ليرد عليك الموظف.</li>
     </ol>
   </div>
@@ -573,7 +593,8 @@ const FAQ = [
   ['القيمة المضافة', ['أنا في المبسط، لسه لازم أسجل في القيمة المضافة؟', 'عندي رصيد قيمة مضافة ليا، أسترده بعد قد إيه؟', 'نسبة القيمة المضافة دلوقتي كام؟', 'ينفع الضرايب تخصم اللي ليا من اللي عليا؟']],
   ['الأوراق المطلوبة', ['إيه الورق المطلوب عشان أطلع بطاقة ضريبية؟', 'البطاقة المؤقتة ينفع أطلع بيها فواتير؟', 'أنا شغال من البيت ومعنديش عقد إيجار، أتسجل إزاي؟', 'التمويل اللي بيقولوا عليه للمبسط، أقدم عليه منين؟']],
   ['العقوبات', ['عليا ضرايب متأخرة من كذا سنة، الغرامة ممكن توصل لكام؟', 'لو ما طلعتش فاتورة إلكترونية، إيه اللي هيحصلي؟', 'مقابل التأخير ليه سقف ولا بيفضل يزيد؟', 'المأمورية بعتتلي جواب تقديري، أعمل إيه؟']],
-  ['الخروج من النظام', ['ينفع أخرج من المبسط بعد سنة لو مش مناسبني؟', 'لو عديت الحد مرتين يحصل إيه؟', 'لو قفلت النشاط خالص، أعمل إيه مع الضرايب؟', 'رسم مغادرة البلاد الجديد كام ومين بيدفعه؟']]
+  ['الخروج من النظام', ['ينفع أخرج من المبسط بعد سنة لو مش مناسبني؟', 'لو عديت الحد مرتين يحصل إيه؟', 'لو قفلت النشاط خالص، أعمل إيه مع الضرايب؟', 'رسم مغادرة البلاد الجديد كام ومين بيدفعه؟']],
+  ['من أسئلة الممولين على فيسبوك', ['عايزة أطلع بطاقة ضريبية لمشروع مخبوزات من البيت، الخطوات إيه؟', 'طلب إنهاء المنازعة الضريبية بيتقدم فين؟ وآخر ميعاد إمتى؟', 'هل فيه تسهيلات لإنهاء النزاع الضريبي؟', 'شركة شخص واحد، تدخل النظام المبسط؟', 'شركتي موقوفة من سنين ومفيش نشاط، لازم أقدم إقرار؟', 'عندي شاليه في قرية ساحلية ومش مسجل في الضرائب العقارية، أعمل إيه؟', 'مستأجر إيجار قديم، الإقرار العقاري آخر ميعاده إمتى؟']]
 ];
 /* أخطاء شائعة منتشرة: كل تصحيح مربوط بقانون ومادة وصفحة من النصوص المحفوظة */
 const MYTHS = [
@@ -651,6 +672,10 @@ function maskPII(text) {
 /* ===== الاتصال بالخادم ===== */
 async function api(body) {
   if (!API_URL) throw new Error('NO_API');
+  const gov = safeGet('rafeeq_gov');
+  if (gov && ['ask', 'calculate', 'check_doc'].includes(body.action)) { body.gov = gov; const off = safeGet('rafeeq_office'); if (off) body.office = off; }
+  const au = staffAuth();
+  if (au) body.auth = au;
   const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
   return r.json();
 }
@@ -863,9 +888,10 @@ async function sendAsk(text) {
       bot.innerHTML = warn + `<div class="small muted">${t('فهمنا أن حجم أعمالك ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We understood your turnover as EGP ' + fmt(r.extracted.annualRevenue) + '.')}</div>` + calcCardHtml(r.result, r.rules, r.requestId);
       CHAT.push({ who: 'bot', text: t('حسبنا الضريبة التقديرية لحجم أعمال ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We estimated the tax for a turnover of EGP ' + fmt(r.extracted.annualRevenue) + '.') });
     } else {
-      const head = r.kind === 'escalated' ? `<span class="pill warn">${t('تحويل لموظف', 'Referred to an officer')}</span>` : r.kind === 'refuse' ? `<span class="pill bad">${t('مرفوض', 'Declined')}</span>` : `<span class="pill ok">${t('إجابة من نص رسمي', 'Answer from an official text')}</span>`;
+      const head = r.kind === 'redirect' ? `<span class="pill warn">${t('خارج نطاق رفيق: توجيه', 'Outside Rafeeq\'s scope: guidance')}</span>` : r.kind === 'escalated' ? `<span class="pill warn">${t('تحويل لموظف', 'Referred to an officer')}</span>` : r.kind === 'refuse' ? `<span class="pill bad">${t('مرفوض', 'Declined')}</span>` : `<span class="pill ok">${t('إجابة من نص رسمي', 'Answer from an official text')}</span>`;
       const fu = (r.followUps || []).map(q => `<button class="btn ghost fu">${esc(q)}</button>`).join('');
-      bot.innerHTML = warn + `<div class="card k ${r.kind === 'escalated' ? 'k-escalate acc-orange' : r.kind === 'refuse' ? 'acc-red' : 'k-legal acc-cyan'}">${head}<p class="q">${esc(r.answer)}</p>${refLine(r.rules)}${(r.rules || []).length ? `<details class="src-d"><summary>${t('اعرض النص القانوني', 'Show the legal text')}</summary>${r.kind === 'answer' ? stampHtml(r.rules) : ''}${rulesHtml(r.rules)}</details>` : ''}${actionsHtml(r.answerFull || r.answer, r.requestId)}${fu ? '<div class="fu-h">' + t('أسئلة أخرى قد تهمك:', 'Other questions you may have:') + '</div><div class="row fu-row">' + fu + '</div>' : ''}${r.disclaimer ? `<div class="disc">${esc(r.disclaimer)}</div>` : ''}</div>`;
+      bot.innerHTML = warn + `<div class="card k ${r.kind === 'redirect' ? 'k-redirect acc-navy' : r.kind === 'escalated' ? 'k-escalate acc-orange' : r.kind === 'refuse' ? 'acc-red' : 'k-legal acc-cyan'}">${head}<p class="q">${esc(r.answer)}</p>${refLine(r.rules)}${(r.rules || []).length ? `<details class="src-d"><summary>${t('اعرض النص القانوني', 'Show the legal text')}</summary>${r.kind === 'answer' ? stampHtml(r.rules) : ''}${rulesHtml(r.rules)}</details>` : ''}${actionsHtml(r.answerFull || r.answer, r.requestId)}${fu ? '<div class="fu-h">' + t('أسئلة أخرى قد تهمك:', 'Other questions you may have:') + '</div><div class="row fu-row">' + fu + '</div>' : ''}${r.disclaimer ? `<div class="disc">${esc(r.disclaimer)}</div>` : ''}</div>`;
+      if (r.kind === 'escalated' && r.ticketId) bot.insertAdjacentHTML('beforeend', `<div class="small muted">${t('احتفظ برقم التحويل، وتابع رد الموظف من الصفحة الرئيسية في خانة «تابع سؤالك المحوّل لموظف».', 'Keep the referral number and follow the officer\'s reply from the home page.')}</div>`);
       CHAT.push({ who: 'bot', text: String(r.answer || '') });
     }
   } catch (e) {
@@ -1072,10 +1098,13 @@ $('#offBtn').onclick = async () => {
   const q = maskPII($('#offQ').value).text.trim();
   let results = null, tickets = [];
   // 6 ديسمبر: نجلب القواعد كلها ثم نبحث هنا بالقانون والسنة والمادة والتاريخ والجملة
-  try { const r = await api({ action: 'officer_search', query: '' }); results = r.results; tickets = r.openTickets || []; } catch (e) {}
+  let locked = false, mode = 'off';
+  try { const r = await api({ action: 'officer_search', query: '' }); results = r.results; tickets = r.openTickets || []; locked = !!r.ticketsLocked; mode = r.authMode || 'off'; } catch (e) {}
+  hideDemoNotes(mode);
+  if (locked) showLogin('#offLogin', mode, 'officer', () => $('#offBtn').click()); else $('#offLogin').innerHTML = '';
   results = smartSearch(results || LOCAL_KB, q);
   const rows = results.map(r => `<tr><td><b>${esc(r.Rule_ID)}</b><br>${statusPill(localStatus(r))}${newPill(r.Effective_Date)}</td><td>${esc(r.Law)}<br><span class="small muted">${esc(r.Article)} ${esc(r.Page)}</span></td><td><b>${esc(r.Topic)}</b><br>${esc(r.Simple_AR)}${r.Official_Text ? `<div class="small muted">«${esc(r.Official_Text)}»</div>` : ''}</td><td class="small">${esc(r.Effective_Date)}${r.Expiry_Date ? ' ← ' + esc(r.Expiry_Date) : ''}</td></tr>`).join('');
-  const tk = tickets.length ? `<div class="card"><h3>${t('أسئلة حوّلها رفيق إليك (تنتظر ردك)', 'Questions Rafeeq referred to you (awaiting your reply)')}</h3><table><tr><th>${t('رقم التحويل', 'Referral')}</th><th>${t('السؤال (بعد الحجب)', 'Question (masked)')}</th><th>${t('السبب', 'Reason')}</th></tr>${tickets.map(t => `<tr><td>${esc(t.Ticket_ID)}</td><td>${esc(t.Masked_Question)}</td><td>${esc(t.Reason)}</td></tr>`).join('')}</table></div>` : '';
+  const tk = tickets.length ? `<div class="card"><h3>${t('أسئلة حوّلها رفيق إليك (تنتظر ردك)', 'Questions Rafeeq referred to you (awaiting your reply)')}</h3><table><tr><th>${t('رقم التحويل', 'Referral')}</th><th>${t('السؤال (بعد الحجب)', 'Question (masked)')}</th><th>${t('السبب', 'Reason')}</th><th>${t('ردك', 'Your reply')}</th></tr>${tickets.map(x => `<tr><td dir="ltr">${esc(x.Ticket_ID)}</td><td>${esc(x.Masked_Question)}</td><td>${esc(x.Reason)}</td><td><textarea class="tk-reply" data-tk="${esc(x.Ticket_ID)}" placeholder="${t('اكتب الرد بالقانون والمادة', 'Write the reply with law and article')}"></textarea><button class="btn tk-send" data-tk="${esc(x.Ticket_ID)}">${t('إرسال الرد وإغلاق', 'Send reply and close')}</button><div class="small tk-msg"></div></td></tr>`).join('')}</table></div>` : '';
   const rw = q.split(/\s+/).filter(x => x.length > 1);
   const refs = REF_LIST.filter(r => !q || rw.some(x => [r.id, r.title, r.topic, r.note].join(' ').includes(x)));
   const rf = refs.length ? `<div class="card"><h3>${t('مراجع للعلم (غير متحقق منها)', 'Reference items (unverified)')}</h3><p class="small muted">${t('وصلتنا صوراً أو أخباراً. لا تدخل في إجابات رفيق ولا في الحساب حتى نقرأ نصها الرسمي.', 'Received as images or news. Not used in answers or calculations until the official text is read.')}</p><table><tr><th>${t('الرقم', 'ID')}</th><th>${t('المرجع', 'Reference')}</th><th>${t('ملاحظة', 'Note')}</th></tr>${refs.map(r => `<tr><td><b>${esc(r.id)}</b><br>${statusPill(r.status)}</td><td><b>${esc(r.title)}</b><br><span class="small muted">${esc(r.topic)}</span></td><td class="small">${esc(r.note)}</td></tr>`).join('')}</table></div>` : '';
@@ -1126,11 +1155,18 @@ function smartSearch(list, q) {
 /* ===== لوحة المصلحة ===== */
 function barList(obj) { const max = Math.max(1, ...Object.values(obj || {})); return Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="margin:6px 0"><div class="small">${esc(k)} — ${v}</div><div class="bar-h" style="width:${Math.round(v * 100 / max)}%"></div></div>`).join('') || '<span class="muted">لا بيانات كافية.</span>'; }
 $('#loadStats').onclick = async () => {
-  try { const r = await api({ action: 'stats' }); $('#minOut').innerHTML = `<div>إجمالي الطلبات: <b>${r.total}</b> — نسبة التحويل: <b>${r.escalationRatePct ?? '—'}%</b> — متوسط الزمن: <b>${r.avgLatencyMs ?? '—'} مللي ثانية</b> — أفادني: <b>${r.helpfulPct ?? '—'}%</b></div><h3 style="margin-top:12px">حسب النية</h3>${barList(r.byIntent)}<h3>القواعد الأكثر طلباً</h3>${barList(r.byRule)}<p class="small muted">${esc(r.note)}</p>`; }
+  try {
+    const r = await api({ action: 'stats' });
+    if (r.error === 'AUTH_REQUIRED') { showLogin('#minLogin', r.authMode, 'leader', () => $('#loadStats').click()); $('#minOut').textContent = t('سجّل الدخول لعرض المؤشرات.', 'Sign in to view the indicators.'); return; }
+    $('#minLogin').innerHTML = '';
+    $('#minOut').innerHTML = `<div>${t('إجمالي الطلبات', 'Total requests')}: <b>${r.total}</b> — ${t('نسبة التحويل', 'Referral rate')}: <b>${r.escalationRatePct ?? '—'}%</b> — ${t('متوسط الزمن', 'Average time')}: <b>${r.avgLatencyMs ?? '—'} ${t('مللي ثانية', 'ms')}</b> — ${t('أفادني', 'Helpful')}: <b>${r.helpfulPct ?? '—'}%</b></div><h3 style="margin-top:12px">${t('حسب النية', 'By intent')}</h3>${barList(r.byIntent)}<h3>${t('القواعد الأكثر طلباً', 'Most requested rules')}</h3>${barList(r.byRule)}<h3>${t('حسب المحافظة', 'By governorate')}</h3>${barList(r.byGovernorate)}<h3>${t('حسب المأمورية', 'By tax office')}</h3><div class="row v27" style="margin:0 0 8px"><select id="minOffGov"><option value="">${t('كل المحافظات', 'All governorates')}</option>${GOVS.map(g => `<option>${esc(g)}</option>`).join('')}</select></div><div id="minOffList"></div>${r.lookerUrl ? `<p><a class="btn" href="${esc(r.lookerUrl)}" target="_blank" rel="noopener">${t('افتح لوحة Looker Studio', 'Open the Looker Studio dashboard')}</a></p>` : ''}<p class="small muted">${esc(r.note)}</p>`;
+    const drawOff = () => { const g = $('#minOffGov').value; const o = {}; Object.entries(r.byOffice || {}).forEach(([k, v]) => { if (!g || k.startsWith(g + ' — ')) o[k] = v; }); $('#minOffList').innerHTML = barList(o); };
+    $('#minOffGov').onchange = drawOff; drawOff();
+  }
   catch (e) { $('#minOut').textContent = t('الخادم غير متصل.', 'The server is offline.'); }
 };
 $('#loadRadar').onclick = async () => {
-  try { const r = await api({ action: 'radar' }); $('#minOut').innerHTML = `<h3>رادار الغموض</h3>${barList(r.clusters)}<p class="small muted">${esc(r.note)}</p>`; }
+  try { const r = await api({ action: 'radar' }); if (r.error === 'AUTH_REQUIRED') { showLogin('#minLogin', r.authMode, 'leader', () => $('#loadRadar').click()); $('#minOut').textContent = t('سجّل الدخول لعرض الرادار.', 'Sign in to view the radar.'); return; } $('#minOut').innerHTML = `<h3>رادار الغموض</h3>${barList(r.clusters)}<p class="small muted">${esc(r.note)}</p>`; }
   catch (e) { $('#minOut').textContent = t('الخادم غير متصل.', 'The server is offline.'); }
 };
 /* محاكي السياسة: توزيع افتراضي ثابت (أرقام تجريبية موسومة) */
@@ -1252,7 +1288,89 @@ $('#askImg').onchange = e => {
 
 /* ===== 5 ديسمبر: تبديل الواجهة بين العربية والإنجليزية ===== */
 document.querySelectorAll('.ex-q').forEach(b => b.addEventListener('click', () => { const t = document.getElementById('askText'); t.value = b.textContent; document.getElementById('askBtn').click(); }));
+/* ===== 2.7: المحافظة، متابعة التحويل، دخول الموظف والقيادة، رد الموظف ===== */
+const GOVS = ['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الشرقية', 'الدقهلية', 'الغربية', 'المنوفية', 'البحيرة', 'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'الفيوم', 'بني سويف', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر', 'الوادي الجديد', 'مطروح', 'شمال سيناء', 'جنوب سيناء'];
+// المأموريات كما في صفحة المصلحة الرسمية (eta.gov.eg/ar/taxation-districts، نُسخت 10-12-2026، 323 مأمورية)
+const TAX_OFFICES = {"القاهرة":["15 مايو (مدمج)","الازبكيه (مدمج)","البساتين (مدمج)","الجماليه (مدمج)","الخليفه (مدمج)","الدرب الاحمر (مدمج)","الذهب (مدمج)","الزاويه الحمراء (مدمج)","الزيتون اول (مدمج)","الزيتون ثان (مدمج)","الساحل اول (مدمج)","الساحل ثان (مدمج)","السيده زينب (مدمج)","الظاهر (مدمج)","المرج (مدمج)","المطريه (مدمج)","المعادي (مدمج)","المنيل (مدمج)","المهن الحرة أول و ثان (مدمج)","المهن الحرة ثالث و رابع (مدمج)","الموسكي (مدمج)","النزهه (مدمج)","الوايلي (مدمج)","باب الشعريه (مدمج)","بدر (مدمج)","بولاق (مدمج)","حدائق القبه (مدمج)","حلوان (مدمج)","دار السلام (مدمج)","رئاسة مصلحة الضرائب المصرية بالعاصمة الادارية","روض الفرج (مدمج)","شبرا (مدمج)","عابدين (مدمج)","عين شمس (مدمج)","قصر النيل (مدمج)","مدينة نصر أول (مدمج)","مدينة نصر ثالث (مدمج)","مدينة نصر ثان (مدمج)","مدينه السلام (مدمج)","مركز كبار و متوسطي الممولين أول","مصرالجديده اول (مدمج)","مصرالجديده ثان (مدمج)","مصرالقديمه (مدمج)"],"الجيزة":["6 أكتوبر (مدمج)","ابو رواش (مدمج)","البدرشين (مدمج)","الجيزه أول (مدمج)","الجيزه ثان (مدمج)","الحوامدية (مدمج)","الدقى (ق.م)","الدقي (مدمج)","الصف (مدمج)","العجوزة و المهندسين (مدمج)","العمرانيه (مدمج)","العياط (مدمج)","المهندسين (ق.م)","الهرم (مدمج)","امبابه اول (مدمج)","امبابه ثان (مدمج)","بولاق الدكرور (مدمج)","فيصل (مدمج)","مركز كبار الممولين ثان"],"الإسكندرية":["التحصيل تحت حساب الضريبة لمنطقة ضرائب الإسكندرية","التفتيش على المصالح الحكومية بالإسكندرية","الجمرك والمينا","الدخيلة (ق.م)","الدخيله","الرمل (ق.م)","العامرية (ق.م)","العامريه","العطارين (ق.م)","العلمين","اللبان","المنتزه اول","المنتزه ثالث","المنتزه ثان","المنتزه (ق.م)","المنشيه","المنشيه (ق.م)","برج العرب","برج العرب (ق.م)","رمل اول","رمل ثان","سيدي جابر","سيدي جابر (ق.م)","شرق اول","شرق ثان","عطارين اول","عطارين ثان","كرموز","كرموز (ق.م)","مأمورية الجمرك (ق.م)","محرم بك اول","محرم بك ثان","محرم بك (ق.م)","مركز كبار ومتوسطى الممولين وجه بحري","مينا البصل"],"القليوبية":["الخانكه","العبور","القناطر الخيرية","بنها اول","بنها ثان","شبرا الخيمه اول","شبرا الخيمه ثان","شبين القناطر","طوخ","قليوب","كفر شكر"],"الشرقية":["ابو حماد","ابو كبير","الحسينية","الزقازيق اول","الزقازيق ثالث","الزقازيق ثان","الزقازيق (ق.م)","الصالحية الجديدة","الصالحية الجديدة (ق.م)","العاشر من رمضان","العاشر من رمضان اول (ق.م)","العاشر من رمضان ثان","العاشر من رمضان ثان (ق.م)","اولاد صقر","بلبيس","بلبيس (ق.م)","ديرب نجم","فاقوس","كفرصقر","منيا القمح"],"الدقهلية":["اجا","السنبلاوين","السنبلاوين (ق.م)","المنزله","المنصوره اول","المنصوره ثالث","المنصوره ثان","المنصوره (ق.م)","بلقاس","دكرنس","دكرنس (ق.م)","شربين","طلخا","مكتب بلقاس (ق.م)","ميت غمر اول","ميت غمر ثان","ميت غمر (ق.م)"],"الغربية":["السنطة","المحله الكبري اول","المحله الكبري ثان","المحله الكبرى (ق.م)","المحله ثالث","بسيون","زفتي","سمنود","طنطا اول","طنطا ثالث","طنطا ثاني","طنطا رابع","طنطا (ق.م)","كفر الزيات (ق.م)","كفرالزيات"],"المنوفية":["اشمون","الباجور","السادات","الشهداء","بركه السبع","تلا","شبين الكوم اول","شبين الكوم ثان","شبين الكوم (ق.م)","قويسنا","قويسنا (ق.م)","مدينة السادات (ق.م)","مكتب الباجور (ق.م)","منوف"],"البحيرة":["ابو المطامير","الدلنجات","المحموديه","النوبارية","ايتاي البارود","دمنهور اول","دمنهور ثالث","دمنهور ثان","دمنهور (ق.م)","رشيد","رشيد (ق.م)","كفر الدوار أول","كفر الدوار ثانى","كوم حماده","مكتب النوبارية (ق.م)","مكتب كوم حمادة (ق.م)"],"كفر الشيخ":["بلطيم","بيلا","دسوق اول","دسوق ثاني","سيدي سالم","فوه","كفر الشيخ (ق.م)","كفرالشيخ اول","كفرالشيخ ثان","مكتب دسوق (ق.م)"],"دمياط":["دمياط اول","دمياط ثالث","دمياط ثان","دمياط (ق.م)","فارسكور","كفرسعد"],"بورسعيد":["المركز المدمج بورسعيد","بورسعيد اول","بورسعيد ثالث","بورسعيد ثان","بورسعيد (ق.م)"],"الإسماعيلية":["الاسماعيليه اول","الاسماعيليه ثالث","الاسماعيليه ثان","الاسماعيليه (ق.م)","التل الكبير","المركز المدمج بالاسماعيلية","مكتب الاستثمار بالعاشر من رمضان"],"السويس":["السويس اول","السويس ثالث","السويس ثان","السويس (ق.م)","شرق التفريعة","شرق التفريعة (ق.م)","منافذ السويس (ق.م)"],"الفيوم":["ابشواي","اطسا","الفيوم اول","الفيوم ثالث","الفيوم ثان","الفيوم (ق.م)","سنورس","طاميه","مكتب أبشواى (ق.م)"],"بني سويف":["الفشن","الواسطي","ببا","بني سويف اول","بني سويف ثالث","بني سويف ثان","بني سويف (ق.م)","مكتب الفشن (ق.م)","مكتب الواسطى (ق.م)","مكتب ببا (ق.م)"],"المنيا":["ابوقرقاص","المنيا اول","المنيا ثان","المنيا (ق.م)","بني مزار","دير مواس","سمالوط","مطاي","مغاغه","مكتب أبو قرقاص (ق.م)","مكتب بني مزار (ق.م)","مكتب مغاغة (ق.م)","ملوي","ملوي (ق.م)"],"أسيوط":["أسيوط (ق.م)","ابنوب","ابوتيج","اسيوط اول","اسيوط ثالث","اسيوط ثان","القوصيه","ديروط","مكتب ابنوب (ق.م)","مكتب منفلوط (ق.م)","منفلوط"],"سوهاج":["أخميم (ق.م)","اخميم و ساقلته","البلينا","المنشأة","جرجا","جرجا (ق.م)","سوهاج اول","سوهاج ثان","سوهاج (ق.م)","طما","طهطا","طهطا (ق.م)","مكتب طما (ق.م)"],"قنا":["دشنا","فرشوط","قنا","قنا (ق.م)","نجع حمادي اول","نجع حمادي ثان","نجع حمادي (ق.م)"],"الأقصر":["ارمنت","اسنا","اسنا (ق.م)","الاقصر","الاقصر (ق.م)","قوص","مكتب ارمنت (ق.م)"],"أسوان":["ادفو","اسوان اول","اسوان ثان","اسوان (ق.م)","السباعية","كوم امبو","مكتب كوم امبو (ق.م)","نصر النوبة"],"البحر الأحمر":["الغردقة (ق.م)","الغردقه","القصير","راس غارب","سفاجا","سفاجا (ق.م)","مأمورية راس غارب (ق.م)","مركز كبار ومتوسطى الممولين وجه قبلي"],"الوادي الجديد":["الوادي الجديد","الوادي الجديد (ق.م)"],"مطروح":["مرسى مطروح (ق.م)","مطروح"],"شمال سيناء":["الشيخ زويد","العريش","بئر العبد","جنوب سيناء","شمال سيناء","شمال سيناء (ق.م)"],"جنوب سيناء":["جنوب سيناء (ق.م)"]};
+(function initGov() {
+  const sel = $('#govSel'), os = $('#offSel'); if (!sel) return;
+  GOVS.forEach(g => { const o = document.createElement('option'); o.value = g; o.textContent = g; sel.appendChild(o); });
+  const fillOffices = () => {
+    const list = TAX_OFFICES[sel.value] || [];
+    os.length = 1; list.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; os.appendChild(o); });
+    $('#offWrap').classList.toggle('hidden', !list.length);
+    os.value = list.includes(safeGet('rafeeq_office')) ? safeGet('rafeeq_office') : '';
+  };
+  sel.value = safeGet('rafeeq_gov') || '';
+  fillOffices();
+  sel.onchange = () => { safeSet('rafeeq_gov', sel.value); safeSet('rafeeq_office', ''); fillOffices(); };
+  os.onchange = () => safeSet('rafeeq_office', os.value);
+})();
+function staffAuth() { try { const v = sessionStorage.getItem('rafeeq_staff'); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function setStaffAuth(a) { try { a ? sessionStorage.setItem('rafeeq_staff', JSON.stringify(a)) : sessionStorage.removeItem('rafeeq_staff'); } catch (e) {} }
+/** بطاقة الدخول: رمز دخول أو زر Google بحسب إعداد الخادم. الرمز يُحفظ في هذه الجلسة فقط ويُمسح بإغلاق المتصفح. */
+function showLogin(sel, mode, need, after) {
+  const box = $(sel); if (!box) return;
+  hideDemoNotes(mode);
+  const who = need === 'leader' ? t('قيادة المصلحة', 'Authority leadership') : t('موظف المصلحة', 'Authority officer');
+  if (mode === 'google') {
+    box.innerHTML = `<div class="card login-card v27"><b>${t('تسجيل دخول', 'Sign in')}: ${who}</b><div id="${sel.slice(1)}G" style="display:flex;justify-content:center;margin-top:10px"></div><div class="small muted lg-msg"></div></div>`;
+    api({ action: 'whoami' }).then(w => {
+      const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+      s.onload = () => {
+        google.accounts.id.initialize({ client_id: w.googleClientId, callback: res => { setStaffAuth({ idToken: res.credential }); after(); } });
+        google.accounts.id.renderButton(document.getElementById(sel.slice(1) + 'G'), { theme: 'outline', size: 'large', text: 'signin_with', locale: LANG === 'en' ? 'en' : 'ar' });
+      };
+      document.head.appendChild(s);
+    }).catch(() => {});
+    return;
+  }
+  box.innerHTML = `<div class="card login-card v27"><b>${t('تسجيل دخول', 'Sign in')}: ${who}</b><div class="row" style="margin-top:10px"><input type="password" class="lg-code" placeholder="${t('رمز الدخول', 'Access code')}" autocomplete="off"><button class="btn lg-btn">${t('دخول', 'Sign in')}</button></div><div class="small muted lg-msg"></div></div>`;
+  const go = async () => {
+    setStaffAuth({ code: box.querySelector('.lg-code').value.trim() });
+    const w = await api({ action: 'whoami' }).catch(() => ({}));
+    const okRole = w.role === 'leader' || (need === 'officer' && w.role === 'officer');
+    if (!okRole) { setStaffAuth(null); box.querySelector('.lg-msg').textContent = t('الرمز غير صحيح أو لا يسمح بهذه الصفحة.', 'Wrong code, or it does not open this page.'); return; }
+    box.innerHTML = ''; after();
+  };
+  box.querySelector('.lg-btn').onclick = go;
+  box.querySelector('.lg-code').onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+// إخفاء ملاحظة «نسخة تجريبية بلا دخول» عندما يفعّل الخادم الدخول
+function hideDemoNotes(mode) { if (mode && mode !== 'off') document.querySelectorAll('#v-officer .demo-note, #v-ministry .demo-note').forEach(n => n.classList.add('hidden')); }
+// رد الموظف على السؤال المحوّل
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.tk-send'); if (!b) return;
+  const id = b.dataset.tk, ta = document.querySelector(`.tk-reply[data-tk="${CSS.escape(id)}"]`), msg = b.parentElement.querySelector('.tk-msg');
+  const reply = maskPII(ta.value).text.trim();
+  if (!reply) { msg.textContent = t('اكتب الرد أولاً.', 'Write the reply first.'); return; }
+  b.disabled = true;
+  try {
+    const r = await api({ action: 'ticket_reply', ticketId: id, reply: reply });
+    if (r.error === 'AUTH_REQUIRED') { showLogin('#offLogin', r.authMode, 'officer', () => b.click()); b.disabled = false; return; }
+    msg.textContent = r.ok ? t('أُرسل الرد وأُغلق السؤال. يراه الممول برقم التحويل.', 'Reply sent and closed. The taxpayer sees it with the referral number.') : (r.message || r.error);
+  } catch (err) { msg.textContent = t('الخادم غير متصل.', 'The server is offline.'); b.disabled = false; }
+});
+// الممول يتابع سؤاله المحوّل برقم التحويل وحده
+async function followTicket() {
+  const id = toLatin($('#tkQ').value).trim().toUpperCase(), out = $('#tkOut');
+  if (!id) return;
+  try {
+    const r = await api({ action: 'ticket_status', ticketId: id });
+    out.innerHTML = !r.ok ? `<div class="note">${esc(r.message || r.error)}</div>` : `<div class="card ${r.reply ? 'acc-green' : 'acc-orange'}"><span class="pill ${r.reply ? 'ok' : 'warn'}">${esc(r.status === 'تم الرد' ? t('تم الرد', 'Answered') : t('قيد المراجعة', 'Under review'))}</span>${r.reply ? `<p class="q">${esc(r.reply)}</p>` : `<p class="small">${t('لم يرد الموظف بعد. ارجع لاحقاً بالرقم نفسه.', 'No reply yet. Come back later with the same number.')}</p>`}<p class="small muted">${esc(r.note)}</p></div>`;
+  } catch (e) { out.innerHTML = `<div class="note">${t('المتابعة تعمل بعد ربط الخادم.', 'Follow-up works once the server is connected.')}</div>`; }
+}
+$('#tkBtn').onclick = followTicket;
+$('#tkQ').onkeydown = e => { if (e.key === 'Enter') followTicket(); };
+
 const I18N = {
+"مأموريتك (اختياري)": "Your tax office (optional)",
+"لا أعرف أو لا أريد التحديد": "Don't know / prefer not to say",
+"دليل المأموريات وعناوينها على موقع المصلحة": "Tax offices and addresses on the Authority's website",
+"محافظتك (اختياري)": "Your governorate (optional)",
+"لا أريد التحديد": "Prefer not to say",
+"تابع سؤالك المحوّل لموظف": "Follow your question referred to an officer",
+"تابع": "Follow",
 "جرّب سؤالاً من هذه الأمثلة:": "Try one of these example questions:",
 "مبيعاتي 3 مليون ونص في السنة، أدفع كام؟": "My sales are 3.5 million a year. How much do I pay?",
 "إيه الأوراق اللي محتاجها عشان أنضم للنظام المبسط؟": "What papers do I need to join the simplified regime?",
@@ -1338,7 +1456,7 @@ const I18N = {
 "ما الذي يحدث لسؤالك؟": "What happens to your question?",
 "قبل الإرسال يحجب جهازك تلقائياً أي رقم قومي أو ضريبي أو هاتف أو بريد أو كلمة مرور، ثم يحجبها الخادم مرة ثانية قبل وصول النص للنموذج اللغوي.": "Before sending, your device automatically masks any national ID, tax number, phone, email or password; the server masks them again before the text reaches the language model.",
 "الحساب يتم بمحرك ثابت على جهازك أو على الخادم، والنموذج اللغوي لا يحسب.": "Calculations are done by a fixed engine on your device or on the server; the language model does not calculate.",
-"لا نحفظ نص سؤالك في السجل. السجل يحفظ فقط: الوقت، ونوع الطلب، وأرقام القواعد المستخدمة، ودرجة الثقة، وهل حُوّل لموظف.": "We do not keep your question text in the log. The log keeps only: time, request type, rule IDs used, confidence, and whether it was referred to an officer.",
+"لا نحفظ نص سؤالك في السجل. السجل يحفظ فقط: الوقت، ونوع الطلب، وأرقام القواعد المستخدمة، ودرجة الثقة، وهل حُوّل لموظف، والمحافظة والمأمورية إن اخترتهما.": "We do not keep your question text in the log. The log keeps only: time, request type, rule IDs used, confidence, whether it was referred to an officer, and your governorate and tax office if you chose them.",
 "إذا حُوّل سؤالك لموظف يُحفظ نصه بعد الحجب مع ملخص قصير بلا بيانات شخصية، ليرد عليك الموظف.": "If your question is referred to an officer, its masked text is kept with a short summary without personal data, so the officer can reply.",
 "الملفات والصور والصوت": "Files, photos and audio",
 "الملف النصي (txt أو docx أو pdf) يُقرأ على جهازك ولا يُرسل. نضع نصه في خانة السؤال لتراجعه وتحذف ما لا تريد قبل الإرسال.": "A text file (txt, docx or pdf) is read on your device and not sent. We put its text in the question box so you can review it and delete anything before sending.",
