@@ -253,6 +253,19 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .k-redirect{background:#EEF3F8}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #34465F;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* 2.8: بطاقات الإجابة المعتمدة (القفص المعرفي) */
+.verdict{display:inline-block;font-weight:800;font-size:1.6rem;line-height:1;padding:10px 22px;border-radius:14px;margin:6px 0 8px;color:#2B3A50}
+.v-yes{background:var(--p-green)}.v-no{background:var(--p-red)}.v-dep{background:var(--p-gold)}
+.mirror{font-size:.95rem;color:var(--muted);margin:4px 0 6px}.mirror b{color:var(--ink)}
+.linkbtn{background:none;border:0;color:var(--cyan);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 6px;min-height:36px}
+.card-lead{font-size:1.25rem;line-height:1.9;margin:6px 0}
+.card-step{background:var(--mist);border-radius:12px;padding:10px 14px;margin:8px 0}
+.card-step b{display:block;margin-bottom:2px}
+.opt-row{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.btn.opt{min-height:56px;font-size:1.1rem;font-weight:700;border-radius:14px;border:2px solid var(--p-cyan);background:var(--card);color:var(--ink);text-align:center;cursor:pointer;padding:10px 14px}
+.btn.opt:hover,.btn.opt:focus-visible{background:var(--cyanbg);outline:3px solid var(--p-gold);outline-offset:2px}
+.card-ver{font-size:.82rem;color:var(--muted);margin-top:8px}
+.alt-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -846,6 +859,7 @@ $('#offQ').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComp
 /* محادثة متعددة الأدوار (6 ديسمبر، ملاحظة أحمد): كل سؤال ورد يُضاف تحت ما قبله، وخانة الرد تبقى أسفل آخر رد.
    الخادم يجيب سؤالاً واحداً كل مرة، فإذا كان آخر رد لرفيق سؤالاً توضيحياً نرسل معه سياق آخر أدوار المحادثة. */
 let CHAT = [];
+let LASTQ = '';   // 2.8: آخر سؤال (محجوب) لإرساله مع «ليس هذا سؤالي» وبطاقات الإحالة
 function composerMode() {
   const reply = CHAT.length > 0;
   $('#askLbl').textContent = reply ? t('ردك على رفيق الممول', 'Your reply to Rafeeq') : t('سؤالك', 'Your question');
@@ -878,13 +892,17 @@ async function sendAsk(text) {
   foldHistory();
   addTurn(`<div class="msg me"><span class="who-l">${t('أنت', 'You')}</span>${esc(m.text)}</div>`, 'me');
   const question = withContext(m.text);
+  LASTQ = m.text;
   CHAT.push({ who: 'me', text: m.text });
   $('#askText').value = ''; composerMode();
   const bot = addTurn('<div class="card muted">' + t('جاري التفكير...', 'Thinking...') + '</div>', 'bot');
   try {
     const r = await api({ action: 'ask', question: question, lang: LANG });
     if (!r.ok) throw new Error(r.error);
-    if (r.kind === 'calc') {
+    if (r.kind === 'card' || r.kind === 'clarify' || r.kind === 'choose') {
+      bot.innerHTML = warn + cardTurnHtml(r);
+      CHAT.push({ who: 'bot', text: String(r.lead || r.question || r.answer || '') });
+    } else if (r.kind === 'calc') {
       bot.innerHTML = warn + `<div class="small muted">${t('فهمنا أن حجم أعمالك ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We understood your turnover as EGP ' + fmt(r.extracted.annualRevenue) + '.')}</div>` + calcCardHtml(r.result, r.rules, r.requestId);
       CHAT.push({ who: 'bot', text: t('حسبنا الضريبة التقديرية لحجم أعمال ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We estimated the tax for a turnover of EGP ' + fmt(r.extracted.annualRevenue) + '.') });
     } else {
@@ -912,7 +930,64 @@ async function sendAsk(text) {
   }
 }
 $('#askBtn').onclick = () => sendAsk($('#askText').value);
-$('#askOut').addEventListener('click', e => { const b = e.target.closest('.fu'); if (b) sendAsk(b.textContent); });
+$('#askOut').addEventListener('click', e => {
+  const c = e.target.closest('[data-card]'); if (c) { openCard(c.dataset.card, c.textContent.trim()); return; }
+  const n = e.target.closest('.notmine'); if (n) { escalateMine(n.dataset.rej || ''); return; }
+  const b = e.target.closest('.fu'); if (b) sendAsk(b.textContent);
+});
+/* ===== 2.8: بطاقات الإجابة المعتمدة =====
+   النص المعروض هو نص البطاقة كما كُتب وراجعه المحاسب؛ النموذج اختار رقم البطاقة فقط. */
+function verdictHtml(v) {
+  const m = { 'نعم': ['v-yes', t('نعم', 'Yes')], 'لا': ['v-no', t('لا', 'No')], 'يعتمد': ['v-dep', t('يعتمد على حالتك', 'It depends')] }[v];
+  return m ? `<div class="verdict ${m[0]}">${m[1]}</div>` : '';
+}
+function cardBtns(list, cls) { return (list || []).map(o => `<button class="btn ${cls}" data-card="${esc(o.cardId)}">${esc(o.label)}</button>`).join(''); }
+function cardTurnHtml(r) {
+  if (r.kind === 'clarify') {
+    return `<div class="card k acc-cyan"><span class="pill">${t('سؤال لنفهم حالتك', 'A question to understand your case')}</span><p class="q card-lead">${esc(r.question)}</p><div class="opt-row">${cardBtns(r.options, 'opt')}</div><button class="linkbtn notmine" data-rej="${esc(r.cardId || '')}">${t('سؤالي مختلف، حوّله لموظف', 'My question is different, refer it to an officer')}</button></div>`;
+  }
+  if (r.kind === 'choose') {
+    return `<div class="card k acc-cyan"><span class="pill">${t('هل تقصد؟', 'Did you mean?')}</span><p class="q card-lead">${esc(r.question)}</p><div class="opt-row">${cardBtns(r.options, 'opt')}</div><button class="btn ghost notmine">${t('لا شيء من هذا، حوّل سؤالي لموظف', 'None of these, refer my question to an officer')}</button></div>`;
+  }
+  const head = r.cardKind === 'redirect' ? `<span class="pill warn">${t('خارج نطاق رفيق: توجيه', 'Outside Rafeeq\'s scope: guidance')}</span>` : r.referred ? `<span class="pill warn">${t('معلومة + تحويل لموظف', 'Information + referred to an officer')}</span>` : `<span class="pill ok">${t('إجابة مكتوبة مسبقاً من نص رسمي', 'Pre-written answer from an official text')}</span>`;
+  const rest = String(r.answer || '').replace(r.lead || '', '').replace(r.step || '', '').trim();
+  const ver = t('بطاقة ', 'Card ') + esc(r.cardId) + ' • ' + t('الإصدار ', 'version ') + esc(r.cardVersion || '') + ' • ' + (r.checker ? t('راجعها: ', 'Reviewed by: ') + esc(r.checker) : t('مسودة بانتظار مراجعة المحاسب', 'Draft awaiting accountant review'));
+  return `<div class="card k ${r.cardKind === 'redirect' ? 'k-redirect acc-navy' : r.referred ? 'k-escalate acc-orange' : 'k-legal acc-cyan'}">${head}
+    <div class="mirror">${t('فهمت أنك تسأل عن:', 'I understood you are asking about:')} <b>${esc(r.topic)}</b> <button class="linkbtn notmine" data-rej="${esc(r.cardId)}">${t('ليس هذا سؤالي', 'That is not my question')}</button></div>
+    ${verdictHtml(r.verdict)}<p class="q card-lead">${esc(r.lead)}</p>
+    ${r.step ? `<div class="card-step"><b>${t('ماذا تفعل الآن؟', 'What to do now?')}</b>${esc(r.step)}</div>` : ''}
+    ${rest ? `<div class="small muted">${esc(rest)}</div>` : ''}
+    ${r.referred && r.ticketId ? `<div class="small"><b>${t('رقم التحويل: ', 'Referral number: ')}${esc(r.ticketId)}</b> — ${t('تابع رد الموظف من الصفحة الرئيسية.', 'Follow the officer\'s reply from the home page.')}</div>` : ''}
+    ${refLine(r.rules)}${(r.rules || []).length ? `<details class="src-d"><summary>${t('اعرف أكثر: النص القانوني', 'Learn more: the legal text')}</summary>${stampHtml(r.rules)}${rulesHtml(r.rules)}</details>` : ''}
+    ${actionsHtml(r.answerFull || r.answer, r.requestId)}
+    ${(r.followUps || []).length ? '<div class="fu-h">' + t('أسئلة أخرى قد تهمك:', 'Other questions you may have:') + '</div><div class="row fu-row">' + cardBtns(r.followUps, 'ghost') + '</div>' : ''}
+    ${(r.alternatives || []).length ? '<div class="small muted">' + t('أو ربما تقصد:', 'Or perhaps you mean:') + '</div><div class="alt-row">' + cardBtns(r.alternatives, 'ghost') + '</div>' : ''}
+    <div class="card-ver">${ver}</div>${r.disclaimer ? `<div class="disc">${esc(r.disclaimer)}</div>` : ''}</div>`;
+}
+async function openCard(id, label) {
+  if (openCard.busy) return; openCard.busy = true;
+  foldHistory();
+  addTurn(`<div class="msg me"><span class="who-l">${t('أنت', 'You')}</span>${esc(label)}</div>`, 'me');
+  CHAT.push({ who: 'me', text: label });
+  const bot = addTurn('<div class="card muted">' + t('جاري التحميل...', 'Loading...') + '</div>', 'bot');
+  try {
+    const r = await api({ action: 'card', cardId: id, lang: LANG, question: LASTQ });
+    if (!r.ok) throw new Error(r.error);
+    bot.innerHTML = cardTurnHtml(r);
+    CHAT.push({ who: 'bot', text: String(r.lead || r.question || '') });
+  } catch (e) { bot.innerHTML = '<div class="card">' + t('تعذّر الاتصال. حاول مرة أخرى.', 'Connection failed. Try again.') + '</div>'; }
+  finally { openCard.busy = false; $('#askComposer').scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+}
+async function escalateMine(rejected) {
+  if (!LASTQ) { $('#askText').focus(); return; }
+  const bot = addTurn('<div class="card muted">' + t('جاري التحويل...', 'Referring...') + '</div>', 'bot');
+  try {
+    const r = await api({ action: 'escalate', question: LASTQ, rejected: rejected, lang: LANG });
+    if (!r.ok) throw new Error(r.error);
+    bot.innerHTML = `<div class="card k k-escalate acc-orange"><span class="pill warn">${t('تحويل لموظف', 'Referred to an officer')}</span><p class="q">${esc(r.answer)}</p><div class="small muted">${t('احتفظ برقم التحويل، وتابع رد الموظف من الصفحة الرئيسية في خانة «تابع سؤالك المحوّل لموظف».', 'Keep the referral number and follow the officer\'s reply from the home page.')}</div></div>`;
+    CHAT.push({ who: 'bot', text: String(r.answer || '') });
+  } catch (e) { bot.innerHTML = '<div class="card">' + t('تعذّر التحويل الآن. حاول مرة أخرى.', 'Could not refer now. Try again.') + '</div>'; }
+}
 $('#askNew').onclick = () => { CHAT = []; if ($('#askHist')) $('#askHist').remove(); $('#askOut').innerHTML = ''; $('#askText').value = ''; composerMode(); $('#askText').focus(); };
 /* الصوت: Web Speech API (يعمل غالباً في Chrome) */
 (function () {
