@@ -270,6 +270,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .btn.opt:hover,.btn.opt:focus-visible{background:var(--cyanbg);outline:3px solid var(--p-gold);outline-offset:2px}
 .card-ver{font-size:.82rem;color:var(--muted);margin-top:8px}
 .alt-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+
+/* 2.10: لوحة المؤشرات */
+.tab-dash{background:linear-gradient(135deg,#B3DECB,#A9CFE8)}
+#dashBox{text-align:center}
+.dash-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.dash-ctl select,.dash-ctl button{font-size:16px;padding:6px 10px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:#34465F;min-height:40px}
+.dash-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.dash-kpi .k{background:#fff;border:1px solid #E6E2DA;border-radius:10px;padding:10px}
+.dash-kpi .k small{display:block;color:#5F6E84;font-size:14px;min-height:38px}
+.dash-kpi .k b{display:block;font-size:28px;color:#34465F}
+.dash-kpi .k em{font-style:normal;font-size:13px}
+.dash-kpi .up-good,.dash-kpi .down-good{color:#2E6B3F}.dash-kpi .up-bad,.dash-kpi .down-bad{color:#8E2F2F}.dash-kpi .flat{color:#5F6E84}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+.dash-card{background:#fff;border:1px solid #E6E2DA;border-radius:10px;padding:12px;text-align:center}
+.dash-card h3{margin:0 0 8px;font-size:18px}
+.dash-card svg{max-width:100%;height:auto;direction:ltr}
+.dash-lg{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:14px}
+.dash-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:middle}
+.dash-t{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+.dash-t th{background:#34465F;color:#fff;padding:6px;font-weight:700;text-align:center}
+.dash-t td{padding:5px 6px;border-bottom:1px solid #EEE;text-align:center}
+.dash-t tr:nth-child(even) td{background:#FAF8F4}
+.dash-mb{display:inline-block;width:46px;height:8px;background:#EEF3F8;border-radius:4px;margin-inline-start:6px;vertical-align:middle;overflow:hidden}
+.dash-mb span{display:block;height:8px;border-radius:4px}
+.dash-src{font-size:13px;color:#5F6E84;margin-top:6px}
+.dash-card details{margin-top:6px;font-size:14px}
+.dash-gap li{margin:6px 0;list-style:none}
+.dash-gap button{font-size:14px;border:1px solid #A9CFE8;background:#DCEBF7;color:#2B5A7A;border-radius:6px;padding:3px 10px;margin-inline-start:6px;cursor:pointer}
+.dash-gap button[disabled]{background:#DDEFE0;color:#2E6B3F;border-color:#B3DECB;cursor:default}
+.dash-q{font-size:30px;font-weight:700;color:#34465F}
 </style>
 </head>
 <body>
@@ -433,7 +463,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   <h2>لوحة قيادة المصلحة</h2>
   <p class="notice demo-note">نسخة تجريبية: لا يوجد تسجيل دخول في النموذج الأولي، والدخول بحساب موظف المصلحة في المرحلة الثانية.</p>
   <div id="minLogin"></div>
-  <div class="tabs big-tabs"><button class="tab-stats" id="loadStats">الإحصاءات المجهولة</button><button class="tab-radar" id="loadRadar">رادار الغموض</button></div>
+  <div class="tabs big-tabs"><button class="tab-dash" id="loadDash">لوحة المؤشرات</button><button class="tab-stats" id="loadStats">الإحصاءات المجهولة</button><button class="tab-radar" id="loadRadar">رادار الغموض</button></div>
   <div id="minOut" class="card muted">تظهر هنا البيانات عند الاتصال بالخادم. تُخفى أي مجموعة أقل من 5.</div>
   <div class="card">
     <h3>محاكي أثر تعديل الشرائح</h3>
@@ -661,6 +691,7 @@ function go(v) {
   if (v === 'glossary') renderGlossary('');
   if (v === 'docs') renderDocList();
   if (v === 'faq') renderFaq();
+  if (v === 'ministry' && typeof loadDash === 'function') loadDash();   // 2.10: اللوحة تظهر مباشرة
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
@@ -1305,6 +1336,116 @@ $('#loadRadar').onclick = async () => {
   try { const r = await api({ action: 'radar' }); if (r.error === 'AUTH_REQUIRED') { showLogin('#minLogin', r.authMode, 'leader', () => $('#loadRadar').click()); $('#minOut').textContent = t('سجّل الدخول لعرض الرادار.', 'Sign in to view the radar.'); return; } $('#minOut').innerHTML = `<h3>رادار الغموض</h3>${barList(r.clusters)}<p class="small muted">${esc(r.note)}</p>`; }
   catch (e) { $('#minOut').textContent = t('الخادم غير متصل.', 'The server is offline.'); }
 };
+
+/* ===== 2.10: لوحة المؤشرات (أرقام مجمعة فقط) ===== */
+const DASH_COL = { card: '#257de0', escalated: '#f47230', calc: '#00b894', clarify: '#f2a600', refuse: '#ee7fac', redirect: '#008a17', docs: '#6a4ce2', other: '#8A94A6' };
+const DASH_EN = { 'إجابة من بطاقة معتمدة': 'Answer from approved card', 'حساب تقديري': 'Estimated calculation', '«هل تقصد؟» أو استيضاح': '"Did you mean?" or clarification', 'اعتذار عن طلب مخالف': 'Declined improper request', 'توجيه خارج النطاق': 'Out-of-scope redirect', 'تحويل لموظف': 'Referred to staff', 'فحص أوراق': 'Document check', 'إجابة بالنمط القديم': 'Legacy answer' };
+let DASH = { days: 30, gov: '', last: null, table: false };
+const fmtN = n => (n == null ? '—' : Number(n).toLocaleString('en-US'));
+function dashDelta(cur, prev, goodUp, unit) {
+  if (cur == null || prev == null) return `<em class="flat">${t('لا مقارنة (بيانات قليلة)', 'No comparison (too little data)')}</em>`;
+  const d = Math.round((cur - prev) * 10) / 10;
+  if (!d) return `<em class="flat">${t('دون تغيير عن الفترة السابقة', 'No change from previous period')}</em>`;
+  const up = d > 0, cls = up ? (goodUp ? 'up-good' : 'up-bad') : (goodUp ? 'down-bad' : 'down-good');
+  return `<em class="${cls}">${up ? '▲' : '▼'} <span dir="ltr">${Math.abs(d)}</span> ${unit} ${t('عن الفترة السابقة', 'vs previous period')}</em>`;
+}
+function dashKpiHtml(r) {
+  const c = r.kpis.current, p = r.kpis.previous, tk = r.kpis.tickets || {};
+  const pt = t('نقطة', 'pts'), sec = v => v == null ? null : Math.round(v / 100) / 10;
+  const tiles = [
+    [t('أُجيب آلياً من بطاقة أو حساب', 'Answered automatically'), c.autoPct == null ? '—' : c.autoPct + '%', dashDelta(c.autoPct, p.autoPct, true, pt)],
+    [t('نسبة التحويل لموظف', 'Referral rate'), c.escalationPct == null ? '—' : c.escalationPct + '%', dashDelta(c.escalationPct, p.escalationPct, false, pt)],
+    [t('الزمن الوسيط للرد', 'Median response time'), sec(c.medianLatencyMs) == null ? '—' : sec(c.medianLatencyMs) + t(' ث', ' s'), dashDelta(sec(c.medianLatencyMs), sec(p.medianLatencyMs), false, t('ث', 's'))],
+    [t('أفادني', 'Helpful'), c.helpfulPct == null ? '—' : c.helpfulPct + '%', dashDelta(c.helpfulPct, p.helpfulPct, true, pt)],
+    [t('رُد على المحوّل خلال 48 ساعة', 'Referrals answered within 48 h'), tk.repliedWithin48hPct == null ? '—' : tk.repliedWithin48hPct + '%', `<em class="flat">${t('مفتوحة الآن', 'Open now')}: <span dir="ltr">${fmtN(tk.open)}</span></em>`],
+    [t('أسئلة بلا بطاقة (فجوات)', 'Questions with no card (gaps)'), fmtN(r.kpis.gapsCurrent), dashDelta(r.kpis.gapsCurrent, r.kpis.gapsPrevious, false, '')]
+  ];
+  return `<div class="dash-kpi">${tiles.map(x => `<div class="k"><small>${x[0]}</small><b dir="ltr">${x[1]}</b>${x[2]}</div>`).join('')}</div>`;
+}
+function dashOutcomeHtml(r) {
+  const tot = r.outcomes.reduce((a, b) => a + b.n, 0);
+  if (!tot) return `<p class="muted">${t('لا طلبات في هذه الفترة.', 'No requests in this period.')}</p>`;
+  const W = 600; let x = 0, segs = '';
+  r.outcomes.forEach(o => { const w = W * o.n / tot; const lab = LANG === 'en' ? (DASH_EN[o.label] || o.label) : o.label;
+    segs += `<rect x="${(W - x - w + 1).toFixed(1)}" y="0" width="${Math.max(w - 2, 1).toFixed(1)}" height="36" rx="4" fill="${DASH_COL[o.key] || '#8A94A6'}"><title>${esc(lab)}: ${o.n} (${Math.round(o.n * 100 / tot)}%)</title></rect>`; x += w; });
+  const lg = r.outcomes.map(o => `<li><i style="background:${DASH_COL[o.key] || '#8A94A6'}"></i>${esc(LANG === 'en' ? (DASH_EN[o.label] || o.label) : o.label)} <b dir="ltr">${o.n}</b> <span dir="ltr">(${Math.round(o.n * 100 / tot)}%)</span></li>`).join('');
+  const tb = `<table class="dash-t"><tr><th>${t('النتيجة', 'Outcome')}</th><th>${t('العدد', 'Count')}</th><th>%</th></tr>${r.outcomes.map(o => `<tr><td>${esc(LANG === 'en' ? (DASH_EN[o.label] || o.label) : o.label)}</td><td dir="ltr">${o.n}</td><td dir="ltr">${Math.round(o.n * 100 / tot)}%</td></tr>`).join('')}</table>`;
+  return `<svg viewBox="0 0 ${W} 36" role="img" aria-label="${t('توزيع نتائج الأسئلة', 'Question outcomes')}">${segs}</svg><ul class="dash-lg">${lg}</ul><details ${DASH.table ? 'open' : ''}><summary>${t('عرض كجدول', 'Show as table')}</summary>${tb}</details>`;
+}
+function dashLineHtml(r) {
+  const d = r.daily, n = d.length, W = 600, H = 170, mx = Math.max(5, ...d.map(x => x.n)) * 1.15;
+  const X = i => n > 1 ? i * W / (n - 1) : W / 2, Y = v => H - v / mx * H;
+  const step = mx > 40 ? Math.ceil(mx / 4 / 10) * 10 : Math.max(1, Math.ceil(mx / 4));
+  let grid = ''; for (let g = 0; g <= mx; g += step) grid += `<line x1="0" x2="${W}" y1="${Y(g).toFixed(1)}" y2="${Y(g).toFixed(1)}" stroke="#E6E2DA"/><text x="${W + 6}" y="${(Y(g) + 4).toFixed(1)}" font-size="12" fill="#5F6E84">${g}</text>`;
+  const pts = d.map((x, i) => `${X(i).toFixed(1)},${Y(x.n).toFixed(1)}`).join(' ');
+  const dots = d.map((x, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.n).toFixed(1)}" r="9" fill="transparent"><title>${x.day}: ${x.n}</title></circle>`).join('');
+  const last = d[n - 1];
+  const tb = `<table class="dash-t"><tr><th>${t('اليوم', 'Day')}</th><th>${t('الأسئلة', 'Questions')}</th></tr>${d.slice().reverse().map(x => `<tr><td dir="ltr">${x.day}</td><td dir="ltr">${x.n}</td></tr>`).join('')}</table>`;
+  return `<svg viewBox="-6 -8 ${W + 40} ${H + 30}" role="img" aria-label="${t('عدد الأسئلة يومياً', 'Questions per day')}">${grid}<polyline points="${pts}" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(n - 1).toFixed(1)}" cy="${Y(last.n).toFixed(1)}" r="4" fill="#257de0"/>${dots}<text x="0" y="${H + 20}" font-size="12" fill="#5F6E84">${d[0].day}</text><text x="${W}" y="${H + 20}" font-size="12" fill="#5F6E84" text-anchor="end">${last.day}</text></svg><details ${DASH.table ? 'open' : ''}><summary>${t('عرض كجدول', 'Show as table')}</summary>${tb}</details>`;
+}
+const dashBar = (v, c) => v == null ? '' : `<span class="dash-mb"><span style="width:${Math.min(100, v)}%;background:${c}"></span></span>`;
+function dashTopicsHtml(r) {
+  if (!r.topics.length) return `<p class="muted">${t('لا بيانات كافية.', 'Not enough data.')}</p>`;
+  return `<table class="dash-t"><tr><th>${t('الموضوع', 'Topic')}</th><th>${t('الأسئلة', 'Questions')}</th><th>${t('أُجيب آلياً', 'Automatic')}</th><th>${t('حُوّل لموظف', 'Referred')}</th><th>${t('أفادني', 'Helpful')}</th><th>${t('الزمن (ث)', 'Time (s)')}</th></tr>${r.topics.map(x => `<tr><td>${esc(x.topic)}</td><td dir="ltr">${fmtN(x.n)}</td><td>${x.merged ? '—' : `<span dir="ltr">${x.autoPct ?? '—'}%</span>${dashBar(x.autoPct, '#257de0')}`}</td><td>${x.merged ? '—' : `<span dir="ltr">${x.escalationPct ?? '—'}%</span>${dashBar(x.escalationPct, '#f47230')}`}</td><td dir="ltr">${x.merged || x.helpfulPct == null ? '—' : x.helpfulPct + '%'}</td><td dir="ltr">${x.merged || x.medianLatencyMs == null ? '—' : Math.round(x.medianLatencyMs / 100) / 10}</td></tr>`).join('')}</table>`;
+}
+function dashHeat(p) { if (p == null) return '#F3F1EC'; return p < 10 ? '#DCEBF7' : p < 20 ? '#B9D7F0' : p < 35 ? '#8FBEE6' : '#5E9FD8'; }
+function dashGovHtml(r) {
+  if (!r.governorates.length) return `<p class="muted">${t('لا بيانات كافية.', 'Not enough data.')}</p>`;
+  return `<table class="dash-t"><tr><th>${t('المحافظة', 'Governorate')}</th><th>${t('الأسئلة', 'Questions')}</th><th>${t('نسبة التحويل', 'Referral rate')}</th></tr>${r.governorates.map(g => `<tr><td>${esc(g.gov)}</td><td dir="ltr">${fmtN(g.n)}</td><td dir="ltr" style="background:${dashHeat(g.merged ? null : g.escalationPct)}">${g.merged || g.escalationPct == null ? '—' : g.escalationPct + '%'}</td></tr>`).join('')}</table><p class="dash-src">${t('الأغمق = تحويل أكثر. المحافظات الأقل من', 'Darker = more referrals. Governorates under')} ${r.minGroup} ${t('تُدمج حمايةً للخصوصية.', 'are merged for privacy.')}</p>`;
+}
+function dashGapHtml(r) {
+  if (!r.gaps.length) return `<p class="muted">${t('لا مجموعات فجوات كافية للعرض (الحد الأدنى', 'No gap groups large enough to show (minimum')} ${r.minGroup}).</p>`;
+  return `<ol class="dash-gap" style="padding:0">${r.gaps.map((g, i) => `<li><b dir="ltr">${g.n}</b> ${esc(g.topic)} <button class="dash-prop" data-topic="${esc(g.topic)}" data-n="${g.n}" ${g.proposed ? 'disabled' : ''}>${g.proposed ? t('أُرسل للمحاسب', 'Sent to accountant') : t('اقترح بطاقة للمحاسب', 'Propose a card to the accountant')}</button></li>`).join('')}</ol><p class="dash-src">${t('مجمعة حسب أقرب بطاقة، بلا نص أي سؤال. لا يُنشر شيء قبل توقيع المحاسب.', 'Grouped by nearest card, with no question text. Nothing is published before the accountant signs.')}</p>`;
+}
+function dashQualityHtml(r) {
+  const q = r.quality; if (!q) return `<p class="muted">${t('لم يُشغَّل اختبار الأسئلة الذهبية بعد.', 'The golden test has not run yet.')}</p>`;
+  return `<div class="dash-kpi"><div class="k"><small>${t('نجاح الأسئلة الذهبية', 'Golden questions passed')}</small><b class="dash-q" dir="ltr">${q.passPct ?? '—'}%</b><em class="flat">${t('من', 'of')} <span dir="ltr">${q.total}</span></em></div><div class="k"><small>${t('نجاح أسئلة الفهم', 'Understanding questions passed')}</small><b class="dash-q" dir="ltr">${q.understandTotal ? (q.understandPassPct ?? '—') + '%' : '—'}</b><em class="flat">${t('من', 'of')} <span dir="ltr">${q.understandTotal}</span></em></div></div><p class="dash-src">${t('آخر تشغيل', 'Last run')}: <span dir="ltr">${esc(String(q.runAt).slice(0, 16).replace('T', ' '))}</span></p>`;
+}
+function dashCsv(r) {
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const L = [['section', 'key', 'value1', 'value2', 'value3', 'value4', 'value5'].join(',')];
+  const c = r.kpis.current, p = r.kpis.previous;
+  [['total', c.total, p.total], ['autoPct', c.autoPct, p.autoPct], ['escalationPct', c.escalationPct, p.escalationPct], ['medianLatencyMs', c.medianLatencyMs, p.medianLatencyMs], ['helpfulPct', c.helpfulPct, p.helpfulPct], ['gaps', r.kpis.gapsCurrent, r.kpis.gapsPrevious]].forEach(x => L.push(['kpi_current_previous', ...x].map(q).join(',')));
+  r.outcomes.forEach(o => L.push(['outcome', o.label, o.n].map(q).join(',')));
+  r.daily.forEach(d => L.push(['daily', d.day, d.n].map(q).join(',')));
+  r.topics.forEach(x => L.push(['topic', x.topic, x.n, x.autoPct, x.escalationPct, x.helpfulPct, x.medianLatencyMs].map(q).join(',')));
+  r.governorates.forEach(g => L.push(['governorate', g.gov, g.n, g.escalationPct].map(q).join(',')));
+  r.gaps.forEach(g => L.push(['gap', g.topic, g.n].map(q).join(',')));
+  const blob = new Blob(['﻿' + L.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rafeeq_dashboard_${r.days}d.csv`; document.body.appendChild(a); a.click(); a.remove();
+}
+function renderDash(r) {
+  const govOpts = `<option value="">${t('كل المحافظات', 'All governorates')}</option>` + GOVS.map(g => `<option ${g === DASH.gov ? 'selected' : ''}>${esc(g)}</option>`).join('');
+  $('#minOut').innerHTML = `<div id="dashBox">
+    <div class="dash-ctl"><label>${t('الفترة', 'Period')} <select id="dashDays">${[7, 30, 90].map(d => `<option value="${d}" ${d === r.days ? 'selected' : ''}>${t('آخر', 'Last')} ${d} ${t('يوماً', 'days')}</option>`).join('')}</select></label><label>${t('المحافظة', 'Governorate')} <select id="dashGov">${govOpts}</select></label><button id="dashTable">${DASH.table ? t('إخفاء الجداول', 'Hide tables') : t('عرض كجدول', 'Show as tables')}</button><button id="dashCsv">${t('تنزيل CSV', 'Download CSV')}</button>${r.lookerUrl ? `<a class="btn" href="${esc(r.lookerUrl)}" target="_blank" rel="noopener">${t('افتح لوحة Looker Studio', 'Open the Looker Studio dashboard')}</a>` : ''}</div>
+    <p class="small muted">${t('المقارنة بالفترة السابقة لها نفس الطول. إجمالي الأسئلة في الفترة', 'Compared with the previous period of the same length. Total questions in period')}: <b dir="ltr">${fmtN(r.kpis.current.total)}</b>${r.gov ? ' — ' + esc(r.gov) : ''}</p>
+    ${dashKpiHtml(r)}
+    <div class="dash-grid"><div class="dash-card"><h3>${t('ماذا حدث للأسئلة؟', 'What happened to the questions?')}</h3>${dashOutcomeHtml(r)}</div><div class="dash-card"><h3>${t('عدد الأسئلة يومياً', 'Questions per day')}</h3>${dashLineHtml(r)}</div></div>
+    <div class="dash-grid"><div class="dash-card"><h3>${t('حسب الموضوع', 'By topic')}</h3>${dashTopicsHtml(r)}</div><div class="dash-card"><h3>${t('حسب المحافظة: نسبة التحويل', 'By governorate: referral rate')}</h3>${dashGovHtml(r)}</div></div>
+    <div class="dash-grid"><div class="dash-card"><h3>${t('رادار الغموض: أكثر الأسئلة بلا بطاقة', 'Ambiguity radar: most common questions with no card')}</h3>${dashGapHtml(r)}</div><div class="dash-card"><h3>${t('جودة الفهم', 'Understanding quality')}</h3>${dashQualityHtml(r)}</div></div>
+    <p class="dash-src">${esc(r.note)}</p></div>`;
+  $('#dashDays').onchange = e => { DASH.days = Number(e.target.value); loadDash(); };
+  $('#dashGov').onchange = e => { DASH.gov = e.target.value; loadDash(); };
+  $('#dashTable').onclick = () => { DASH.table = !DASH.table; renderDash(r); };
+  $('#dashCsv').onclick = () => dashCsv(r);
+  document.querySelectorAll('.dash-prop').forEach(b => b.onclick = async () => {
+    if (b.disabled) return; b.disabled = true; b.textContent = t('جارٍ الإرسال...', 'Sending...');
+    try { const x = await api({ action: 'propose_card', topic: b.dataset.topic, count: Number(b.dataset.n) || 0 });
+      if (x && x.ok) { b.textContent = t('أُرسل للمحاسب', 'Sent to accountant'); (r.gaps.find(g => g.topic === b.dataset.topic) || {}).proposed = true; }
+      else { b.disabled = false; b.textContent = t('تعذر الإرسال، أعد المحاولة', 'Could not send, try again'); } }
+    catch (e) { b.disabled = false; b.textContent = t('تعذر الإرسال، أعد المحاولة', 'Could not send, try again'); }
+  });
+}
+async function loadDash() {
+  $('#minOut').innerHTML = `<p class="muted">${t('جارٍ تحميل المؤشرات...', 'Loading indicators...')}</p>`;
+  try {
+    const r = await api({ action: 'dashboard', days: DASH.days, gov: DASH.gov });
+    if (r.error === 'AUTH_REQUIRED') { showLogin('#minLogin', r.authMode, 'leader', () => loadDash()); $('#minOut').textContent = t('سجّل الدخول لعرض المؤشرات.', 'Sign in to view the indicators.'); return; }
+    if (!r.ok) throw new Error(r.error || 'ERR');
+    $('#minLogin').innerHTML = ''; DASH.last = r; renderDash(r);
+  } catch (e) { $('#minOut').textContent = t('الخادم غير متصل.', 'The server is offline.'); }
+}
+$('#loadDash').onclick = loadDash;
 /* محاكي السياسة: توزيع افتراضي ثابت (أرقام تجريبية موسومة) */
 const SIM_POP = (() => { const a = []; let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 1000; i++) { const u = rnd(); a.push(Math.round(u < .6 ? 50000 + rnd() * 450000 : u < .85 ? 500000 + rnd() * 1500000 : u < .93 ? 2000000 + rnd() * 1000000 : u < .98 ? 3000000 + rnd() * 7000000 : 10000000 + rnd() * 10000000)); } return a; })();
 $('#simBtn').onclick = () => {
@@ -1584,6 +1725,7 @@ const I18N = {
 "ابحث برقم القانون وسنته، أو المادة، أو تاريخ القانون، أو جملة": "Search by law number and year, article, law date, or a sentence",
 "بحث": "Search",
 "الإحصاءات المجهولة": "Anonymous statistics",
+"لوحة المؤشرات": "Indicators dashboard",
 "رادار الغموض": "Ambiguity radar",
 "محاكي أثر تعديل الشرائح": "Bracket change impact simulator",
 "أرقام تجريبية موسومة: توزيع افتراضي لعدد 1,000 مشروع، وليس بيانات المصلحة.": "Labelled synthetic numbers: an assumed distribution of 1,000 businesses, not Tax Authority data.",
