@@ -257,6 +257,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .verdict{display:inline-block;font-weight:800;font-size:1.6rem;line-height:1;padding:10px 22px;border-radius:14px;margin:6px 0 8px;color:#2B3A50}
 .v-yes{background:var(--p-green)}.v-no{background:var(--p-red)}.v-dep{background:var(--p-gold)}
 .mirror{font-size:.95rem;color:var(--muted);margin:4px 0 6px}.mirror b{color:var(--ink)}
+/* 2.9: «فهمتُ منك» قبل أي حساب، ونافذة «ليس هذا سؤالي» */
+.understood{background:var(--mist,#EEF3F8);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:.95rem}.understood ul{margin:4px 0 0;padding-inline-start:18px}.understood li{margin:2px 0}
+.nm-box{border:1px dashed var(--line,#cfd8e3);border-radius:10px;padding:8px 10px;margin:6px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.doc-step{border-top:1px solid var(--line,#e3e8ef);margin-top:14px;padding-top:12px}.doc-step h3{margin:0 0 6px;font-size:1.05rem}.file-pick{display:inline-flex;align-items:center;gap:8px;cursor:pointer}.file-pick input{position:absolute;opacity:0;width:1px;height:1px}.file-name{font-size:.9rem;color:var(--muted)}
 .linkbtn{background:none;border:0;color:var(--cyan);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 6px;min-height:36px}
 .card-lead{font-size:1.25rem;line-height:1.9;margin:6px 0}
 .card-step{background:var(--mist);border-radius:12px;padding:10px 14px;margin:8px 0}
@@ -290,9 +294,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   <h1>أهلاً بك في رفيق الممول</h1>
   <p class="lead">من أنت؟ اختر، وكل شيء بعد ذلك خطوة بخطوة.</p>
   <div class="doors">
-    <button class="door pub" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>ممول أو صاحب مشروع</b><span>احسب ضريبتك، واسأل بالكتابة أو بالصوت،<br>واعرف ما ينقص أوراقك ومواعيدك.</span><span class="go">ابدأ من هنا</span></button>
-    <button class="door staff" data-go="officer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><b>موظف المصلحة</b><span>بحث سريع بالقانون والمادة والنص أثناء المقابلة،<br>والأسئلة المحوّلة إليك من رفيق للرد عليها.</span><span class="go">دخول الموظف</span></button>
-    <button class="door lead-door" data-go="ministry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>قيادة المصلحة</b><span>مؤشرات مجمعة بلا أسماء، ورادار الغموض،<br>ومحاكي أثر تعديل الشرائح.</span><span class="go">دخول القيادة</span></button>
+    <button class="door pub" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>ممول أو صاحب مشروع</b><span>احسب ضريبتك، واسأل بالكتابة أو بالصوت،<br>واعرف ما ينقص أوراقك ومواعيدك.</span><span class="go">الدخول</span></button>
+    <button class="door staff" data-go="officer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><b>موظف المصلحة</b><span>بحث سريع بالقانون والمادة والنص أثناء المقابلة،<br>والأسئلة المحوّلة إليك من رفيق للرد عليها.</span><span class="go">الدخول</span></button>
+    <button class="door lead-door" data-go="ministry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>قيادة المصلحة</b><span>مؤشرات مجمعة بلا أسماء، ورادار الغموض،<br>ومحاكي أثر تعديل الشرائح.</span><span class="go">الدخول</span></button>
   </div>
   <p class="notice">في النموذج الأولي لا يوجد تسجيل دخول. في الإنتاج يدخل الموظف والقيادة عبر نظام دخول المصلحة.</p>
 </section>
@@ -364,14 +368,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="card">
     <p class="lead-s">قم بتحديد المربعات أدناه حسب المتوفر لديك، وسنخبرك بما ينقصك للانضمام للنظام المبسط، ومن أين تحصل عليه (قرار 420 لسنة 2025 م1 وم3).</p>
     <div id="docList" class="docgrid"></div>
-    <label for="docImg">صورة نموذج (اختياري، نموذج اصطناعي فقط)</label>
-    <input type="file" id="docImg" accept="image/*" capture="environment">
-    <div id="docPreview"></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="docCheck">ماذا ينقصني؟</button></div>
+  </div>
+  <div class="card doc-img">
+    <h3>اقرأ صورة نموذج (اختياري)</h3>
     <p class="small muted" id="docPrivacy">الصورة تبقى على جهازك ولا تُرسل إلا إذا ضغطت «اقرأ الصورة». لا نحفظها. استخدم نموذجاً اصطناعياً فقط، لا مستنداً حقيقياً.</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap">
-      <button class="btn" id="docCheck">ماذا ينقصني؟</button>
-      <button class="btn ghost" id="docRead" disabled>اقرأ الصورة</button>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+      <label class="btn ghost file-pick" for="docImg">١) اختر صورة<input type="file" id="docImg" accept="image/*"></label>
+      <button class="btn" id="docRead">٢) اقرأ الصورة</button>
+      <span class="file-name" id="docFileName">لم تختر صورة بعد.</span>
     </div>
+    <div id="docPreview"></div>
   </div>
   <div id="docOut"></div>
 </section>
@@ -646,6 +653,7 @@ function enRef(x) {
 const views = ['start', 'home', 'calc', 'ask', 'docs', 'dates', 'glossary', 'officer', 'ministry', 'limits', 'privacy', 'faq'];
 let curView = 'start';
 function go(v) {
+  if (curView === 'ask' && v !== 'ask' && typeof resetAsk === 'function') resetAsk();   // 2.9: لا تبقى إجابات قديمة بعد الخروج من «اسأل»
   curView = v;
   views.forEach(x => $('#v-' + x).classList.toggle('hidden', x !== v));
   if (v === 'calc') startWizard();
@@ -746,7 +754,8 @@ window.readAloud = function (b) {
   try { const u = new SpeechSynthesisUtterance(b.dataset.text); u.lang = /[\u0600-\u06FF]/.test(b.dataset.text) ? 'ar-EG' : 'en-US'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { b.textContent = t('القراءة غير مدعومة', 'Not supported'); }
 };
 window.fb = async function (id, val, b) {
-  try { await api({ action: 'feedback', requestId: id, helpful: val }); b.parentElement.innerHTML = '<span class="small muted">' + t('شكراً لتقييمك.', 'Thank you.') + '</span>'; } catch (e) {}
+  const box = b.parentElement; box.innerHTML = '<span class="small muted">' + t('شكراً لتقييمك.', 'Thank you.') + '</span>';   // 2.9: الشكر فوراً، والإرسال في الخلفية
+  api({ action: 'feedback', requestId: id, helpful: val }).catch(() => {});
 };
 
 /* نصوص المحرك بالإنجليزية (المحرك نفسه لا يُعدَّل؛ الترجمة في طبقة العرض فقط) */
@@ -899,11 +908,11 @@ async function sendAsk(text) {
   try {
     const r = await api({ action: 'ask', question: question, lang: LANG });
     if (!r.ok) throw new Error(r.error);
-    if (r.kind === 'card' || r.kind === 'clarify' || r.kind === 'choose') {
+    if (r.kind === 'card' || r.kind === 'clarify' || r.kind === 'choose' || r.kind === 'confirm' || r.kind === 'ask_amount') {
       bot.innerHTML = warn + cardTurnHtml(r);
       CHAT.push({ who: 'bot', text: String(r.lead || r.question || r.answer || '') });
     } else if (r.kind === 'calc') {
-      bot.innerHTML = warn + `<div class="small muted">${t('فهمنا أن حجم أعمالك ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We understood your turnover as EGP ' + fmt(r.extracted.annualRevenue) + '.')}</div>` + calcCardHtml(r.result, r.rules, r.requestId);
+      bot.innerHTML = warn + ((r.understood || []).length ? understoodHtml(r) : `<div class="small muted">${t('فهمنا أن حجم أعمالك ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We understood your turnover as EGP ' + fmt(r.extracted.annualRevenue) + '.')}</div>`) + calcCardHtml(r.result, r.rules, r.requestId);
       CHAT.push({ who: 'bot', text: t('حسبنا الضريبة التقديرية لحجم أعمال ' + fmt(r.extracted.annualRevenue) + ' جنيه.', 'We estimated the tax for a turnover of EGP ' + fmt(r.extracted.annualRevenue) + '.') });
     } else {
       const head = r.kind === 'redirect' ? `<span class="pill warn">${t('خارج نطاق رفيق: توجيه', 'Outside Rafeeq\'s scope: guidance')}</span>` : r.kind === 'escalated' ? `<span class="pill warn">${t('تحويل لموظف', 'Referred to an officer')}</span>` : r.kind === 'refuse' ? `<span class="pill bad">${t('مرفوض', 'Declined')}</span>` : `<span class="pill ok">${t('إجابة من نص رسمي', 'Answer from an official text')}</span>`;
@@ -932,8 +941,13 @@ async function sendAsk(text) {
 $('#askBtn').onclick = () => sendAsk($('#askText').value);
 $('#askOut').addEventListener('click', e => {
   const c = e.target.closest('[data-card]'); if (c) { openCard(c.dataset.card, c.textContent.trim()); return; }
-  const n = e.target.closest('.notmine'); if (n) { escalateMine(n.dataset.rej || ''); return; }
-  const b = e.target.closest('.fu'); if (b) sendAsk(b.textContent);
+  const n = e.target.closest('.notmine'); if (n) { notMine(n); return; }
+  const en = e.target.closest('.esc-now'); if (en) { escalateMine(en.dataset.rej || '', en); return; }
+  const rw = e.target.closest('.rewrite'); if (rw) { const ta = $('#askText'); ta.value = LASTQ; ta.focus(); ta.select(); return; }
+  const cb = e.target.closest('[data-calc]'); if (cb) { calcFromConfirm(Number(cb.dataset.calc), cb.dataset.ob === '1', cb); return; }
+  const ot = e.target.closest('[data-other]'); if (ot) { otherRegime(ot); return; }
+  const fx = e.target.closest('.fix-num'); if (fx) { askUser(t('اكتب حجم أعمالك في السنة (إجمالي المبيعات أو الإيرادات)، مثلاً: مبيعاتي 2 مليون.', 'Type your annual turnover (total sales or revenue), e.g. my sales are 2 million.')); return; }
+  const b = e.target.closest('.fu'); if (b) { const q = b.textContent.trim(); if (isQuestionToUser(q)) askUser(q); else sendAsk(q); }
 });
 /* ===== 2.8: بطاقات الإجابة المعتمدة =====
    النص المعروض هو نص البطاقة كما كُتب وراجعه المحاسب؛ النموذج اختار رقم البطاقة فقط. */
@@ -941,20 +955,28 @@ function verdictHtml(v) {
   const m = { 'نعم': ['v-yes', t('نعم', 'Yes')], 'لا': ['v-no', t('لا', 'No')], 'يعتمد': ['v-dep', t('يعتمد على حالتك', 'It depends')] }[v];
   return m ? `<div class="verdict ${m[0]}">${m[1]}</div>` : '';
 }
+function understoodHtml(r) { return (r.understood || []).length ? `<div class="understood"><b>${t('فهمتُ منك:', 'What I understood:')}</b><ul>${r.understood.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></div>` : ''; }
 function cardBtns(list, cls) { return (list || []).map(o => `<button class="btn ${cls}" data-card="${esc(o.cardId)}">${esc(o.label)}</button>`).join(''); }
 function cardTurnHtml(r) {
+  if (r.kind === 'confirm') {
+    const ob = (r.options || []).map(o => o.cardId ? `<button class="btn opt" data-card="${esc(o.cardId)}">${esc(o.label)}</button>` : o.other ? `<button class="btn opt" data-other="1">${esc(o.label)}</button>` : `<button class="btn opt" data-calc="${Number(o.calc) || 0}" data-ob="${o.overshootBefore ? 1 : 0}">${esc(o.label)}</button>`).join('');
+    return `<div class="card k acc-cyan"><span class="pill">${t('قبل الحساب', 'Before calculating')}</span>${understoodHtml(r)}<p class="q card-lead">${esc(r.question)}</p><div class="opt-row">${ob}</div><button class="linkbtn fix-num">${t('فهمتني غلط؟ اكتب حجم أعمالك السنوي من جديد', 'Did I get it wrong? Type your annual turnover again')}</button></div>`;
+  }
+  if (r.kind === 'ask_amount') {
+    return `<div class="card k acc-cyan"><span class="pill">${t('سؤال لنفهم حالتك', 'A question to understand your case')}</span>${understoodHtml(r)}<p class="q card-lead">${esc(r.question)}</p>${refLine(r.rules)}</div>`;
+  }
   if (r.kind === 'clarify') {
-    return `<div class="card k acc-cyan"><span class="pill">${t('سؤال لنفهم حالتك', 'A question to understand your case')}</span><p class="q card-lead">${esc(r.question)}</p><div class="opt-row">${cardBtns(r.options, 'opt')}</div><button class="linkbtn notmine" data-rej="${esc(r.cardId || '')}">${t('سؤالي مختلف، حوّله لموظف', 'My question is different, refer it to an officer')}</button></div>`;
+    return `<div class="card k acc-cyan"><span class="pill">${t('سؤال لنفهم حالتك', 'A question to understand your case')}</span><p class="q card-lead">${esc(r.question)}</p><div class="opt-row">${cardBtns(r.options, 'opt')}</div><button class="linkbtn notmine" data-rej="${esc(r.cardId || '')}">${t('سؤالي مختلف', 'My question is different')}</button></div>`;
   }
   if (r.kind === 'choose') {
-    return `<div class="card k acc-cyan"><span class="pill">${t('هل تقصد؟', 'Did you mean?')}</span><p class="q card-lead">${esc(r.question)}</p><div class="opt-row">${cardBtns(r.options, 'opt')}</div><button class="btn ghost notmine">${t('لا شيء من هذا، حوّل سؤالي لموظف', 'None of these, refer my question to an officer')}</button></div>`;
+    return `<div class="card k acc-cyan"><span class="pill">${t('هل تقصد؟', 'Did you mean?')}</span><p class="q card-lead">${esc(r.question)}</p><div class="opt-row">${cardBtns(r.options, 'opt')}</div><button class="btn ghost notmine">${t('لا شيء من هذا', 'None of these')}</button></div>`;
   }
   const head = r.cardKind === 'redirect' ? `<span class="pill warn">${t('خارج نطاق رفيق: توجيه', 'Outside Rafeeq\'s scope: guidance')}</span>` : r.referred ? `<span class="pill warn">${t('معلومة + تحويل لموظف', 'Information + referred to an officer')}</span>` : `<span class="pill ok">${t('إجابة مكتوبة مسبقاً من نص رسمي', 'Pre-written answer from an official text')}</span>`;
   const rest = String(r.answer || '').replace(r.lead || '', '').replace(r.step || '', '').trim();
   const ver = t('بطاقة ', 'Card ') + esc(r.cardId) + ' • ' + t('الإصدار ', 'version ') + esc(r.cardVersion || '') + ' • ' + (r.checker ? t('راجعها: ', 'Reviewed by: ') + esc(r.checker) : t('مسودة بانتظار مراجعة المحاسب', 'Draft awaiting accountant review'));
   return `<div class="card k ${r.cardKind === 'redirect' ? 'k-redirect acc-navy' : r.referred ? 'k-escalate acc-orange' : 'k-legal acc-cyan'}">${head}
     <div class="mirror">${t('فهمت أنك تسأل عن:', 'I understood you are asking about:')} <b>${esc(r.topic)}</b> <button class="linkbtn notmine" data-rej="${esc(r.cardId)}">${t('ليس هذا سؤالي', 'That is not my question')}</button></div>
-    ${verdictHtml(r.verdict)}<p class="q card-lead">${esc(r.lead)}</p>
+    ${understoodHtml(r)}${verdictHtml(r.verdict)}<p class="q card-lead">${esc(r.lead)}</p>
     ${r.step ? `<div class="card-step"><b>${t('ماذا تفعل الآن؟', 'What to do now?')}</b>${esc(r.step)}</div>` : ''}
     ${rest ? `<div class="small muted">${esc(rest)}</div>` : ''}
     ${r.referred && r.ticketId ? `<div class="small"><b>${t('رقم التحويل: ', 'Referral number: ')}${esc(r.ticketId)}</b> — ${t('تابع رد الموظف من الصفحة الرئيسية.', 'Follow the officer\'s reply from the home page.')}</div>` : ''}
@@ -978,17 +1000,56 @@ async function openCard(id, label) {
   } catch (e) { bot.innerHTML = '<div class="card">' + t('تعذّر الاتصال. حاول مرة أخرى.', 'Connection failed. Try again.') + '</div>'; }
   finally { openCard.busy = false; $('#askComposer').scrollIntoView({ block: 'end', behavior: 'smooth' }); }
 }
-async function escalateMine(rejected) {
+/* 2.9: الأسئلة المقترحة الموجهة للممول («ما حجم أعمالك؟») يسألها رفيق ويكتب الممول الإجابة، ولا تُرسل كأنها سؤاله */
+function isQuestionToUser(q) { return /(مشروعك|أعمالك|اعمالك|نشاطك|دخلك|مبيعاتك|إيرادك|ايرادك|حالتك|عندك|لديك|تجاوزت|هل أنت|انت|your )/i.test(q); }
+function askUser(q) {
+  foldHistory();
+  addTurn(`<div class="card k acc-cyan"><span class="pill">${t('سؤال لنفهم حالتك', 'A question to understand your case')}</span><p class="q card-lead">${esc(q)}</p><div class="small muted">${t('اكتب إجابتك في الخانة بالأسفل.', 'Type your answer in the box below.')}</div></div>`, 'bot');
+  CHAT.push({ who: 'bot', text: q }); composerMode();
+  $('#askComposer').scrollIntoView({ block: 'end', behavior: 'smooth' }); $('#askText').focus();
+}
+/* 2.9: «ليس هذا سؤالي» لا يحوّل فوراً: نعرض خيارين واضحين في المكان نفسه */
+function notMine(btn) {
+  const host = btn.closest('.card') || btn.parentElement;
+  if (host.querySelector('.nm-box')) return;
+  btn.disabled = true;
+  btn.insertAdjacentHTML('afterend', `<div class="nm-box"><span>${t('آسف. اختر:', 'Sorry. Choose:')}</span><button class="btn ghost rewrite">${t('أكتب سؤالي بكلمات أخرى', 'I will rephrase my question')}</button><button class="btn esc-now" data-rej="${esc(btn.dataset.rej || '')}">${t('حوّل سؤالي لموظف', 'Refer my question to an officer')}</button></div>`);
+}
+async function calcFromConfirm(rev, ob, btn) {
+  if (calcFromConfirm.busy || !(rev > 0)) return; calcFromConfirm.busy = true;
+  btn.closest('.opt-row').querySelectorAll('button').forEach(x => x.disabled = true);
+  foldHistory();
+  addTurn(`<div class="msg me"><span class="who-l">${t('أنت', 'You')}</span>${esc(btn.textContent)}</div>`, 'me');
+  const bot = addTurn('<div class="card muted">' + t('جاري الحساب...', 'Calculating...') + '</div>', 'bot');
+  try {
+    const r = await api({ action: 'calculate', params: { annualRevenue: rev, usedOvershootBefore: ob } });
+    if (!r.ok) throw new Error(r.error);
+    bot.innerHTML = calcCardHtml(r.result, r.rules, r.requestId);
+  } catch (e) { bot.innerHTML = calcCardHtml(calcLaw6({ annualRevenue: rev, usedOvershootBefore: ob }), ['KB-002', 'KB-012'].map(localRule).filter(Boolean), ''); }
+  finally { calcFromConfirm.busy = false; CHAT.push({ who: 'bot', text: t('حسبنا الضريبة التقديرية.', 'We estimated the tax.') }); $('#askComposer').scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+}
+function otherRegime(btn) {
+  btn.closest('.opt-row').querySelectorAll('button').forEach(x => x.disabled = true);
+  foldHistory();
+  addTurn(`<div class="card k k-redirect acc-navy"><span class="pill warn">${t('خارج نطاق رفيق: توجيه', 'Outside Rafeeq\'s scope: guidance')}</span><p class="q">${t('رفيق متخصص في النظام المبسط فقط (قانون 6 لسنة 2025)، فلا يحسب ضريبة الأنظمة الأخرى. اسأل مأموريتك أو محاسبك، أو حوّل سؤالك لموظف المصلحة.', 'Rafeeq covers only the simplified regime (Law 6 of 2025), so it does not calculate tax under other systems. Ask your tax office or accountant, or refer your question to an ETA officer.')}</p><button class="btn esc-now" data-rej="">${t('حوّل سؤالي لموظف', 'Refer my question to an officer')}</button></div>`, 'bot');
+  $('#askComposer').scrollIntoView({ block: 'end', behavior: 'smooth' });
+}
+async function escalateMine(rejected, btn) {
   if (!LASTQ) { $('#askText').focus(); return; }
+  if (escalateMine.busy) return; escalateMine.busy = true;
+  if (btn) { const box = btn.closest('.nm-box') || btn; box.querySelectorAll ? box.querySelectorAll('button').forEach(x => x.disabled = true) : (btn.disabled = true); }
   const bot = addTurn('<div class="card muted">' + t('جاري التحويل...', 'Referring...') + '</div>', 'bot');
+  bot.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   try {
     const r = await api({ action: 'escalate', question: LASTQ, rejected: rejected, lang: LANG });
     if (!r.ok) throw new Error(r.error);
     bot.innerHTML = `<div class="card k k-escalate acc-orange"><span class="pill warn">${t('تحويل لموظف', 'Referred to an officer')}</span><p class="q">${esc(r.answer)}</p><div class="small muted">${t('احتفظ برقم التحويل، وتابع رد الموظف من الصفحة الرئيسية في خانة «تابع سؤالك المحوّل لموظف».', 'Keep the referral number and follow the officer\'s reply from the home page.')}</div></div>`;
     CHAT.push({ who: 'bot', text: String(r.answer || '') });
   } catch (e) { bot.innerHTML = '<div class="card">' + t('تعذّر التحويل الآن. حاول مرة أخرى.', 'Could not refer now. Try again.') + '</div>'; }
+  finally { escalateMine.busy = false; }
 }
-$('#askNew').onclick = () => { CHAT = []; if ($('#askHist')) $('#askHist').remove(); $('#askOut').innerHTML = ''; $('#askText').value = ''; composerMode(); $('#askText').focus(); };
+function resetAsk() { CHAT = []; LASTQ = ''; if ($('#askHist')) $('#askHist').remove(); $('#askOut').innerHTML = ''; $('#askText').value = ''; composerMode(); }
+$('#askNew').onclick = () => { resetAsk(); $('#askText').focus(); };
 /* الصوت: Web Speech API (يعمل غالباً في Chrome) */
 (function () {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1017,7 +1078,7 @@ function renderDocList() {
   $('#docOut').innerHTML = '';
 }
 let docFile = null;
-$('#docImg').onchange = e => { const f = e.target.files[0]; if (!f) return; docFile = f; $('#docRead').disabled = false; const u = URL.createObjectURL(f); $('#docPreview').innerHTML = `<img class="preview" src="${u}" alt="صورة النموذج المرفوعة">`; };
+$('#docImg').onchange = e => { const f = e.target.files[0]; if (!f) return; docFile = f; $('#docFileName').textContent = t('تم اختيار: ', 'Chosen: ') + f.name; const u = URL.createObjectURL(f); $('#docPreview').innerHTML = `<img class="preview" src="${u}" alt="صورة النموذج المرفوعة">`; };
 // تصغير الصورة على الجهاز قبل الإرسال (أقصى بُعد 1600 بكسل، JPEG)
 function shrinkImage(file) {
   return new Promise((res, rej) => {
@@ -1030,10 +1091,10 @@ function shrinkImage(file) {
   });
 }
 $('#docRead').onclick = async () => {
-  if (!docFile) return;
   const out = $('#docOut');
+  if (!docFile) { out.innerHTML = '<div class="card acc-orange"><p class="q">' + t('اختر الصورة أولاً من زر «١) اختر صورة»، ثم اضغط «٢) اقرأ الصورة».', 'Choose the photo first with “1) Choose a photo”, then press “2) Read the photo”.') + '</p></div>'; out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   if (!API_URL) { out.innerHTML = '<div class="card"><p class="q">' + t('قراءة الصورة تعمل بعد ربط الخادم.', 'Image reading works once the server is connected.') + '</p><p class="small muted">' + t('في هذه المعاينة استخدم قائمة الاختيار ثم «ماذا ينقصني؟».', 'In this preview, use the checklist, then “What am I missing?”.') + '</p></div>'; return; }
-  out.innerHTML = '<div class="card">جارٍ قراءة الصورة…</div>';
+  out.innerHTML = '<div class="card">جارٍ قراءة الصورة…</div>'; out.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   try {
     const r = await api({ action: 'check_doc', imageBase64: await shrinkImage(docFile), mimeType: 'image/jpeg' });
     if (!r.ok) { out.innerHTML = `<div class="card"><p class="q">${esc(r.message || 'تعذّر الفحص.')}</p></div>`; return; }
@@ -1468,6 +1529,7 @@ const I18N = {
 "ممول أو صاحب مشروع": "Taxpayer or business owner",
 "احسب ضريبتك، واسأل بالكتابة أو بالصوت،": "Calculate your tax, ask in writing or by voice,",
 "ابدأ من هنا": "Start here",
+"الدخول": "Enter",
 "موظف المصلحة": "Tax Authority officer",
 "بحث سريع بالقانون والمادة والنص أثناء المقابلة،": "Quick search by law, article and text during interviews,",
 "دخول الموظف": "Officer entry",
@@ -1512,6 +1574,10 @@ const I18N = {
 "الصورة تبقى على جهازك ولا تُرسل إلا إذا ضغطت «اقرأ الصورة». لا نحفظها. استخدم نموذجاً اصطناعياً فقط، لا مستنداً حقيقياً.": "The photo stays on your device and is sent only if you press “Read photo”. We do not keep it. Use a synthetic form only, not a real document.",
 "ماذا ينقصني؟": "What am I missing?",
 "اقرأ الصورة": "Read photo",
+"اقرأ صورة نموذج (اختياري)": "Read a photo of a form (optional)",
+"١) اختر صورة": "1) Choose a photo",
+"٢) اقرأ الصورة": "2) Read the photo",
+"لم تختر صورة بعد.": "No photo chosen yet.",
 "عداد المهل": "Deadline countdown",
 "التذكير يُحفظ كملف على جهازك (ics) ويُضاف لتقويمك. لا نحتفظ بأي بيانات اتصال.": "The reminder is saved as a file on your device (ics) and added to your calendar. We keep no contact data.",
 "وضع الموظف الخبير": "Expert officer mode",
