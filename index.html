@@ -613,7 +613,7 @@ function newPill(eff) { return isRecentRule(eff) ? `<span class="pill new" title
 
 const $ = s => document.querySelector(s);
 const fmt = n => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
