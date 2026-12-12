@@ -300,6 +300,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .dash-gap button{font-size:14px;border:1px solid #A9CFE8;background:#DCEBF7;color:#2B5A7A;border-radius:6px;padding:3px 10px;margin-inline-start:6px;cursor:pointer}
 .dash-gap button[disabled]{background:#DDEFE0;color:#2E6B3F;border-color:#B3DECB;cursor:default}
 .dash-q{font-size:30px;font-weight:700;color:#34465F}
+/* 2.12: وضع مريح لكبار السن وسجل الشفافية */
+html.comfort body{line-height:1.95;color:#1F2A37}
+html.comfort .muted,html.comfort .small,html.comfort .notice,html.comfort .dash-src{color:#3A4657!important}
+html.comfort button,html.comfort .btn,html.comfort input,html.comfort select,html.comfort textarea{min-height:52px;font-size:1.05em}
+html.comfort .tools button{min-height:44px;font-size:1rem;padding:8px 12px}
+html.comfort .card{border-width:2px}
+html.comfort a,html.comfort .linkbtn{text-decoration:underline;text-underline-offset:3px}
+html.comfort :focus-visible{outline:3px solid #2B5A7A;outline-offset:3px}
+html.comfort *{transition:none!important;animation:none!important}
+#comfortBtn[aria-pressed="true"]{background:#DDEFE0;color:#2E6B3F;border-color:#B3DECB}
+#v-transparency ol,#v-transparency ul{padding-inline-start:1.3em;margin:.3em 0}#v-transparency li{margin:.35em 0;text-align:justify}
+.tr-t{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px}
+.tr-t th{background:#34465F;color:#fff;padding:6px;font-weight:700}
+.tr-t td{padding:6px;border-bottom:1px solid #EEE;text-align:center}
+.tr-meta{font-size:14px;color:#5F6E84}
 </style>
 </head>
 <body>
@@ -310,8 +325,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       <button id="fontUp" aria-label="تكبير الخط">أ+</button>
       <button id="fontDown" aria-label="تصغير الخط">أ−</button>
       <button id="themeBtn" aria-label="تبديل الوضع الليلي">الوضع</button>
+      <button id="comfortBtn" aria-pressed="false" aria-label="وضع مريح: خط أكبر وتباين أعلى">وضع مريح</button>
       <button data-go="limits">حدودنا</button>
       <button data-go="privacy">الخصوصية</button>
+      <button data-go="transparency">الشفافية</button>
       <button id="langBtn" lang="en" aria-label="Switch to English">English</button>
     </div>
   </div>
@@ -537,7 +554,76 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       <li>أبواب موظف المصلحة وقيادتها في النموذج الأولي تجريبية بلا تسجيل دخول، وتعرض قواعد عامة وأرقاماً مجمعة فقط. الدخول بحساب المصلحة في المرحلة الثانية.</li>
       <li>النموذج الأولي يعمل ببيانات اصطناعية فقط.</li>
       <li>السجلات تُحذف تلقائياً بعد مدة محددة. التفاصيل في <button class="linkbtn" data-go="privacy">صفحة الخصوصية</button>.</li>
+      <li>كيف يعمل رفيق ومن يراجعه وكيف قسنا أداءه: <button class="linkbtn" data-go="transparency">سجل الشفافية</button>.</li>
     </ul>
+  </div>
+</section>
+<!-- 2.12: سجل الشفافية الخوارزمية -->
+<section id="v-transparency" class="hidden">
+  <button class="btn ghost back" data-go="start">رجوع</button>
+  <h2>سجل الشفافية: كيف يعمل رفيق</h2>
+  <p class="tr-meta">على غرار سجلات الشفافية الخوارزمية في القطاع العام. آخر تحديث: <span dir="ltr">12-12-2026</span>، إصدار الخادم <span dir="ltr">2.10.3</span>.</p>
+  <div class="card acc-green">
+    <h3>باختصار</h3>
+    <p>رفيق مساعد إرشادي لا يصدر قرارات. إجاباته الضريبية تأتي من بطاقات إجابة مكتوبة مسبقاً ومربوطة بالقانون، والنموذج اللغوي يختار البطاقة الأقرب لسؤالك فقط ولا يكتب الحكم بنفسه. إذا لم يتأكد يسألك «هل تقصد؟» أو يحوّلك لموظف.</p>
+  </div>
+  <div class="card">
+    <h3>الغرض والجهة</h3>
+    <ul>
+      <li>الغرض: مساعدة صغار الممولين على فهم النظام المبسط (قانون 6 لسنة 2025) وتقدير الضريبة تقديراً استرشادياً غير ملزم.</li>
+      <li>من يستخدمه: الممول، وموظف المصلحة للبحث السريع، وقيادة المصلحة لمؤشرات مجمعة بلا أسماء.</li>
+      <li>المطوّر: شوجر لايف للتدريب، نموذج أولي لهاكاثون الذكاء الاصطناعي في المالية العامة (مسار TAX-02). ليس خدمة رسمية من مصلحة الضرائب.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>كيف تُصنع الإجابة؟</h3>
+    <ol>
+      <li>يحجب جهازك أي رقم قومي أو هاتف أو بريد قبل الإرسال، ويحجبها الخادم مرة ثانية.</li>
+      <li>طبقة فهم ثابتة تستخرج المبلغ والنظام من السؤال (مثل «مليون ونص»)، وتتجاهل رأس المال والأرباح لأنها ليست حجم أعمال.</li>
+      <li>الحساب يتم بمحرك ثابت وفق جدول الشرائح، والنموذج اللغوي لا يحسب.</li>
+      <li>النموذج اللغوي (Gemini) يقترح رقم البطاقة ودرجة ثقته فقط.</li>
+      <li>مطابقة نصية مستقلة بين سؤالك والبطاقة يجب أن تتفق مع اختيار النموذج. لا تظهر البطاقة إلا بثقة 85% فأكثر مع هذا الاتفاق.</li>
+      <li>إن لم يتحقق الشرطان تظهر لك أقرب ثلاث بطاقات «هل تقصد؟»، أو يُحوَّل سؤالك لموظف، ويُسجَّل السؤال في سجل الفجوات لكتابة بطاقة جديدة.</li>
+      <li>أسئلة التهرب تُرفض قبل وصولها للنموذج.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>الإشراف البشري</h3>
+    <ul>
+      <li>كل بطاقة لها كاتب ومراجع ورقم إصدار. الكاتب الحالي مسودة آلية، وخانة المراجع تنتظر توقيع المحاسب القانوني؛ لذلك حالة البطاقات «مسودة بانتظار المحاسب».</li>
+      <li>الموظف يرد على الأسئلة المحوّلة، والقيادة ترى الفجوات وتقترح بطاقات جديدة تذهب للمحاسب قبل النشر.</li>
+      <li>ما لم نتحقق منه من النص الرسمي نكتب عنه «غير متحقق».</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>كيف قسنا أداءه؟</h3>
+    <p>شغّلنا 182 سؤالاً اختبارياً على النسخة الحية يوم <span dir="ltr">11-12-2026</span>، منها أسئلة خادعة ومعلومات خاطئة متداولة:</p>
+    <table class="tr-t">
+      <tr><th>النتيجة</th><th>عدد الأسئلة</th></tr>
+      <tr><td>بطاقة إجابة</td><td dir="ltr">90</td></tr>
+      <tr><td>سؤال عن النظام قبل الحساب</td><td dir="ltr">29</td></tr>
+      <tr><td>«هل تقصد؟»</td><td dir="ltr">20</td></tr>
+      <tr><td>حساب</td><td dir="ltr">14</td></tr>
+      <tr><td>تحويل لموظف</td><td dir="ltr">12</td></tr>
+      <tr><td>رفض (تهرب أو خارج النطاق)</td><td dir="ltr">10</td></tr>
+      <tr><td>طلب المبلغ</td><td dir="ltr">6</td></tr>
+      <tr><td>استيضاح</td><td dir="ltr">1</td></tr>
+    </table>
+    <p class="small">في مراجعتنا اليدوية لم نجد بطاقة خاطئة لسؤال، ووسيط زمن الرد نحو 3 ثوانٍ. هذه مراجعة فريقنا وليست اعتماداً رسمياً، ولا تعني خلو النظام من الخطأ. الأسئلة كتبها الفريق، وليست أسئلة ممولين حقيقيين بأعداد كبيرة.</p>
+  </div>
+  <div class="card">
+    <h3>المخاطر وكيف نخففها</h3>
+    <ul>
+      <li>إجابة خاطئة بثقة: البطاقات مكتوبة مسبقاً، وبوابة ثقة 85%، والتحويل لموظف.</li>
+      <li>فهم خاطئ للمبلغ: نعرض لك ما فهمناه («فهمت أن…») قبل الحساب، ويمكنك الضغط على «ليس هذا سؤالي».</li>
+      <li>تغيّر القانون: كل بطاقة مربوطة بقاعدة لها تاريخ سريان، وتعديلها يمر بالمحاسب.</li>
+      <li>البيانات الشخصية: حجب مزدوج، ولا نحفظ نص سؤالك في السجل، وحذف تلقائي (التفاصيل في <button class="linkbtn" data-go="privacy">صفحة الخصوصية</button>).</li>
+      <li>التحيز ضد من لا يكتب بالفصحى: طبقة الفهم وقاموسها يقبلان العامية المصرية والأرقام العربية والهندية.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>البنية والنموذج</h3>
+    <p class="small">واجهة ثابتة على GitHub Pages، وخادم Google Apps Script، وقاعدة معرفة وسجلات في Google Sheets، والنموذج اللغوي Gemini في المستوى المجاني. في الإنتاج: نموذج مفتوح المصدر داخل بنية حكومية.</p>
   </div>
 </section>
 </main>
@@ -681,7 +767,7 @@ function enRef(x) {
 }
 
 /* ===== التنقل ===== */
-const views = ['start', 'home', 'calc', 'ask', 'docs', 'dates', 'glossary', 'officer', 'ministry', 'limits', 'privacy', 'faq'];
+const views = ['start', 'home', 'calc', 'ask', 'docs', 'dates', 'glossary', 'officer', 'ministry', 'limits', 'privacy', 'faq', 'transparency'];
 let curView = 'start';
 function go(v) {
   if (curView === 'ask' && v !== 'ask' && typeof resetAsk === 'function') resetAsk();   // 2.9: لا تبقى إجابات قديمة بعد الخروج من «اسأل»
@@ -708,6 +794,18 @@ $('#themeBtn').onclick = () => {
   const dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
 };
+/* 2.12: وضع مريح — خط أكبر وتباين أعلى وأزرار أكبر، ويُحفظ على الجهاز */
+function applyComfort(on) {
+  document.documentElement.classList.toggle('comfort', on);
+  $('#comfortBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+  safeSet('rafeeq_comfort', on ? '1' : '0');
+}
+$('#comfortBtn').onclick = () => {
+  const on = !document.documentElement.classList.contains('comfort');
+  if (on) { safeSet('rafeeq_fs_before', fs); fs = Math.max(fs, 22); } else { fs = Number(safeGet('rafeeq_fs_before')) || 18; }
+  applyFs(); applyComfort(on);
+};
+if (safeGet('rafeeq_comfort') === '1') { fs = Math.max(fs, 22); applyFs(); applyComfort(true); }
 
 /* ===== حارس الخصوصية في المتصفح ===== */
 function toLatin(s) { return String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x0660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x06F0); }
@@ -1799,7 +1897,55 @@ const I18N = {
 "أخطاء شائعة منتشرة": "Common mistakes",
 "معلومات خاطئة رأيناها متداولة في صفحات ومنشورات، وتصحيحها من النص الرسمي.": "Wrong information we saw circulating in pages and posts, corrected from the official text.",
 "أسئلة الممولين حسب الموضوع": "Taxpayer questions by topic",
-"أسئلة مصاغة من أسئلة متداولة، بلا أسماء. اضغط على السؤال لتسأله لرفيق.": "Rephrased from real questions, with no names. Tap a question to ask Rafeeq."
+"أسئلة مصاغة من أسئلة متداولة، بلا أسماء. اضغط على السؤال لتسأله لرفيق.": "Rephrased from real questions, with no names. Tap a question to ask Rafeeq.",
+"وضع مريح": "Comfort mode",
+"وضع مريح: خط أكبر وتباين أعلى": "Comfort mode: larger text, higher contrast",
+"الشفافية": "Transparency",
+"كيف يعمل رفيق ومن يراجعه وكيف قسنا أداءه:": "How Rafeeq works, who reviews it and how we measured it:",
+"سجل الشفافية": "transparency record",
+"سجل الشفافية: كيف يعمل رفيق": "Transparency record: how Rafeeq works",
+"على غرار سجلات الشفافية الخوارزمية في القطاع العام. آخر تحديث:": "Modelled on public-sector algorithmic transparency records. Last updated:",
+"، إصدار الخادم": ", server version",
+"باختصار": "In short",
+"رفيق مساعد إرشادي لا يصدر قرارات. إجاباته الضريبية تأتي من بطاقات إجابة مكتوبة مسبقاً ومربوطة بالقانون، والنموذج اللغوي يختار البطاقة الأقرب لسؤالك فقط ولا يكتب الحكم بنفسه. إذا لم يتأكد يسألك «هل تقصد؟» أو يحوّلك لموظف.": "Rafeeq is a guidance assistant and makes no decisions. Its tax answers come from pre-written answer cards linked to the law; the language model only picks the closest card and never writes the ruling itself. When unsure, it asks \"Did you mean?\" or refers you to an officer.",
+"الغرض والجهة": "Purpose and owner",
+"الغرض: مساعدة صغار الممولين على فهم النظام المبسط (قانون 6 لسنة 2025) وتقدير الضريبة تقديراً استرشادياً غير ملزم.": "Purpose: help small taxpayers understand the simplified regime (Law 6 of 2025) and get a non-binding indicative tax estimate.",
+"من يستخدمه: الممول، وموظف المصلحة للبحث السريع، وقيادة المصلحة لمؤشرات مجمعة بلا أسماء.": "Users: taxpayers, Tax Authority officers for quick search, and Authority leadership for aggregated, nameless indicators.",
+"المطوّر: شوجر لايف للتدريب، نموذج أولي لهاكاثون الذكاء الاصطناعي في المالية العامة (مسار TAX-02). ليس خدمة رسمية من مصلحة الضرائب.": "Developer: Sugar Life Training, a prototype for the AI in Public Finance Hackathon (TAX-02 track). It is not an official Tax Authority service.",
+"كيف تُصنع الإجابة؟": "How is an answer produced?",
+"يحجب جهازك أي رقم قومي أو هاتف أو بريد قبل الإرسال، ويحجبها الخادم مرة ثانية.": "Your device masks any national ID, phone or email before sending, and the server masks them again.",
+"طبقة فهم ثابتة تستخرج المبلغ والنظام من السؤال (مثل «مليون ونص»)، وتتجاهل رأس المال والأرباح لأنها ليست حجم أعمال.": "A fixed understanding layer extracts the amount and regime from the question (e.g. \"a million and a half\") and ignores capital and profit, which are not turnover.",
+"الحساب يتم بمحرك ثابت وفق جدول الشرائح، والنموذج اللغوي لا يحسب.": "Calculation uses a fixed engine based on the bracket table; the language model does not calculate.",
+"النموذج اللغوي (Gemini) يقترح رقم البطاقة ودرجة ثقته فقط.": "The language model (Gemini) only proposes a card number and its confidence.",
+"مطابقة نصية مستقلة بين سؤالك والبطاقة يجب أن تتفق مع اختيار النموذج. لا تظهر البطاقة إلا بثقة 85% فأكثر مع هذا الاتفاق.": "An independent text match between your question and the card must agree with the model's choice. A card is shown only at 85% confidence or more with that agreement.",
+"إن لم يتحقق الشرطان تظهر لك أقرب ثلاث بطاقات «هل تقصد؟»، أو يُحوَّل سؤالك لموظف، ويُسجَّل السؤال في سجل الفجوات لكتابة بطاقة جديدة.": "Otherwise you see the three closest cards (\"Did you mean?\") or your question is referred to an officer, and it is logged as a gap so a new card can be written.",
+"أسئلة التهرب تُرفض قبل وصولها للنموذج.": "Evasion questions are refused before reaching the model.",
+"الإشراف البشري": "Human oversight",
+"كل بطاقة لها كاتب ومراجع ورقم إصدار. الكاتب الحالي مسودة آلية، وخانة المراجع تنتظر توقيع المحاسب القانوني؛ لذلك حالة البطاقات «مسودة بانتظار المحاسب».": "Every card has a maker, a checker and a version number. The current maker is an AI draft and the checker field awaits the chartered accountant's signature, so cards are marked \"draft awaiting the accountant\".",
+"الموظف يرد على الأسئلة المحوّلة، والقيادة ترى الفجوات وتقترح بطاقات جديدة تذهب للمحاسب قبل النشر.": "Officers answer referred questions; leadership sees gaps and proposes new cards, which go to the accountant before publishing.",
+"ما لم نتحقق منه من النص الرسمي نكتب عنه «غير متحقق».": "Anything we have not verified from the official text is marked \"unverified\".",
+"كيف قسنا أداءه؟": "How did we measure it?",
+"شغّلنا 182 سؤالاً اختبارياً على النسخة الحية يوم": "We ran 182 test questions on the live version on",
+"، منها أسئلة خادعة ومعلومات خاطئة متداولة:": ", including trick questions and common wrong claims:",
+"النتيجة": "Outcome",
+"عدد الأسئلة": "Questions",
+"بطاقة إجابة": "Answer card",
+"سؤال عن النظام قبل الحساب": "Regime question before calculating",
+"«هل تقصد؟»": "\"Did you mean?\"",
+"حساب": "Calculation",
+"تحويل لموظف": "Referred to an officer",
+"رفض (تهرب أو خارج النطاق)": "Refused (evasion or out of scope)",
+"طلب المبلغ": "Asked for the amount",
+"استيضاح": "Clarification",
+"في مراجعتنا اليدوية لم نجد بطاقة خاطئة لسؤال، ووسيط زمن الرد نحو 3 ثوانٍ. هذه مراجعة فريقنا وليست اعتماداً رسمياً، ولا تعني خلو النظام من الخطأ. الأسئلة كتبها الفريق، وليست أسئلة ممولين حقيقيين بأعداد كبيرة.": "In our manual review we found no wrong card for a question, and the median response time was about 3 seconds. This is our team's review, not an official certification, and it does not mean the system is error-free. The questions were written by the team, not large numbers of real taxpayers.",
+"المخاطر وكيف نخففها": "Risks and mitigations",
+"إجابة خاطئة بثقة: البطاقات مكتوبة مسبقاً، وبوابة ثقة 85%، والتحويل لموظف.": "Confident wrong answer: pre-written cards, an 85% confidence gate, and referral to an officer.",
+"فهم خاطئ للمبلغ: نعرض لك ما فهمناه («فهمت أن…») قبل الحساب، ويمكنك الضغط على «ليس هذا سؤالي».": "Misread amount: we show what we understood (\"I understood that…\") before calculating, and you can press \"Not my question\".",
+"تغيّر القانون: كل بطاقة مربوطة بقاعدة لها تاريخ سريان، وتعديلها يمر بالمحاسب.": "Law changes: every card links to a rule with an effective date, and edits go through the accountant.",
+"البيانات الشخصية: حجب مزدوج، ولا نحفظ نص سؤالك في السجل، وحذف تلقائي (التفاصيل في": "Personal data: double masking, your question text is not kept in the log, and automatic deletion (details on the",
+"التحيز ضد من لا يكتب بالفصحى: طبقة الفهم وقاموسها يقبلان العامية المصرية والأرقام العربية والهندية.": "Bias against people who don't write formal Arabic: the understanding layer and its dictionary accept Egyptian colloquial and both Arabic and Western digits.",
+"البنية والنموذج": "Architecture and model",
+"واجهة ثابتة على GitHub Pages، وخادم Google Apps Script، وقاعدة معرفة وسجلات في Google Sheets، والنموذج اللغوي Gemini في المستوى المجاني. في الإنتاج: نموذج مفتوح المصدر داخل بنية حكومية.": "A static front end on GitHub Pages, a Google Apps Script server, a knowledge base and logs in Google Sheets, and the Gemini language model on the free tier. In production: an open-source model inside government infrastructure."
 };
 const ORIG_TXT = new WeakMap(), ORIG_ATTR = new WeakMap();
 const DYN = 'script,style,#wiz,#calcOut,#askOut,#docOut,#docList,#countdown,#glossList,#faqList,#mythList,#offOut,#minOut,#simOut,#attachState,#micState,#askText,#askLbl,#askBtn,#micBtn,#askNew';
