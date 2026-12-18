@@ -590,7 +590,7 @@ html.comfort *{transition:none!important;animation:none!important}
   <div class="card">
     <h3>الإشراف البشري</h3>
     <ul>
-      <li>كل بطاقة لها كاتب ومراجع ورقم إصدار. الكاتب الحالي مسودة آلية، وخانة المراجع تنتظر توقيع المحاسب القانوني؛ لذلك حالة البطاقات «مسودة بانتظار المحاسب».</li>
+      <li>كل بطاقة لها كاتب ورقم إصدار وحالة. لا توصف البطاقة بأنها «مؤكدة من النص» إلا إذا كانت كل قواعدها مطابقة لنص القانون المنشور في الجريدة الرسمية. وخانة «تمت مراجعتها بواسطة» تُملأ عند مراجعة محاسب قانوني.</li>
       <li>الموظف يرد على الأسئلة المحوّلة، والقيادة ترى الفجوات وتقترح بطاقات جديدة تذهب للمحاسب قبل النشر.</li>
       <li>ما لم نتحقق منه من النص الرسمي نكتب عنه «غير متحقق».</li>
     </ul>
@@ -1105,7 +1105,7 @@ function cardTurnHtml(r) {
   }
   const head = r.cardKind === 'redirect' ? `<span class="pill warn">${t('خارج نطاق رفيق: توجيه', 'Outside Rafeeq\'s scope: guidance')}</span>` : r.referred ? `<span class="pill warn">${t('معلومة + تحويل لموظف', 'Information + referred to an officer')}</span>` : `<span class="pill ok">${t('إجابة مكتوبة مسبقاً من نص رسمي', 'Pre-written answer from an official text')}</span>`;
   const rest = String(r.answer || '').replace(r.lead || '', '').replace(r.step || '', '').trim();
-  const ver = t('بطاقة ', 'Card ') + esc(r.cardId) + ' • ' + t('الإصدار ', 'version ') + esc(r.cardVersion || '') + ' • ' + (r.checker ? t('راجعها: ', 'Reviewed by: ') + esc(r.checker) : t('مسودة بانتظار مراجعة المحاسب', 'Draft awaiting accountant review'));
+  const ver = t('بطاقة ', 'Card ') + esc(r.cardId) + ' • ' + t('الإصدار ', 'version ') + esc(r.cardVersion || '') + ' • ' + (r.checker ? t('تمت مراجعتها بواسطة: ', 'Reviewed by: ') + esc(r.checker) : (r.cardStatus ? t('الحالة: ', 'Status: ') + esc(r.cardStatus) : ''));
   return `<div class="card k ${r.cardKind === 'redirect' ? 'k-redirect acc-navy' : r.referred ? 'k-escalate acc-orange' : 'k-legal acc-cyan'}">${head}
     <div class="mirror">${t('فهمت أنك تسأل عن:', 'I understood you are asking about:')} <b>${esc(r.topic)}</b> <button class="linkbtn notmine" data-rej="${esc(r.cardId)}">${t('ليس هذا سؤالي', 'That is not my question')}</button></div>
     ${understoodHtml(r)}${verdictHtml(r.verdict)}<p class="q card-lead">${esc(r.lead)}</p>
@@ -1921,7 +1921,7 @@ const I18N = {
 "إن لم يتحقق الشرطان تظهر لك أقرب ثلاث بطاقات «هل تقصد؟»، أو يُحوَّل سؤالك لموظف، ويُسجَّل السؤال في سجل الفجوات لكتابة بطاقة جديدة.": "Otherwise you see the three closest cards (\"Did you mean?\") or your question is referred to an officer, and it is logged as a gap so a new card can be written.",
 "أسئلة التهرب تُرفض قبل وصولها للنموذج.": "Evasion questions are refused before reaching the model.",
 "الإشراف البشري": "Human oversight",
-"كل بطاقة لها كاتب ومراجع ورقم إصدار. الكاتب الحالي مسودة آلية، وخانة المراجع تنتظر توقيع المحاسب القانوني؛ لذلك حالة البطاقات «مسودة بانتظار المحاسب».": "Every card has a maker, a checker and a version number. The current maker is an AI draft and the checker field awaits the chartered accountant's signature, so cards are marked \"draft awaiting the accountant\".",
+"كل بطاقة لها كاتب ورقم إصدار وحالة. لا توصف البطاقة بأنها «مؤكدة من النص» إلا إذا كانت كل قواعدها مطابقة لنص القانون المنشور في الجريدة الرسمية. وخانة «تمت مراجعتها بواسطة» تُملأ عند مراجعة محاسب قانوني.": "Every card has a maker, a version number and a status. A card is marked \"confirmed by the text\" only when all its rules match the law as published in the Official Gazette. The \"Reviewed by\" field is filled when a chartered accountant reviews it.",
 "الموظف يرد على الأسئلة المحوّلة، والقيادة ترى الفجوات وتقترح بطاقات جديدة تذهب للمحاسب قبل النشر.": "Officers answer referred questions; leadership sees gaps and proposes new cards, which go to the accountant before publishing.",
 "ما لم نتحقق منه من النص الرسمي نكتب عنه «غير متحقق».": "Anything we have not verified from the official text is marked \"unverified\".",
 "كيف قسنا أداءه؟": "How did we measure it?",
